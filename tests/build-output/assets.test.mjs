@@ -109,7 +109,7 @@ describe('the site theme', () => {
 });
 
 // Shiki's own Mermaid grammar leaves some diagram types in one colour; the kit's grammar adds
-// them. A `mermaid` fence inside a Markdown or MDX code block needs src/lib/mermaid-in-markdown.ts.
+// them. A `mermaid` fence inside a Markdown or MDX code block needs the kit's `mermaidInMarkdown`.
 describe('mermaid code', () => {
   /** Each code block on a built page: its language and how many colours its tokens use. */
   const codeBlocks = (page) =>
