@@ -33,8 +33,6 @@ configuration. Its sibling for plain Astro sites is
   a phone menu (the sidebar's links and Starlight's mobile menu footer) to the pages with no
   sidebar, the home page and the 404 page, where Starlight has none.
   `LintDemo.astro` and `Benefits.astro` are used by the home page, `src/content/docs/index.mdx`.
-- `src/lib/mermaid-in-markdown.ts`: a grammar injection, registered with Expressive Code beside the
-  kit's Mermaid grammar, that highlights a `mermaid` fence inside a Markdown or MDX code block.
 - `public/favicon.svg`: the favicon, the wordmark's first initial. `scripts/icons.mjs`
   (`pnpm icons`) draws `favicon.ico`, `apple-touch-icon.png` and the `icon-*.png` files that
   `public/site.webmanifest` lists from it. `head` in `astro.config.ts` links the ICO, the
