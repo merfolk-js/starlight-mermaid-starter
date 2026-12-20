@@ -40,8 +40,8 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
-    "@mermaid-lint/markdownlint": "^0.84.0",
-    "@mermaid-lint/prettier-plugin": "^0.84.0",
+    "@mermaid-lint/markdownlint": "^0.84.1",
+    "@mermaid-lint/prettier-plugin": "^0.84.1",
     "@playwright/test": "^1.66.0",
     "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^26.6.6",

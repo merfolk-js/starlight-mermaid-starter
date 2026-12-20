@@ -25,7 +25,7 @@ All notable changes to this project are documented here. The format follows
   release that runs on it. Diagrams are still drawn in the browser. Mermaid 13 draws labels as SVG
   text, takes its colours from CSS variables and has its own layout engine, so diagrams look a
   little different. `@mermaid-lint/markdownlint` and `@mermaid-lint/prettier-plugin` move to
-  `^0.84.0`.
+  `^0.84.1`.
 - The grammar injection that highlights a `mermaid` fence inside a Markdown code block now comes
   from the kit (`mermaidInMarkdown`); `src/lib/mermaid-in-markdown.ts` is gone.
 - Move to `@merfolk-js/astro-mermaid-kit` 0.4.0, the kit's new package name, from
