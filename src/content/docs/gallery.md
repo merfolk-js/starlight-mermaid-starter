@@ -19,10 +19,10 @@ unless comments turn the check off around them, as this page does.
 
 ```mermaid
 architecture-beta
-  group api(cloud)[API]
-  service db(database)[Database] in api
-  service server(server)[Server] in api
-  db:L -- R:server
+    group api(cloud)[API]
+    service db(database)[Database] in api
+    service server(server)[Server] in api
+    db:L -- R:server
 ```
 
 <!-- markdownlint-enable mermaid-no-experimental -->
@@ -116,33 +116,33 @@ flowchart LR
 
 ```mermaid
 gantt
-  title A Gantt chart
-  dateFormat YYYY-MM-DD
-  section Section
-    A task: a1, 2026-01-01, 30d
-    Another task: after a1, 20d
+    title A Gantt chart
+    dateFormat YYYY-MM-DD
+    section Section
+        A task: a1, 2026-01-01, 30d
+        Another task: after a1, 20d
 ```
 
 ## Git graph
 
 ```mermaid
 gitGraph
-  commit
-  branch develop
-  checkout develop
-  commit
-  checkout main
-  merge develop
+    commit
+    branch develop
+    checkout develop
+    commit
+    checkout main
+    merge develop
 ```
 
 ## User journey
 
 ```mermaid
 journey
-  title My working day
-  section Go to work
-    Make tea: 5: Me
-    Do work: 1: Me, Cat
+    title My working day
+    section Go to work
+        Make tea: 5: Me
+        Do work: 1: Me, Cat
 ```
 
 ## Kanban
@@ -172,30 +172,30 @@ mindmap
 
 ```mermaid
 packet
-  0-15: "Source Port"
-  16-31: "Destination Port"
+    0-15: "Source Port"
+    16-31: "Destination Port"
 ```
 
 ## Pie
 
 ```mermaid
 pie title Pets
-  "Dogs" : 386
-  "Cats" : 85
+    "Dogs" : 386
+    "Cats" : 85
 ```
 
 ## Quadrant chart
 
 ```mermaid
 quadrantChart
-  title Reach and engagement
-  x-axis Low Reach --> High Reach
-  y-axis Low Engagement --> High Engagement
-  quadrant-1 Expand
-  quadrant-2 Promote
-  quadrant-3 Re-evaluate
-  quadrant-4 Improve
-  Campaign A: [0.3, 0.6]
+    title Reach and engagement
+    x-axis Low Reach --> High Reach
+    y-axis Low Engagement --> High Engagement
+    quadrant-1 Expand
+    quadrant-2 Promote
+    quadrant-3 Re-evaluate
+    quadrant-4 Improve
+    Campaign A: [0.3, 0.6]
 ```
 
 ## Radar
@@ -204,8 +204,8 @@ quadrantChart
 
 ```mermaid
 radar-beta
-  axis a["Speed"], b["Size"], c["Cost"]
-  curve x["Plan"]{1, 2, 3}
+    axis a["Speed"], b["Size"], c["Cost"]
+    curve x["Plan"]{1, 2, 3}
 ```
 
 <!-- markdownlint-enable mermaid-no-experimental -->
@@ -255,9 +255,9 @@ stateDiagram-v2
 
 ```mermaid
 timeline
-  title Releases
-  2025 : Planning
-  2026 : First release
+    title Releases
+    2025 : Planning
+    2026 : First release
 ```
 
 ## Treemap
@@ -277,8 +277,8 @@ treemap-beta
 
 ```mermaid
 xychart
-  title "Sales"
-  x-axis [jan, feb, mar]
-  y-axis "Revenue" 0 --> 100
-  bar [20, 50, 80]
+    title "Sales"
+    x-axis [jan, feb, mar]
+    y-axis "Revenue" 0 --> 100
+    bar [20, 50, 80]
 ```
