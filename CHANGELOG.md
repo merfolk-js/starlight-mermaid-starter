@@ -16,6 +16,8 @@ All notable changes to this project are documented here. The format follows
   diagrams, is highlighted as Mermaid in place of one colour. The home page's lint example is now
   an ordinary highlighted code block too.
 - Inline code in a heading no longer has a dotted box around it.
+- Heading link icons have more room after the heading text, so they no longer touch it on a
+  phone. The home page's section headings have no link icon, which overlapped their text.
 
 ### Changed
 

@@ -148,6 +148,21 @@ nav.sidebar a {
   margin-top: 3rem;
 }
 
+/* Heading anchor links: Starlight leaves a quarter of an em between the heading and its link
+   icon, which reads as touching on a phone. Give it more room on every page. */
+.sl-markdown-content .sl-heading-wrapper {
+  --sl-anchor-icon-gap: 0.4em;
+}
+
+/* The home page's headings are labels over each block, not sections anyone links to, so they have
+   no anchor link and no end padding kept for one. */
+[data-has-hero] .sl-markdown-content > .sl-heading-wrapper > .sl-anchor-link {
+  display: none;
+}
+[data-has-hero] .sl-markdown-content > .sl-heading-wrapper > :first-child {
+  padding-inline-end: 0;
+}
+
 /* Tabs: Starlight's are a 30px row with a 1.2 line height, cramped beside the serif running text.
    Give the labels room, and the row more space from the text above and the panel below. */
 .sl-markdown-content starlight-tabs:not(:first-child) {
