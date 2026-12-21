@@ -8,6 +8,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- The wavy line under a word of the home page heading has no breaks along it and no flattened
+  crests. It was a short wave repeated across the word, with a small gap at each join; it is now
+  one long wave.
 - Diagrams no longer sit on a bordered card. The card's padding replaced the kit's space above
   the diagram, which put the source and Enlarge buttons on the card's border, and its border ran
   against the caption. Figures now use the kit's own spacing.
