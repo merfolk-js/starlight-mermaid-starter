@@ -1,12 +1,12 @@
 ---
 title: Customizing
-description: Change the site's theme, logo and favicon, the diagram palette, caption wording and asset injection, and turn on build-time validation.
+description: Change the site's theme, logo and favicon, the diagram palette, captions and asset injection, turn on build-time validation, and set the browser target.
 ---
 
 The template's look is a small layer on top of Starlight's, and its diagrams come from
 astro-mermaid-kit with one option set: `mermaidKit({ palette })` in `astro.config.ts`. The first two
-sections cover the look. The rest name a kit option to change and link to the
-[kit's README][readme], which lists every value.
+sections cover the look. The next ones name a kit option to change and link to the
+[kit's README][readme], which lists every value. The last covers the browsers the site supports.
 
 ## Site theme
 
@@ -145,6 +145,77 @@ mermaidKit({ validate: 'mermaid-lint' }),
 
 A fence that fails stays an ordinary code block, and the build logs a warning with the file and
 line. `validate: { onInvalid: 'error' }` fails the build instead. See [Validation][validation].
+
+## Browser support
+
+The template targets [Baseline](https://web.dev/baseline) **Widely available**: features that
+have worked in all of Chrome, Edge, Firefox and Safari, on desktop and mobile, for at least 30
+months. It is a safe default while you don't yet know who your readers are.
+
+What follows the target:
+
+| Where                                                     | What it does                                                                          |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `css/use-baseline` (`@eslint/css`) in `eslint.config.mjs` | Flags CSS features outside the target in `.css` files                                 |
+| `baseline-js/use-baseline` in `eslint.config.mjs`         | Flags JavaScript features outside it in `src/**/*.ts`, such as the theme switch's     |
+| `vite.build.target` in `astro.config.ts`                  | `'baseline-widely-available'`: Lightning CSS adds the prefixes and fallbacks it needs |
+
+`pnpm lint:code` runs both rules. Some things don't follow the target:
+
+- **Not linted:** `.astro` files, so their `<style>` blocks and any `<script>` left in them; HTML
+  elements and attributes; and code that runs in Node, such as config files, `scripts/` and tests.
+  Keep a component's browser script in `src/scripts/`, as `ThemeSelect.astro` does, to have it
+  checked.
+- **Imported modules aren't lowered.** Code written in a `<script>` block is lowered to
+  `vite.build.target`, but the modules it imports are built for `esnext`, so the lint is what keeps
+  the site's own scripts inside the target.
+  Starlight, the kit and Mermaid ship as their authors built them.
+- Vite's `baseline-widely-available` is a list of browser versions fixed in each Vite release, a
+  little older than today's Widely available, so the CSS gets a few more fallbacks than it needs.
+
+There is no `browserslist` field in `package.json`, because nothing in the template reads one. If
+you add a tool that does, such as Autoprefixer, give it the same target:
+`"browserslist": ["baseline widely available"]`.
+
+### A feature outside the target
+
+In CSS, put it inside `@supports`. The rule accepts a feature inside an `@supports` block that
+tests for it, browsers without the feature skip the block, and the build adds prefixed forms to
+the test as well as the declaration:
+
+```css
+/* The header lets the page show through, blurred. backdrop-filter is outside the Baseline target;
+   without it, the page shows through the header unblurred. */
+@supports (backdrop-filter: blur(12px)) {
+  header.header {
+    backdrop-filter: blur(12px);
+  }
+}
+```
+
+Where `@supports` can't test the feature, and in TypeScript, where the rule flags a feature even
+behind a check such as `'requestIdleCallback' in window`, give it a fallback and a one-line
+exception that says what happens without it:
+
+```ts
+// eslint-disable-next-line baseline-js/use-baseline -- Limited availability; setTimeout stands in.
+const onIdle = window.requestIdleCallback ?? ((callback: () => void) => setTimeout(callback, 1));
+```
+
+In CSS, the same with `/* eslint-disable-next-line css/use-baseline -- … */`.
+
+### Changing the target
+
+Set `available` in both rules in `eslint.config.mjs` to the same value:
+
+- `'newly'` for Newly available: features in the current version of every one of those browsers,
+  without the 30 months' wait.
+- A year, such as `2025`, for features that became Baseline in that year or earlier.
+
+Leaving `vite.build.target` as it is stays safe: the build only adds fallbacks the newer target
+doesn't need. To make the build follow too, give it the oldest version of each browser in Vite's
+form, such as `['chrome141', 'edge141', 'firefox145', 'safari26.2', 'ios26.2']`;
+`npx browserslist "baseline 2025"` lists them.
 
 [readme]: https://github.com/merfolk-js/astro-mermaid-kit/blob/main/packages/astro-mermaid-kit/README.md
 [palettes]: https://github.com/merfolk-js/astro-mermaid-kit/blob/main/packages/astro-mermaid-kit/README.md#palettes

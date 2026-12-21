@@ -58,9 +58,12 @@
   --sl-color-hairline: var(--sl-color-gray-6);
 }
 
-/* The header lets the page show through, blurred. */
-header.header {
-  backdrop-filter: blur(12px);
+/* The header lets the page show through, blurred. backdrop-filter is outside the Baseline target;
+   without it, the page shows through the header unblurred. */
+@supports (backdrop-filter: blur(12px)) {
+  header.header {
+    backdrop-filter: blur(12px);
+  }
 }
 
 /* Headings, in the logo's rounded face where the system has one. */
