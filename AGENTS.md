@@ -104,7 +104,8 @@ tests.
 - Keep every page's description between about 70 and 160 characters: it is the search snippet and
   the link preview text. The home page's `head` sets a title without Starlight's " | <site title>",
   which would repeat the name there.
-- Update `CHANGELOG.md` under Unreleased for user-visible changes. Never add email addresses or
+- Update `CHANGELOG.md` under Unreleased for user-visible changes. Releasing is in
+  `CONTRIBUTING.md`. Never add email addresses or
   secrets to the repository.
 
 ## Adding a diagram

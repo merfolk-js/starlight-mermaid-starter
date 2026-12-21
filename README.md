@@ -53,6 +53,8 @@ After creating your repository, replace the template's details with your own:
 - `SECURITY.md`, `.github/ISSUE_TEMPLATE/config.yml` and `CODE_OF_CONDUCT.md`: the reporting and
   contact links.
 - `CHANGELOG.md`: clear the template's entries.
+- `.github/workflows/release.yml`: runs only in this template's repository. Set your repository's
+  name in its `if` to release your own site the same way (see CONTRIBUTING.md), or delete it.
 - `README.md`: the title and the CI badge URL.
 
 ## What's included
