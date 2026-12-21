@@ -14,7 +14,7 @@ const palette = definePalette({ preset: 'rose-teal', dark: { page: '#0f172b' } }
 
 // The template's live demo. Change it to the address your site is served from. See the Deploying
 // page.
-const site = 'https://starlight-starter.merfolkjs.com';
+const site = 'https://merfolk-starlight-starter.jasonworden.com';
 
 // https://astro.build/config
 export default defineConfig({

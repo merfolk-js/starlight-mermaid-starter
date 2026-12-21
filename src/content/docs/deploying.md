@@ -21,7 +21,7 @@ Use the Node version in `.node-version`.
 
 ## Set `site`
 
-`site` in `astro.config.ts` is the template's demo address, `https://starlight-starter.merfolkjs.com`. Set it
+`site` in `astro.config.ts` is the template's demo address, `https://merfolk-starlight-starter.jasonworden.com`. Set it
 to the address your site is served from, such as `https://docs.example.org`. Starlight uses it for canonical links and the
 sitemap, `robots.txt` names the sitemap's address from it, the share card's address is built from
 it, and the `llms.txt` files link to their siblings with it, so a wrong value points search engines,
@@ -52,7 +52,7 @@ fails the template's `ci` workflow from reaching `main`.
 
 Cloudflare Pages can also build from Git and needs no file in the repository, which suits a
 repository that must stay free of host config, such as a template: this template's demo at
-<https://starlight-starter.merfolkjs.com> uses it. For your own site on Cloudflare, prefer Workers.
+<https://merfolk-starlight-starter.jasonworden.com> uses it. For your own site on Cloudflare, prefer Workers.
 
 For the reasoning behind these choices, see
 [Deploying an Astro Site to Cloudflare: Which Setup, and Why](https://jasonworden.com/blog/deploying-astro-to-cloudflare/).

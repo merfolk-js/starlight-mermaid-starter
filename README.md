@@ -3,7 +3,7 @@
 [![ci](https://github.com/merfolk-js/starlight-mermaid-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/merfolk-js/starlight-mermaid-starter/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Live demo: [starlight-starter.merfolkjs.com](https://starlight-starter.merfolkjs.com)**, deployed from `main`.
+**Live demo: [merfolk-starlight-starter.jasonworden.com](https://merfolk-starlight-starter.jasonworden.com)**, deployed from `main`.
 
 A [Starlight](https://starlight.astro.build/) documentation starter with
 [Mermaid](https://mermaid.js.org/) diagrams. Write a `mermaid` fence in Markdown or MDX. The build
@@ -40,7 +40,7 @@ It needs Node 22.23.4+, 24.16+ or 26.3+ (26 is the default, in `.node-version`) 
 
 After creating your repository, replace the template's details with your own:
 
-- `astro.config.ts`: `site` is the template's demo address, `https://starlight-starter.merfolkjs.com`. Set
+- `astro.config.ts`: `site` is the template's demo address, `https://merfolk-starlight-starter.jasonworden.com`. Set
   it to your site's address before you deploy. Change the Starlight `title`, the GitHub link in `social`, the `sidebar` and
   the `description` passed to `starlightLlmsTxt()`, and the `og:image:alt` text in `head`.
 - `public/favicon.svg`: your icon; then run `pnpm icons` to redraw `favicon.ico` and the PNG icons
