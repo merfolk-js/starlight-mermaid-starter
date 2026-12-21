@@ -20,6 +20,9 @@ All notable changes to this project are documented here. The format follows
   phone. The home page's section headings have no link icon, which overlapped their text.
 - In the light theme, the sidebar's current page is in the darker accent, which meets the 4.5:1
   contrast minimum on its pill, and the struck-out example on the home page is less faded.
+- In the light theme, the home page's lint example prints its error in a darker pink and its
+  explanation in a darker amber, which meet the 4.5:1 contrast minimum on the example's pane. The
+  marked bad line uses the same pink. The dark theme is unchanged.
 
 ### Changed
 

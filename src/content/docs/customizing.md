@@ -14,7 +14,8 @@ sections cover the look. The rest name a kit option to change and link to the
 
 - Starlight's colour variables: slate greys and a blue accent, for the dark and the light theme.
 - The logo's three colours, `--logo-pink`, `--logo-green` and `--logo-amber`, which the home page
-  also uses.
+  also uses. In the light theme its lint example sets darker shades of the pink and amber for its
+  text, in `LintDemo.astro`, to keep 4.5:1 contrast.
 - Fonts: headings in a rounded system face where there is one, and running text in Charter or the
   system's nearest serif. No font is downloaded.
 - Small restyles: dotted outlines on inline code, a card around each diagram, and the sidebar's

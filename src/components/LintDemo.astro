@@ -42,9 +42,17 @@ const badLine = 7;
 
 <style>
   .lint-demo {
+    /* The error and its explanation are in the logo's pink and amber. As text on the light
+       theme's pane those are below 4.5:1, so there the demo takes darker shades of both. */
+    --lint-err: var(--logo-pink);
+    --lint-why: var(--logo-amber);
     display: grid;
     gap: 1rem;
     margin-top: 1.25rem;
+  }
+  :global(:root[data-theme='light']) .lint-demo {
+    --lint-err: #d11f5f;
+    --lint-why: #a15e00;
   }
   @media (width >= 50rem) {
     .lint-demo {
@@ -91,7 +99,7 @@ const badLine = 7;
   }
 
   /* The file is an Expressive Code block: drop its own frame, since the pane has one, number its
-     lines for the lint step's `7:8` to point at, and mark the bad line in the logo's pink. */
+     lines for the lint step's `7:8` to point at, and mark the bad line in the error's pink. */
   .file :global(.expressive-code) {
     --ec-brdWd: 0;
     --ec-brdRad: 0;
@@ -100,8 +108,8 @@ const badLine = 7;
     --ec-codePadBlk: 0.75rem;
     --ec-codePadInl: 2.75rem;
     --ec-codeFontSize: var(--sl-text-xs);
-    --ec-tm-markBg: color-mix(in srgb, var(--logo-pink) 18%, transparent);
-    --ec-tm-markBrdCol: var(--logo-pink);
+    --ec-tm-markBg: color-mix(in srgb, var(--lint-err) 18%, transparent);
+    --ec-tm-markBrdCol: var(--lint-err);
     margin: 0;
   }
   .file :global(.expressive-code pre) {
@@ -125,7 +133,7 @@ const badLine = 7;
     color: var(--logo-green);
   }
   .err {
-    color: var(--logo-pink);
+    color: var(--lint-err);
     font-weight: 600;
   }
   .out b {
@@ -133,7 +141,7 @@ const badLine = 7;
   }
   .out .why {
     padding-inline-start: 2.25rem;
-    color: var(--logo-amber);
+    color: var(--lint-why);
     white-space: pre-wrap;
   }
 </style>
