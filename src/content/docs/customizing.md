@@ -166,8 +166,9 @@ What follows the target:
   elements and attributes; and code that runs in Node, such as config files, `scripts/` and tests.
   Keep a component's browser script in `src/scripts/`, as `ThemeSelect.astro` does, to have it
   checked.
-- **JavaScript isn't lowered.** Astro builds client scripts for `esnext` whatever
-  `vite.build.target` says, so the lint is what keeps the site's own scripts inside the target.
+- **Imported modules aren't lowered.** Code written in a `<script>` block is lowered to
+  `vite.build.target`, but the modules it imports are built for `esnext`, so the lint is what keeps
+  the site's own scripts inside the target.
   Starlight, the kit and Mermaid ship as their authors built them.
 - Vite's `baseline-widely-available` is a list of browser versions fixed in each Vite release, a
   little older than today's Widely available, so the CSS gets a few more fallbacks than it needs.
