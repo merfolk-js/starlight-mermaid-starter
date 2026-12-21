@@ -21,6 +21,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- On narrow screens, the "On this page" bar shows the section being read on the left and the
+  "On this page" toggle on the right, as plain text in place of Starlight's bordered button. The
+  bar has a solid background, so the page no longer shows through it.
 - `@mermaid-lint/prettier-plugin` and `@mermaid-lint/markdownlint` are at 0.84.2 or later. From
   that version Prettier leaves an `mmd` fence alone, so Mermaid source shown as an unformatted
   example stays as written.
