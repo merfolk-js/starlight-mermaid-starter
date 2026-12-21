@@ -111,12 +111,14 @@ h1,
   text-decoration-color: currentcolor;
 }
 
-/* The sidebar's current page: a soft pill, in place of Starlight's solid one. */
+/* The sidebar's current page: a soft pill, in place of Starlight's solid one. Its text is the
+   strong accent, which keeps 4.5:1 on the pill in both themes; the light theme's plain accent
+   does not. */
 nav.sidebar a[aria-current='page'],
 nav.sidebar a[aria-current='page']:hover,
 nav.sidebar a[aria-current='page']:focus {
   background: var(--sl-color-accent-low);
-  color: var(--sl-color-text-accent);
+  color: var(--sl-color-accent-high);
   font-weight: 600;
 }
 nav.sidebar a {

@@ -18,6 +18,8 @@ All notable changes to this project are documented here. The format follows
 - Inline code in a heading no longer has a dotted box around it.
 - Heading link icons have more room after the heading text, so they no longer touch it on a
   phone. The home page's section headings have no link icon, which overlapped their text.
+- In the light theme, the sidebar's current page is in the darker accent, which meets the 4.5:1
+  contrast minimum on its pill, and the struck-out example on the home page is less faded.
 
 ### Changed
 
@@ -65,6 +67,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- An accessibility check in the browser tests: `tests/e2e/a11y.spec.ts` runs axe-core on the
+  home page, a docs page, the diagram pages and the 404 page, in the light and the dark theme.
 - A share card: every page links `public/og-card.png` in `og:image`, with its size and alt text,
   so a link to the site shows a picture in chat apps and social sites. Starlight set
   `twitter:card` to `summary_large_image` but added no image, so previews showed none. Customizing

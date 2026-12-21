@@ -39,6 +39,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@mermaid-lint/markdownlint": "^0.84.2",
     "@mermaid-lint/prettier-plugin": "^0.84.2",
