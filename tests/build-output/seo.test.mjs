@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { builtPages, readBuilt } from './helpers.mjs';
 
-const SITE = 'https://starlight-starter.merfolkjs.com';
+const SITE = 'https://merfolk-starlight-starter.jasonworden.com';
 const dist = fileURLToPath(new URL('../../dist/', import.meta.url));
 
 describe('link previews', () => {

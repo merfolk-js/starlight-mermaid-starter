@@ -6,7 +6,10 @@ describe('links to other sites', () => {
     const html = readBuilt(page);
     for (const [tag, href] of html.matchAll(/<a\b[^>]*href="(https?:[^"]+)"[^>]*>/g)) {
       // The site's own pages, and Starlight's social icons, which link your own repo.
-      if (new URL(href).host === 'starlight-starter.merfolkjs.com' || /rel="me"/.test(tag))
+      if (
+        new URL(href).host === 'merfolk-starlight-starter.jasonworden.com' ||
+        /rel="me"/.test(tag)
+      )
         continue;
       expect(tag, href).toMatch(/target="_blank"/);
       expect(tag, href).toMatch(/rel="[^"]*\bnoopener\b/);

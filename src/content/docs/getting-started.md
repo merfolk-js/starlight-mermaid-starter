@@ -51,7 +51,7 @@ it before you deploy.
 
 Change these before you publish:
 
-- `astro.config.ts`: `site` is the template's demo address (`https://starlight-starter.merfolkjs.com`). Set
+- `astro.config.ts`: `site` is the template's demo address (`https://merfolk-starlight-starter.jasonworden.com`). Set
   it to your site's address. Change the Starlight `title`, the GitHub link in `social`, and the `sidebar`.
 - `src/content/docs/`: replace these pages with your own.
 - `package.json`: `name`, `version`, `description` and `repository`.
