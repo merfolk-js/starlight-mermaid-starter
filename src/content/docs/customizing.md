@@ -179,30 +179,45 @@ you add a tool that does, such as Autoprefixer, give it the same target:
 
 ### A feature outside the target
 
-In CSS, put it inside `@supports`. The rule accepts a feature inside an `@supports` block that
-tests for it, browsers without the feature skip the block, and the build adds prefixed forms to
-the test as well as the declaration:
+If a browser can just skip it, write it plainly. A browser drops a declaration it doesn't
+understand and keeps the rest of the rule, so a property or value that only adds to the page needs
+no guard, and the build adds any prefixed forms the target needs. The rule still flags it, so add a
+one-line exception that says what happens without it:
 
 ```css
-/* The header lets the page show through, blurred. backdrop-filter is outside the Baseline target;
-   without it, the page shows through the header unblurred. */
-@supports (backdrop-filter: blur(12px)) {
-  header.header {
-    backdrop-filter: blur(12px);
+/* The header lets the page show through, blurred. */
+header.header {
+  /* eslint-disable-next-line css/use-baseline -- Not Widely available yet; without it, the page shows through the header unblurred. */
+  backdrop-filter: blur(12px);
+}
+```
+
+Use `@supports` when support changes what else the CSS says: a different rule for browsers without
+the feature, declarations that only make sense together, or a new selector, since a browser that
+doesn't know a selector drops the whole rule. The rule accepts a feature inside an `@supports`
+block that tests for it, and the build adds prefixed forms to the test too. A see-through panel,
+for example, is only readable with the blur behind it:
+
+```css
+.panel {
+  background: white;
+}
+
+@supports (backdrop-filter: blur(8px)) {
+  .panel {
+    background: rgb(255 255 255 / 60%);
+    backdrop-filter: blur(8px);
   }
 }
 ```
 
-Where `@supports` can't test the feature, and in TypeScript, where the rule flags a feature even
-behind a check such as `'requestIdleCallback' in window`, give it a fallback and a one-line
-exception that says what happens without it:
+In TypeScript, the rule flags a feature even behind a check such as `'requestIdleCallback' in
+window`, so give it a fallback and a one-line exception that says what happens without it:
 
 ```ts
 // eslint-disable-next-line baseline-js/use-baseline -- Limited availability; setTimeout stands in.
 const onIdle = window.requestIdleCallback ?? ((callback: () => void) => setTimeout(callback, 1));
 ```
-
-In CSS, the same with `/* eslint-disable-next-line css/use-baseline -- … */`.
 
 ### Changing the target
 
