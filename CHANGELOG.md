@@ -8,6 +8,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- A diagram's source and Enlarge buttons sit inside its card, above the diagram, instead of on
+  the card's border. The card's padding had replaced the kit's space for them.
 - The home page's title no longer repeats the site name ("Starlight Mermaid Starter | Starlight
   Mermaid Starter").
 - The 404 page is marked `noindex` and has no canonical link, so search engines don't index it as
