@@ -53,29 +53,27 @@ async function openInTheme(
  * axe with the known problems this repository can't fix set aside. Each is reported where it can
  * be fixed; remove its line once it is.
  */
-function axe(page: Page, theme: (typeof THEMES)[number]): AxeBuilder {
-  const builder = new AxeBuilder({ page })
-    // Mermaid gives each diagram's <svg> role="img" with no accessible name unless the diagram
-    // sets accTitle. The figure's caption describes it, but is not tied to the <svg>. To be fixed
-    // in astro-mermaid-kit or Mermaid; until then the rule is off for every page.
-    .disableRules(['svg-img-alt'])
-    // Starlight's search button is named "Search" while it also shows the shortcut (Ctrl K), so
-    // its visible text is not all in its name (label-content-name-mismatch). Starlight's markup.
-    .exclude('site-search button[data-open-modal]')
-    // A Markdown task list (`- [x]`) becomes a disabled checkbox with no label, its text beside it
-    // rather than tied to it (label). The markup comes from remark-gfm, through Astro's Markdown.
-    .exclude('.task-list-item > input[type="checkbox"]');
-  // The home page's lint demo prints its error and its explanation in the logo's pink and amber.
-  // The light theme's values are below 4.5:1 on the pane; darkening them is a brand decision.
-  if (theme === 'light') builder.exclude('.lint-demo .out .err').exclude('.lint-demo .out .why');
-  return builder;
+function axe(page: Page): AxeBuilder {
+  return (
+    new AxeBuilder({ page })
+      // Mermaid gives each diagram's <svg> role="img" with no accessible name unless the diagram
+      // sets accTitle. The figure's caption describes it, but is not tied to the <svg>. To be fixed
+      // in astro-mermaid-kit or Mermaid; until then the rule is off for every page.
+      .disableRules(['svg-img-alt'])
+      // Starlight's search button is named "Search" while it also shows the shortcut (Ctrl K), so
+      // its visible text is not all in its name (label-content-name-mismatch). Starlight's markup.
+      .exclude('site-search button[data-open-modal]')
+      // A Markdown task list (`- [x]`) becomes a disabled checkbox with no label, its text beside it
+      // rather than tied to it (label). The markup comes from remark-gfm, through Astro's Markdown.
+      .exclude('.task-list-item > input[type="checkbox"]')
+  );
 }
 
 for (const { name, path, diagrams } of PAGES) {
   for (const theme of THEMES) {
     test(`axe finds no accessibility violations on ${name}, ${theme} theme`, async ({ page }) => {
       await openInTheme(page, path, theme, diagrams);
-      const { violations } = await axe(page, theme).analyze();
+      const { violations } = await axe(page).analyze();
       const summary = violations.map(
         (v) => `${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(' ')).join(', ')})`,
       );
