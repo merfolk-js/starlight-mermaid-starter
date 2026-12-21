@@ -8,6 +8,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- The wavy line under a word of the home page heading has no breaks along it and no flattened
+  crests. It was a short wave repeated across the word, with a small gap at each join; it is now
+  one long wave.
 - Diagrams no longer sit on a bordered card. The card's padding replaced the kit's space above
   the diagram, which put the source and Enlarge buttons on the card's border, and its border ran
   against the caption. Figures now use the kit's own spacing.
@@ -23,9 +26,14 @@ All notable changes to this project are documented here. The format follows
   phone. The home page's section headings have no link icon, which overlapped their text.
 - In the light theme, the sidebar's current page is in the darker accent, which meets the 4.5:1
   contrast minimum on its pill, and the struck-out example on the home page is less faded.
+- In the light theme, the home page's lint example prints its error in a darker pink and its
+  explanation in a darker amber, which meet the 4.5:1 contrast minimum on the example's pane. The
+  marked bad line uses the same pink. The dark theme is unchanged.
 
 ### Changed
 
+- The home page hero keeps its drawing on phones and tablets, centred below the buttons, where it
+  was hidden below 1024px wide. Wide screens are unchanged.
 - On narrow screens, the "On this page" bar shows the section being read on the left and the
   "On this page" toggle on the right, as plain text in place of Starlight's bordered button. The
   bar has a solid background, so the page no longer shows through it.
