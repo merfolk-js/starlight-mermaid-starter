@@ -12,6 +12,11 @@ const PAGES = [
   { name: 'a docs page', path: '/getting-started/', diagrams: false },
   { name: 'the MDX diagrams page', path: '/writing-diagrams/', diagrams: true },
   { name: 'the gallery', path: '/gallery/', diagrams: true },
+  { name: 'the style guide overview', path: '/style-guide/', diagrams: false },
+  { name: 'the Markdown style guide', path: '/style-guide/markdown/', diagrams: false },
+  { name: 'the code blocks style guide', path: '/style-guide/code-blocks/', diagrams: false },
+  { name: 'the components style guide', path: '/style-guide/components/', diagrams: false },
+  { name: 'the diagrams style guide', path: '/style-guide/diagrams/', diagrams: true },
   { name: 'the 404 page', path: '/no-such-page/', diagrams: false },
 ];
 
@@ -30,6 +35,18 @@ async function openInTheme(
   await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
   if (diagrams) await expectDiagramsDrawn(page);
   await page.evaluate(() => document.fonts.ready);
+  // Expressive Code's script makes a code block that scrolls sideways focusable (tabindex="0")
+  // some time after load. Scanning before then reports scrollable-region-focusable at random.
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          [...document.querySelectorAll('.expressive-code pre')].filter(
+            (pre) => pre.scrollWidth > pre.clientWidth && !pre.hasAttribute('tabindex'),
+          ).length,
+      ),
+    )
+    .toBe(0);
 }
 
 /**
@@ -44,7 +61,10 @@ function axe(page: Page, theme: (typeof THEMES)[number]): AxeBuilder {
     .disableRules(['svg-img-alt'])
     // Starlight's search button is named "Search" while it also shows the shortcut (Ctrl K), so
     // its visible text is not all in its name (label-content-name-mismatch). Starlight's markup.
-    .exclude('site-search button[data-open-modal]');
+    .exclude('site-search button[data-open-modal]')
+    // A Markdown task list (`- [x]`) becomes a disabled checkbox with no label, its text beside it
+    // rather than tied to it (label). The markup comes from remark-gfm, through Astro's Markdown.
+    .exclude('.task-list-item > input[type="checkbox"]');
   // The home page's lint demo prints its error and its explanation in the logo's pink and amber.
   // The light theme's values are below 4.5:1 on the pane; darkening them is a brand decision.
   if (theme === 'light') builder.exclude('.lint-demo .out .err').exclude('.lint-demo .out .why');

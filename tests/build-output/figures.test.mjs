@@ -74,3 +74,25 @@ describe('MermaidDiagram in MDX', () => {
     }
   });
 });
+
+describe('style guide figures', () => {
+  it('draws a fence, a fence in a tab and the component on Diagrams', () => {
+    const html = readBuilt('style-guide/diagrams/index.html');
+    expect(diagramSources(html)).toEqual([
+      'flowchart LR\n    Write --> Check --> Publish',
+      'flowchart LR\n    Hidden["Hidden tab"] --> Shown["Drawn at full size"]',
+      'flowchart LR\n    Code --> Diagram',
+    ]);
+    expect(count(html, /<div class="mermaid-figure not-content">/g)).toBe(3);
+    expect(count(html, /<p class="mermaid-caption not-content">/g)).toBe(3);
+  });
+
+  it.each([
+    'style-guide/index.html',
+    'style-guide/markdown/index.html',
+    'style-guide/code-blocks/index.html',
+    'style-guide/components/index.html',
+  ])('draws no diagram on %s', (page) => {
+    expect(count(readBuilt(page), /<pre class="mermaid"/g)).toBe(0);
+  });
+});

@@ -1,0 +1,57 @@
+---
+title: Diagrams
+description: How the site draws a Mermaid diagram, with the figure and its caption, the Enlarge and source buttons, the theme palette, tabs and the component.
+---
+
+import { TabItem, Tabs } from '@astrojs/starlight/components';
+import { MermaidDiagram } from '@merfolk-js/astro-mermaid-kit/components';
+
+Diagrams come from this starter, through [astro-mermaid-kit](https://github.com/merfolk-js/astro-mermaid-kit).
+For one diagram of each type, see the [Diagram gallery](../../gallery/).
+
+## Figures
+
+**Starter:** the figure, its caption and its buttons.
+
+A `mermaid` fence becomes a figure:
+
+```mermaid
+flowchart LR
+    Write --> Check --> Publish
+```
+
+- The caption under it is generated: it names the diagram type and links to Mermaid's docs for it.
+- **Enlarge** opens the diagram in a dialog, where you can zoom and pan.
+- **`</>`** shows the diagram's Mermaid source under it, highlighted like the site's other code.
+
+[Writing diagrams](../../writing-diagrams/) covers these, and accessible titles.
+
+## Light and dark palettes
+
+**Starter:** the kit's rose-teal palette, in a light and a dark version.
+
+Switch the theme in the header and every diagram on the page is drawn again in the other palette.
+
+## In a tab
+
+**Starter:** a diagram in a tab that starts hidden is drawn at full size when its tab is opened.
+
+<Tabs>
+  <TabItem label="Text">A tab of text. Open the other tab to see its diagram.</TabItem>
+  <TabItem label="Diagram">
+
+```mermaid
+flowchart LR
+    Hidden["Hidden tab"] --> Shown["Drawn at full size"]
+```
+
+  </TabItem>
+</Tabs>
+
+## The `MermaidDiagram` component
+
+**Starter:** the kit's component, for MDX pages.
+
+It draws a diagram from a string, with the same caption and buttons as a fence:
+
+<MermaidDiagram code={`flowchart LR\n    Code --> Diagram`} />

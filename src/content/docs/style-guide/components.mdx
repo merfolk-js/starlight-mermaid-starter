@@ -1,0 +1,121 @@
+---
+title: Components
+description: How the site draws Starlight's components, such as asides, tabs, cards, link cards, link buttons, badges, steps and file trees, in both themes.
+---
+
+import {
+  Aside,
+  Badge,
+  Card,
+  CardGrid,
+  FileTree,
+  LinkButton,
+  LinkCard,
+  Steps,
+  TabItem,
+  Tabs,
+} from '@astrojs/starlight/components';
+
+Starlight's built-in components, as this site draws them. A **Starter:** line under a heading marks
+what this starter changes. The [overview](../) lists every addition.
+
+## Asides
+
+:::note
+A note, for something worth knowing.
+:::
+
+:::tip
+A tip, for a quicker way to do something.
+:::
+
+:::caution
+A caution, for something to be careful with.
+:::
+
+:::danger
+A danger aside, for something that can break a site or lose work.
+:::
+
+<Aside type="tip" title="A custom title">
+  The same asides, written with the `Aside` component.
+</Aside>
+
+## Tabs
+
+**Starter:** more room in the tab labels, and more space above and below the row.
+
+<Tabs>
+  <TabItem label="First">A tab of text.</TabItem>
+  <TabItem label="Second">Another tab of text.</TabItem>
+</Tabs>
+
+## Cards
+
+**Starter:** rounder corners.
+
+<CardGrid>
+  <Card title="Write" icon="pencil">
+    Add a `mermaid` fence to a page.
+  </Card>
+  <Card title="Check" icon="approve-check">
+    The lint step reports a broken diagram.
+  </Card>
+</CardGrid>
+
+## Link cards
+
+**Starter:** rounder corners, and a border in the accent colour under the pointer.
+
+<CardGrid>
+  <LinkCard
+    title="Writing diagrams"
+    description="Fences, the component and accessible titles."
+    href="../../writing-diagrams/"
+  />
+  <LinkCard title="Diagram gallery" description="One diagram of each type." href="../../gallery/" />
+</CardGrid>
+
+## Link buttons
+
+<LinkButton href="../../getting-started/">Get started</LinkButton>
+<LinkButton href="../../customizing/" variant="secondary">
+  Customizing
+</LinkButton>
+<LinkButton href="../../deploying/" variant="minimal">
+  Deploying
+</LinkButton>
+
+## Badges
+
+<Badge text="Default" /> <Badge text="Note" variant="note" /> <Badge text="Tip" variant="tip" />
+<Badge text="Caution" variant="caution" /> <Badge text="Danger" variant="danger" />
+<Badge text="Success" variant="success" />
+
+## Steps
+
+<Steps>
+
+1. Add a `mermaid` fence to a page in `src/content/docs/`.
+
+2. Run `pnpm format`, then `pnpm lint:markdown`.
+
+3. Run `pnpm dev` and check the diagram in both themes.
+
+</Steps>
+
+## File tree
+
+<FileTree>
+
+- src/
+  - content/
+    - docs/
+      - style-guide/
+        - **components.mdx** this page
+      - gallery.md
+  - styles/
+    - theme.css
+- astro.config.ts
+
+</FileTree>
