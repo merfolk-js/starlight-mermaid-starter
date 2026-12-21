@@ -85,3 +85,19 @@ test('without a saved choice the theme follows the system setting as it changes'
   await page.emulateMedia({ colorScheme: 'light' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
+
+test("the style guide's tab diagram is drawn at full size once its tab is opened", async ({
+  page,
+}) => {
+  const errors = collectErrors(page);
+  await page.goto('/style-guide/diagrams/');
+  expect(await expectDiagramsDrawn(page)).toBe(3);
+
+  const diagram = page.locator('starlight-tabs pre.mermaid > svg');
+  await expect(diagram).toBeHidden();
+  await page.getByRole('tab', { name: 'Diagram' }).click();
+  await expect(diagram).toBeVisible();
+  const box = await diagram.boundingBox();
+  expect(box?.width).toBeGreaterThan(200);
+  expect(errors).toEqual([]);
+});

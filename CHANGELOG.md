@@ -67,6 +67,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- A Style guide section, in the sidebar after the gallery: pages showing how the site draws
+  Markdown, code blocks, components and diagrams, with each of the starter's additions marked, and
+  an overview that lists them.
 - An accessibility check in the browser tests: `tests/e2e/a11y.spec.ts` runs axe-core on the
   home page, a docs page, the diagram pages and the 404 page, in the light and the dark theme.
 - A share card: every page links `public/og-card.png` in `og:image`, with its size and alt text,

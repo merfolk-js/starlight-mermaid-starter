@@ -102,6 +102,16 @@ export default defineConfig({
           items: ['getting-started', 'writing-diagrams', 'customizing', 'deploying', 'ai-tools'],
         },
         'gallery',
+        {
+          label: 'Style guide',
+          items: [
+            'style-guide',
+            'style-guide/markdown',
+            'style-guide/code-blocks',
+            'style-guide/components',
+            'style-guide/diagrams',
+          ],
+        },
       ],
     }),
   ],

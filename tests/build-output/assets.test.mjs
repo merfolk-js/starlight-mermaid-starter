@@ -57,6 +57,11 @@ it('builds every page', () => {
     'gallery/index.html',
     'getting-started/index.html',
     'index.html',
+    'style-guide/code-blocks/index.html',
+    'style-guide/components/index.html',
+    'style-guide/diagrams/index.html',
+    'style-guide/index.html',
+    'style-guide/markdown/index.html',
     'writing-diagrams/index.html',
   ]);
 });

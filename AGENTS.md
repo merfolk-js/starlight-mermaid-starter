@@ -20,7 +20,9 @@ configuration. Its sibling for plain Astro sites is
   `starlightLlmsTxt()` writes the `llms.txt` files; its `customSelectors` drop the kit's drawn
   `pre.mermaid` and Starlight's heading anchors, so each diagram comes out once, as its source.
 - `src/content/docs/`: the pages, a Starlight content collection (`src/content.config.ts`).
-  `gallery.md` holds one diagram of each type.
+  `gallery.md` holds one diagram of each type. `style-guide/` shows how the site draws Markdown, code
+  blocks, components and diagrams; a **Starter:** line under a heading marks what the starter adds
+  or restyles, and its overview lists each addition.
 - `src/styles/theme.css`: the site's look, loaded through Starlight's `customCss`: Starlight's
   colour variables as slate with a blue accent, the logo's three `--logo-*` colours, fonts, and
   small restyles of Starlight's own parts. Its dark `--sl-color-black` and the palette's dark
