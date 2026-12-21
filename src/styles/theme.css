@@ -125,23 +125,6 @@ nav.sidebar a {
   border-radius: 0.5rem;
 }
 
-/* Diagram figures sit on a card. The kit puts the source and Enlarge buttons in a gutter above the
-   diagram, at the figure's top-right corner; on the card they move in off its border, and the top
-   padding keeps the kit's half-rem between them and the diagram. */
-.sl-markdown-content .mermaid-figure {
-  padding: 3rem 1rem 1rem;
-  border: 1px solid var(--sl-color-hairline);
-  border-radius: 0.75rem;
-}
-.sl-markdown-content .mermaid-figure > .mermaid-enlarge,
-.sl-markdown-content .mermaid-figure > .mermaid-source-toggle {
-  top: 0.5rem;
-  right: 0.5rem;
-}
-.sl-markdown-content .mermaid-figure > .mermaid-source-toggle {
-  right: 2.875rem;
-}
-
 /* Cards and tabs take the rounder corners of the home page. */
 .sl-link-card,
 .card {

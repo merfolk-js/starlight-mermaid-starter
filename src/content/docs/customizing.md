@@ -17,8 +17,7 @@ sections cover the look. The rest name a kit option to change and link to the
   also uses.
 - Fonts: headings in a rounded system face where there is one, and running text in Charter or the
   system's nearest serif. No font is downloaded.
-- Small restyles: dotted outlines on inline code, a card around each diagram, and the sidebar's
-  current page.
+- Small restyles: dotted outlines on inline code and the sidebar's current page.
 
 Change a colour by editing its variable. To go back to Starlight's own look, remove the `customCss`
 line from `astro.config.ts`, and the `palette` option with it (see [Palette](#palette)). The home
