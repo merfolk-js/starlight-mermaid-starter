@@ -90,8 +90,8 @@ tests.
 - If the kit misbehaves, report it in the kit's repository rather than working around it here.
 - The browser support target is Baseline Widely available. ESLint flags features outside it:
   `css/use-baseline` (`@eslint/css`) in `.css` files and `baseline-js/use-baseline` in
-  `src/**/*.ts`. Put such a CSS feature inside `@supports`; use a one-line exception with a reason
-  only where `@supports` can't test it. "Browser support" on the Customizing page has the details.
+  `src/**/*.ts`. Write a CSS feature that a browser can skip as a plain declaration with a
+  one-line exception and a reason; use `@supports` only when the CSS without it must differ. "Browser support" on the Customizing page has the details.
 - ESLint uses type-aware typescript-eslint rules. Fix a `no-floating-promises` or `no-unsafe-*`
   report with a type or an `await` rather than disabling the rule.
 - Add a real word that typos flags to `[default.extend-words]` in `_typos.toml`.
