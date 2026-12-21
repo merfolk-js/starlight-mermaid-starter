@@ -125,13 +125,6 @@ nav.sidebar a {
   border-radius: 0.5rem;
 }
 
-/* Diagram figures sit on a card. */
-.sl-markdown-content .mermaid-figure {
-  padding: 1rem;
-  border: 1px solid var(--sl-color-hairline);
-  border-radius: 0.75rem;
-}
-
 /* Cards and tabs take the rounder corners of the home page. */
 .sl-link-card,
 .card {

@@ -8,6 +8,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- Diagrams no longer sit on a bordered card. The card's padding replaced the kit's space above
+  the diagram, which put the source and Enlarge buttons on the card's border, and its border ran
+  against the caption. Figures now use the kit's own spacing.
 - The home page's title no longer repeats the site name ("Starlight Mermaid Starter | Starlight
   Mermaid Starter").
 - The 404 page is marked `noindex` and has no canonical link, so search engines don't index it as
