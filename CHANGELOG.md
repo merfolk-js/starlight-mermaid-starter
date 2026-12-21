@@ -21,6 +21,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- `@mermaid-lint/prettier-plugin` and `@mermaid-lint/markdownlint` are at 0.84.2 or later. From
+  that version Prettier leaves an `mmd` fence alone, so Mermaid source shown as an unformatted
+  example stays as written.
 - Mermaid 13: `mermaid` `^13.0.0` and `@merfolk-js/astro-mermaid-kit` `^0.5.0`, the first kit
   release that runs on it. Diagrams are still drawn in the browser. Mermaid 13 draws labels as SVG
   text, takes its colours from CSS variables and has its own layout engine, so diagrams look a
