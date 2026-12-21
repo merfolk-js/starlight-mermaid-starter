@@ -4,7 +4,8 @@
 export default {
   // `astro sync` generates the types (astro:content) that type-aware ESLint reads.
   '*.{js,mjs,ts}': [() => 'astro sync', 'eslint --fix', 'prettier --write'],
+  '*.css': ['eslint --fix', 'prettier --write'],
   // Mermaid validation reads the markdownlint-cli2 globs, so run it over the whole set.
   '*.{md,mdx}': ['prettier --write', () => 'markdownlint-cli2'],
-  '!*.{js,mjs,ts,md,mdx}': 'prettier --write --ignore-unknown',
+  '!*.{js,mjs,ts,css,md,mdx}': 'prettier --write --ignore-unknown',
 };

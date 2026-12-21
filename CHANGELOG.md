@@ -6,6 +6,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The template targets Baseline Widely available. ESLint flags CSS (`@eslint/css`) and
+  JavaScript (`eslint-plugin-baseline-js`) features outside it, `pnpm lint:code` now covers `.css`
+  files, and `vite.build.target` follows it, so the CSS gets the prefixes and fallbacks older
+  Safari needs. "Browser support" on the Customizing page says what is checked and how to change
+  the target.
+
+### Changed
+
+- The theme switch's script moved from `ThemeSelect.astro` to `src/scripts/theme-select.ts`, so
+  ESLint checks it.
+- The header's `backdrop-filter` blur sits inside `@supports`.
+
 ### Fixed
 
 - The home page hero's outline buttons are filled with the page colour, so the hero's dot grid no

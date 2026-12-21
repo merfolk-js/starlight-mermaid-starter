@@ -19,6 +19,14 @@ const site = 'https://merfolk-starlight-starter.jasonworden.com';
 // https://astro.build/config
 export default defineConfig({
   site,
+  vite: {
+    build: {
+      // The browser support target, Baseline Widely available. Astro builds for `esnext`, so without
+      // this the CSS skips the prefixes and fallbacks that older Safari needs. See "Browser
+      // support" on the Customizing page.
+      target: 'baseline-widely-available',
+    },
+  },
   markdown: {
     // Links to other sites open in a new tab (src/lib/rehype-external-links.ts).
     rehypePlugins: [[rehypeExternalLinks as RehypePlugin, { site }]],
