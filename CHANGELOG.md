@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-21
+
 ### Fixed
 
 - The wavy line under a word of the home page heading has no breaks along it and no flattened
@@ -117,4 +119,5 @@ All notable changes to this project are documented here. The format follows
 - `/llms.txt`, `/llms-full.txt` and `/llms-small.txt` for AI tools, written by starlight-llms-txt.
   Each diagram comes out once, as its `mermaid` source, and heading anchor links are left out.
 
-[Unreleased]: https://github.com/merfolk-js/starlight-mermaid-starter/commits/main
+[Unreleased]: https://github.com/merfolk-js/starlight-mermaid-starter/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/merfolk-js/starlight-mermaid-starter/releases/tag/v0.1.0
