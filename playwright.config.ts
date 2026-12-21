@@ -5,7 +5,7 @@ import { defineConfig, devices } from '@playwright/test';
 const port = 4391;
 
 // Browser smoke tests for what only runs in a browser: diagrams drawing, the theme switch, Enlarge
-// and the source view. They run against `astro preview`, so run `pnpm build` first.
+// and the source view, and axe-core's accessibility check of the pages as drawn. They run against `astro preview`, so run `pnpm build` first.
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,

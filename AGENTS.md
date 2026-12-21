@@ -45,6 +45,8 @@ configuration. Its sibling for plain Astro sites is
   drops its canonical link and `og:url`.
 - `tests/build-output/`: Vitest checks against the built `dist/`. `tests/e2e/`: Playwright smoke
   tests in Chromium against `astro preview`, for what only runs in a browser.
+  `tests/e2e/a11y.spec.ts` runs axe-core on one page of each layout (home, docs, diagrams, 404)
+  in both themes and fails on any violation; the few it sets aside are commented there.
 - `.github/`: CI, CodeQL, Dependabot, a composite setup action, issue and pull request templates.
 
 The components are markup and CSS; the one script, the theme switch's, is covered by the browser

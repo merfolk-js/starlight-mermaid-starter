@@ -78,7 +78,8 @@ After creating your repository, replace the template's details with your own:
   `/llms.txt`, `/llms-full.txt` and `/llms-small.txt`, with each diagram as its `mermaid` source.
 - **Formatting:** Prettier with `@mermaid-lint/prettier-plugin`, which lays out diagram source.
 - **Checks:** type-aware ESLint for the config and test files, `astro check`, build-output tests
-  (Vitest) that inspect the built HTML and CSS, Playwright smoke tests in Chromium, a
+  (Vitest) that inspect the built HTML and CSS, Playwright smoke tests in Chromium with an
+  axe-core accessibility check in both themes, a
   [typos](https://github.com/crate-ci/typos) spell check and knip.
 - **Automation:** a Husky pre-commit hook that runs lint-staged on staged files, GitHub Actions CI
   with one required `ci` check, CodeQL and Dependabot.
