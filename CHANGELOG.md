@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- The home page hero's outline buttons are filled with the page colour, so the hero's dot grid no
+  longer shows through them, and tint over that colour on hover.
+
 ## [0.1.0] - 2026-12-21
 
 ### Fixed
