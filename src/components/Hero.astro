@@ -179,6 +179,14 @@ const heading = wrap(wrap(title, heroWords.wavy, 'accent'), heroWords.zoom, 'zoo
     margin: 0;
     font-weight: 600;
   }
+  /* The outline buttons are filled with the page colour so the dot grid does not show through
+     them, and take a light accent tint under the pointer. */
+  .actions :global(.sl-link-button.secondary) {
+    background-color: var(--sl-color-bg);
+  }
+  .actions :global(.sl-link-button.secondary:hover) {
+    background-color: color-mix(in srgb, var(--sl-color-text-accent) 12%, var(--sl-color-bg));
+  }
 
   /* The wavy line a linter draws under a mistake. It is a wave cut out of a pink bar, so it can
      be drawn in from the left when the page loads. */

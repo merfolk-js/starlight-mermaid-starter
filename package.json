@@ -19,7 +19,7 @@
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "lint": "pnpm lint:code && pnpm lint:markdown && pnpm lint:spelling && pnpm lint:unused && pnpm lint:workflows",
-    "lint:code": "astro sync && eslint \"**/*.{js,mjs,ts}\"",
+    "lint:code": "astro sync && eslint \"**/*.{js,mjs,ts,css}\"",
     "lint:markdown": "markdownlint-cli2",
     "lint:spelling": "typos",
     "lint:unused": "knip",
@@ -32,7 +32,7 @@
   "dependencies": {
     "@astrojs/markdown-remark": "7.4.0",
     "@astrojs/starlight": "0.43.3",
-    "@merfolk-js/astro-mermaid-kit": "^0.5.0",
+    "@merfolk-js/astro-mermaid-kit": "^0.5.2",
     "astro": "7.5.1",
     "mermaid": "^13.0.0",
     "starlight-llms-txt": "0.12.0"
@@ -40,6 +40,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
+    "@eslint/css": "^2.0.1",
     "@eslint/js": "^10.0.1",
     "@mermaid-lint/markdownlint": "^0.84.2",
     "@mermaid-lint/prettier-plugin": "^0.84.2",
@@ -48,6 +49,7 @@
     "@types/node": "^26.6.6",
     "eslint": "^10.14.0",
     "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-baseline-js": "^0.7.8",
     "globals": "^17.13.0",
     "husky": "^9.1.7",
     "knip": "^6.55.0",

@@ -60,6 +60,7 @@
 
 /* The header lets the page show through, blurred. */
 header.header {
+  /* eslint-disable-next-line css/use-baseline -- Not Widely available yet; without it, the page shows through the header unblurred. */
   backdrop-filter: blur(12px);
 }
 

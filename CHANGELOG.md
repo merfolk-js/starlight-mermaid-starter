@@ -6,6 +6,29 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The template targets Baseline Widely available. ESLint flags CSS (`@eslint/css`) and
+  JavaScript (`eslint-plugin-baseline-js`) features outside it, `pnpm lint:code` now covers `.css`
+  files, and `vite.build.target` follows it, so the CSS gets the prefixes and fallbacks older
+  Safari needs. "Browser support" on the Customizing page says what is checked and how to change
+  the target.
+
+### Changed
+
+- The theme switch's script moved from `ThemeSelect.astro` to `src/scripts/theme-select.ts`, so
+  ESLint checks it.
+- The header's `backdrop-filter` blur sits inside `@supports`.
+
+### Fixed
+
+- A page opened at a `#heading` stays there when the diagrams above it are drawn, and every drawn
+  diagram has an accessible name. Both come with `@merfolk-js/astro-mermaid-kit` 0.5.2.
+- The home page hero's outline buttons are filled with the page colour, so the hero's dot grid no
+  longer shows through them, and tint over that colour on hover.
+
+## [0.1.0] - 2026-12-21
+
 ### Fixed
 
 - The wavy line under a word of the home page heading has no breaks along it and no flattened
@@ -117,4 +140,5 @@ All notable changes to this project are documented here. The format follows
 - `/llms.txt`, `/llms-full.txt` and `/llms-small.txt` for AI tools, written by starlight-llms-txt.
   Each diagram comes out once, as its `mermaid` source, and heading anchor links are left out.
 
-[Unreleased]: https://github.com/merfolk-js/starlight-mermaid-starter/commits/main
+[Unreleased]: https://github.com/merfolk-js/starlight-mermaid-starter/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/merfolk-js/starlight-mermaid-starter/releases/tag/v0.1.0

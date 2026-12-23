@@ -35,6 +35,8 @@ configuration. Its sibling for plain Astro sites is
   a phone menu (the sidebar's links and Starlight's mobile menu footer) to the pages with no
   sidebar, the home page and the 404 page, where Starlight has none.
   `LintDemo.astro` and `Benefits.astro` are used by the home page, `src/content/docs/index.mdx`.
+- `src/scripts/theme-select.ts`: the theme switch's script, imported by `ThemeSelect.astro`. Browser
+  scripts live here rather than in `.astro` files, which ESLint doesn't read.
 - `public/favicon.svg`: the favicon, the wordmark's first initial. `scripts/icons.mjs`
   (`pnpm icons`) draws `favicon.ico`, `apple-touch-icon.png` and the `icon-*.png` files that
   `public/site.webmanifest` lists from it. `head` in `astro.config.ts` links the ICO, the
@@ -51,8 +53,8 @@ configuration. Its sibling for plain Astro sites is
   in both themes and fails on any violation; the few it sets aside are commented there.
 - `.github/`: CI, CodeQL, Dependabot, a composite setup action, issue and pull request templates.
 
-The components are markup and CSS; the one script, the theme switch's, is covered by the browser
-tests. There are no unit tests. `tests/build-output/seo.test.mjs` covers the share card, the icons,
+The components are markup and CSS; the one script, the theme switch's
+(`src/scripts/theme-select.ts`), is covered by the browser tests. There are no unit tests. `tests/build-output/seo.test.mjs` covers the share card, the icons,
 the home page's title, the 404 page and `robots.txt`.
 
 ## Commands
@@ -86,6 +88,10 @@ tests.
   option.
 - Let Prettier lay out diagram source: run `pnpm format` instead of re-indenting by hand.
 - If the kit misbehaves, report it in the kit's repository rather than working around it here.
+- The browser support target is Baseline Widely available. ESLint flags features outside it:
+  `css/use-baseline` (`@eslint/css`) in `.css` files and `baseline-js/use-baseline` in
+  `src/**/*.ts`. Write a CSS feature that a browser can skip as a plain declaration with a
+  one-line exception and a reason; use `@supports` only when the CSS without it must differ. "Browser support" on the Customizing page has the details.
 - ESLint uses type-aware typescript-eslint rules. Fix a `no-floating-promises` or `no-unsafe-*`
   report with a type or an `await` rather than disabling the rule.
 - Add a real word that typos flags to `[default.extend-words]` in `_typos.toml`.
@@ -104,7 +110,8 @@ tests.
 - Keep every page's description between about 70 and 160 characters: it is the search snippet and
   the link preview text. The home page's `head` sets a title without Starlight's " | <site title>",
   which would repeat the name there.
-- Update `CHANGELOG.md` under Unreleased for user-visible changes. Never add email addresses or
+- Update `CHANGELOG.md` under Unreleased for user-visible changes. Releasing is in
+  `CONTRIBUTING.md`. Never add email addresses or
   secrets to the repository.
 
 ## Adding a diagram

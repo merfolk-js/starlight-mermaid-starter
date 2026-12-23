@@ -53,6 +53,8 @@ After creating your repository, replace the template's details with your own:
 - `SECURITY.md`, `.github/ISSUE_TEMPLATE/config.yml` and `CODE_OF_CONDUCT.md`: the reporting and
   contact links.
 - `CHANGELOG.md`: clear the template's entries.
+- `.github/workflows/release.yml`: runs only in this template's repository. Set your repository's
+  name in its `if` to release your own site the same way (see CONTRIBUTING.md), or delete it.
 - `README.md`: the title and the CI badge URL.
 
 ## What's included
@@ -77,7 +79,10 @@ After creating your repository, replace the template's details with your own:
 - **AI-readable docs:** [starlight-llms-txt](https://delucis.github.io/starlight-llms-txt/) writes
   `/llms.txt`, `/llms-full.txt` and `/llms-small.txt`, with each diagram as its `mermaid` source.
 - **Formatting:** Prettier with `@mermaid-lint/prettier-plugin`, which lays out diagram source.
-- **Checks:** type-aware ESLint for the config and test files, `astro check`, build-output tests
+- **Browser support:** [Baseline](https://web.dev/baseline) Widely available. ESLint flags CSS
+  and JavaScript features outside it, and the build adds the CSS fallbacks it needs. The
+  Customizing page says how to change it.
+- **Checks:** type-aware ESLint for the config, script and test files, `astro check`, build-output tests
   (Vitest) that inspect the built HTML and CSS, Playwright smoke tests in Chromium with an
   axe-core accessibility check in both themes, a
   [typos](https://github.com/crate-ci/typos) spell check and knip.
@@ -97,7 +102,7 @@ There is no deploy workflow: the site is static, so pick any host. See the Deplo
 | `pnpm format`            | Formats everything with Prettier, including diagram source.        |
 | `pnpm format:check`      | Fails if anything is unformatted.                                  |
 | `pnpm lint`              | Runs every `lint:*` script below.                                  |
-| `pnpm lint:code`         | Runs ESLint on JS and TS files.                                    |
+| `pnpm lint:code`         | Runs ESLint on JS, TS and CSS files.                               |
 | `pnpm lint:markdown`     | Runs markdownlint, including Mermaid syntax validation.            |
 | `pnpm lint:spelling`     | Runs typos over the repository (needs `brew bundle`).              |
 | `pnpm lint:unused`       | Runs knip: unused files, dependencies and exports.                 |
