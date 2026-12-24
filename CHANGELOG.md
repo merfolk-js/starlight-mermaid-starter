@@ -19,7 +19,20 @@ All notable changes to this project are documented here. The format follows
 
 - The theme switch's script moved from `ThemeSelect.astro` to `src/scripts/theme-select.ts`, so
   ESLint checks it.
-- The header's `backdrop-filter` blur sits inside `@supports`.
+- On pages with a sidebar, the sidebar's edge carries on up through the header. The wordmark is a
+  little smaller, except on phones, so that it fits over the sidebar.
+- The header's `llms.txt` and GitHub links and the theme switch each sit in a box as tall as the
+  header, with a line between them. On wide docs pages the links end where the page's text does, and
+  the theme switch is over the "On this page" column.
+- The header's search has no box of its own. It fills the header from the sidebar to the links, and
+  its icon starts where the page's text does.
+- The header's search, links and theme switch share one look: grey at rest, and brighter on a tint
+  under the pointer.
+- The sidebar's list, and the home page's phone menu, are rows from edge to edge. A section's title
+  is a shaded row between lines, which stays in view on desktop while its links scroll, and the
+  current page's row is tinted with a bar at its start, in place of the soft pill.
+- The header's styles are in `src/styles/header.css` and the sidebar's in `src/styles/sidebar.css`.
+  Remove either from `customCss` in `astro.config.ts` for Starlight's own.
 
 ### Fixed
 

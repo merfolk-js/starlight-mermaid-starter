@@ -37,8 +37,9 @@ export default defineConfig({
     mermaidKit({ palette }),
     starlight({
       title: 'Starlight Mermaid Starter',
-      // The site's look: colours, fonts and small restyles of Starlight's own parts.
-      customCss: ['./src/styles/theme.css'],
+      // The site's look: colours, fonts and small restyles of Starlight's own parts, then the
+      // header's boxes and the sidebar's list. Remove either of the last two for Starlight's own.
+      customCss: ['./src/styles/theme.css', './src/styles/header.css', './src/styles/sidebar.css'],
       // The share card, shown when a link to any page is pasted into a chat app or social site.
       // Starlight sets twitter:card to summary_large_image but adds no image of its own. To use
       // your own, replace public/og-card.png (1200x630) and its alt text; see the Customizing page.

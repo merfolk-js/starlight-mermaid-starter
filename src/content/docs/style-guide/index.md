@@ -30,7 +30,7 @@ like this:
 | The header wordmark and the one-button light and dark switch                 | The header of every page                      |
 | The **llms.txt** button                                                      | The header; [Use with AI tools](../ai-tools/) |
 | A "Built with" line in the footer                                            | The footer of every page                      |
-| The sidebar's current page and the phone "On this page" bar                  | The sidebar, and the top of a page on a phone |
+| The sidebar's list and the phone "On this page" bar                          | The sidebar, and the top of a page on a phone |
 | A phone menu on the home and 404 pages                                       | [The home page](../) on a phone               |
 
 Some additions are not on a page:

@@ -1,6 +1,7 @@
 /* The site's look, on top of Starlight's: a slate page, a blue accent, the logo's three colours,
-   rounded headings and serif running text. Loaded through `customCss` in astro.config.ts. To go
-   back to Starlight's own look, remove that line; the components in src/components/ still need
+   rounded headings and serif running text. The header's boxes are in header.css and the sidebar's
+   list in sidebar.css. All three are loaded through `customCss` in astro.config.ts. To go back to
+   Starlight's own look, remove that option; the components in src/components/ still need
    the `--logo-*` and `--font-*` variables below. */
 
 :root {
@@ -112,20 +113,6 @@ h1,
   text-decoration-color: currentcolor;
 }
 
-/* The sidebar's current page: a soft pill, in place of Starlight's solid one. Its text is the
-   strong accent, which keeps 4.5:1 on the pill in both themes; the light theme's plain accent
-   does not. */
-nav.sidebar a[aria-current='page'],
-nav.sidebar a[aria-current='page']:hover,
-nav.sidebar a[aria-current='page']:focus {
-  background: var(--sl-color-accent-low);
-  color: var(--sl-color-accent-high);
-  font-weight: 600;
-}
-nav.sidebar a {
-  border-radius: 0.5rem;
-}
-
 /* Cards and tabs take the rounder corners of the home page. */
 .sl-link-card,
 .card {
@@ -193,6 +180,9 @@ starlight-tabs [role='tabpanel'][hidden]:has(pre.mermaid) {
     bottom: 0;
     z-index: 1;
     margin-top: auto;
+    /* As wide as the menu, over the rows that scroll under it. */
+    margin-inline: calc(-1 * var(--sl-sidebar-pad-x));
+    padding-inline: var(--sl-sidebar-pad-x);
     background-color: var(--sl-color-black);
   }
   /* One centred row, with room below for a phone's home bar. Starlight pads the buttons' wrapper
