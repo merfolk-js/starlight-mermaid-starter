@@ -1,6 +1,6 @@
 /* The site's look, on top of Starlight's: a slate page, a blue accent, the logo's three colours,
-   rounded headings and serif running text. The header's boxes are in header.css and the sidebar's
-   list in sidebar.css. All three are loaded through `customCss` in astro.config.ts. To go back to
+   rounded headings and serif running text. The header's boxes are in header.css, the sidebar's list
+   in sidebar.css and the search dialog in search.css. All four are loaded through `customCss` in astro.config.ts. To go back to
    Starlight's own look, remove that option; the components in src/components/ still need
    the `--logo-*` and `--font-*` variables below. */
 

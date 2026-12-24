@@ -38,8 +38,14 @@ export default defineConfig({
     starlight({
       title: 'Starlight Mermaid Starter',
       // The site's look: colours, fonts and small restyles of Starlight's own parts, then the
-      // header's boxes and the sidebar's list. Remove either of the last two for Starlight's own.
-      customCss: ['./src/styles/theme.css', './src/styles/header.css', './src/styles/sidebar.css'],
+      // header's boxes, the sidebar's list and the search dialog. Remove any of the last three for
+      // Starlight's own.
+      customCss: [
+        './src/styles/theme.css',
+        './src/styles/header.css',
+        './src/styles/sidebar.css',
+        './src/styles/search.css',
+      ],
       // The share card, shown when a link to any page is pasted into a chat app or social site.
       // Starlight sets twitter:card to summary_large_image but adds no image of its own. To use
       // your own, replace public/og-card.png (1200x630) and its alt text; see the Customizing page.
@@ -66,8 +72,8 @@ export default defineConfig({
       // Keeps the 404 page out of search results (src/lib/route-data.ts).
       routeMiddleware: './src/lib/route-data.ts',
       // The header wordmark, the theme switch, the home page hero and the footer, in place of
-      // Starlight's, an `llms.txt` button before the social links, and a phone menu on the pages
-      // with no sidebar.
+      // Starlight's, an `llms.txt` button before the social links, pages to start from in the search
+      // dialog, and a phone menu on the pages with no sidebar.
       components: {
         Header: './src/components/Header.astro',
         SiteTitle: './src/components/SiteTitle.astro',
@@ -75,6 +81,7 @@ export default defineConfig({
         Hero: './src/components/Hero.astro',
         Footer: './src/components/Footer.astro',
         SocialIcons: './src/components/SocialIcons.astro',
+        Search: './src/components/Search.astro',
       },
       // Highlights Mermaid source: in the diagrams' source view, in `mermaid` code blocks, and in
       // a `mermaid` fence shown inside a Markdown or MDX code block.

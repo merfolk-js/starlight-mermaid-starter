@@ -1,0 +1,130 @@
+---
+// Starlight's search, with a few pages to start from in its dialog until something is typed. Edit
+// `startPages` to list your own. The dialog's look is in src/styles/search.css.
+//
+// To drop the list, remove `Search` from `components` in astro.config.ts and delete this file and
+// its script, src/scripts/search-start.ts.
+import { Icon } from '@astrojs/starlight/components';
+import Default from '@astrojs/starlight/components/Search.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const startPages = [
+  {
+    href: `${base}/getting-started/`,
+    icon: 'rocket',
+    title: 'Getting started',
+    text: 'Create a site from this template',
+  },
+  {
+    href: `${base}/writing-diagrams/`,
+    icon: 'pencil',
+    title: 'Writing diagrams',
+    text: 'Add a diagram and check it',
+  },
+  {
+    href: `${base}/customizing/`,
+    icon: 'setting',
+    title: 'Customizing',
+    text: 'Theme, logo and diagram colors',
+  },
+  {
+    href: `${base}/gallery/`,
+    icon: 'puzzle',
+    title: 'Diagram gallery',
+    text: 'One diagram of each type',
+  },
+] as const;
+---
+
+<Default />
+
+<template id="search-start">
+  <nav class="search-start" aria-labelledby="search-start-label">
+    <p id="search-start-label">Start here</p>
+    <ul>
+      {
+        startPages.map(({ href, icon, title, text }) => (
+          <li>
+            <Icon name={icon} />
+            <a {href}>{title}</a>
+            <span>{text}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</template>
+
+<script>
+  import '../scripts/search-start';
+</script>
+
+<style>
+  /* Drawn like a search result. `--search-pad` is search.css's; without that file the dialog has
+     Starlight's own padding. */
+  .search-start {
+    min-height: 0;
+    margin-block-start: 1px;
+    padding: 0 var(--search-pad, 0) var(--search-pad, 0);
+    overflow-y: auto;
+  }
+  /* Pagefind hides its drawer until something is typed. */
+  :global(.search-container:has(.pagefind-ui__drawer:not(.pagefind-ui__hidden))) ~ .search-start {
+    display: none;
+  }
+  p {
+    padding-block: 0.875rem;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+  ul {
+    display: grid;
+    gap: 1px;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    align-items: center;
+    column-gap: 0.75rem;
+    padding: 0.625rem 0.75rem;
+    background-color: var(--sl-color-black);
+  }
+  li:first-child {
+    border-radius: 0.25rem 0.25rem 0 0;
+  }
+  li:last-child {
+    border-radius: 0 0 0.25rem 0.25rem;
+  }
+  li :global(svg) {
+    grid-row: span 2;
+    justify-self: center;
+    color: var(--sl-color-gray-3);
+    font-size: 1.25rem;
+  }
+  a {
+    outline: none;
+    color: var(--sl-color-white);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  /* The whole row is the link. */
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  span {
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+  li:is(:hover, :focus-within) {
+    outline: 1px solid var(--sl-color-accent-high);
+  }
+  li:focus-within {
+    background-color: var(--sl-color-accent-low);
+  }
+</style>

@@ -132,29 +132,39 @@ for (const width of [800, 1280]) {
 }
 
 for (const theme of ['dark', 'light']) {
-  test(`everything to press in the header looks the same at rest and hovered, ${theme} theme`, async ({
+  test(`everything to press in the header shares one look at rest and hovered, ${theme} theme`, async ({
     page,
   }) => {
     await page.addInitScript((t) => localStorage.setItem('starlight-theme', t), theme);
     await page.goto(DOCS);
     const rest = new Set<string>();
     const hovered = new Set<string>();
+    const filled = new Set<string>();
     const all = page.locator(`header button[data-open-modal], ${BOXES}`);
     for (const target of await all.all()) {
       const look = () =>
         target.evaluate(async (el) => {
           await Promise.all(el.getAnimations().map((a) => a.finished));
           const { color, backgroundColor } = getComputedStyle(el);
-          return `${color} on ${backgroundColor}`;
+          return { color, backgroundColor };
         });
       await page.locator('h1').hover();
-      rest.add(await look());
+      const still = await look();
+      rest.add(still.color);
+      expect(still.backgroundColor).toBe('rgba(0, 0, 0, 0)');
       await target.hover();
-      hovered.add(await look());
+      const { color, backgroundColor } = await look();
+      hovered.add(color);
+      // The theme switch's box can be as wide as "On this page", so only its icon brightens.
+      if ((await target.getAttribute('role')) === 'switch')
+        expect(backgroundColor).toBe('rgba(0, 0, 0, 0)');
+      else filled.add(backgroundColor);
     }
     expect([...rest]).toHaveLength(1);
     expect([...hovered]).toHaveLength(1);
     expect([...hovered]).not.toEqual([...rest]);
+    expect([...filled]).toHaveLength(1);
+    expect([...filled]).not.toContain('rgba(0, 0, 0, 0)');
   });
 }
 
