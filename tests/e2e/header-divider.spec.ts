@@ -201,7 +201,10 @@ test('the header keeps its spacing at every width', async ({ page }) => {
         .boundingBox();
       const box = await link.boundingBox();
       if (!shortcut || !box) throw new Error('header not drawn');
-      expect(box.x - (shortcut.x + shortcut.width), `${path} at ${width}px`).toBeGreaterThan(16);
+      // The key is at the far end of search's box, with the box's padding after it.
+      expect(box.x - (shortcut.x + shortcut.width), `${path} at ${width}px`).toBeGreaterThanOrEqual(
+        16,
+      );
     }
   }
 });
@@ -331,4 +334,19 @@ test('a title wider than the sidebar still leads home', async ({ page }) => {
   expect(title.x + title.width).toBeGreaterThan(300);
   await page.mouse.click(title.x + title.width - 4, title.y + title.height / 2);
   await expect(page).toHaveURL('/');
+});
+
+test('on the home page, search is a box as wide as a field, not the whole header', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 800 });
+  await page.goto('/');
+  const search = await page.locator('header button[data-open-modal]').boundingBox();
+  const title = await page.locator('header .site-title').boundingBox();
+  const links = await page.locator('header .right-group').boundingBox();
+  if (!search || !title || !links) throw new Error('header not drawn');
+  expect(search.width).toBe(384);
+  // Clear of the wordmark, and well short of the links.
+  expect(search.x - (title.x + title.width)).toBe(32);
+  expect(links.x - (search.x + search.width)).toBeGreaterThan(100);
 });
