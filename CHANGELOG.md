@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- `THIRD-PARTY-LICENSES`, with the notices for the Iconoir and Tabler icons in the theme toggle.
 - The template targets Baseline Widely available. ESLint flags CSS (`@eslint/css`) and
   JavaScript (`eslint-plugin-baseline-js`) features outside it, `pnpm lint:code` now covers `.css`
   files, and `vite.build.target` follows it, so the CSS gets the prefixes and fallbacks older
