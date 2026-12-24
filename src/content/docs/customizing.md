@@ -48,6 +48,10 @@ The header wordmark spells "Starlight Mermaid Starter", so replace it in your ow
 `title` from its config, or an image if you set its
 [`logo` option](https://starlight.astro.build/reference/configuration/#logo).
 
+On pages with a sidebar, a line in the header continues the sidebar's edge past the logo. Keep your
+logo or title narrower than the sidebar, or remove the `header.header::before` rule from
+`src/styles/theme.css`.
+
 The favicon is `public/favicon.svg`, the wordmark's first initial. Replace it with your own square
 SVG icon, then run `pnpm icons` to draw the rest of the set from it: `favicon.ico` for browsers
 that don't read SVG icons, `apple-touch-icon.png` for iOS home screens, and the PNG icons that

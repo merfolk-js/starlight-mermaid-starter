@@ -1,0 +1,255 @@
+import { expect, type Page, test } from '@playwright/test';
+
+// On pages with a sidebar, the sidebar's edge carries on up through the header
+// (src/styles/theme.css), and the logo has to fit beside it.
+
+const DOCS = '/getting-started/';
+
+/** The divider's horizontal position, or null where the header has none. */
+function dividerX(page: Page): Promise<number | null> {
+  return page.evaluate(() => {
+    const header = document.querySelector('header.header');
+    if (!header) throw new Error('no header');
+    const style = getComputedStyle(header, '::before');
+    return style.content === 'none' ? null : parseFloat(style.left);
+  });
+}
+
+for (const width of [800, 1280]) {
+  test(`the divider meets the sidebar and clears the logo at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(DOCS);
+    const sidebar = await page.locator('.sidebar-pane').boundingBox();
+    const logo = await page.locator('header .site-title').boundingBox();
+    const search = await page.locator('header button[data-open-modal]').boundingBox();
+    if (!sidebar || !logo || !search) throw new Error('header or sidebar not drawn');
+    const x = await dividerX(page);
+    expect(x).toBe(sidebar.x + sidebar.width - 1);
+    expect(logo.x + logo.width).toBeLessThan(sidebar.width - 8);
+    expect(Math.abs(search.x - (sidebar.x + sidebar.width))).toBeLessThan(1);
+  });
+}
+
+test('there is no divider without a sidebar beside the page', async ({ page }) => {
+  for (const path of ['/', '/no-such-page/']) {
+    await page.goto(path);
+    expect(await dividerX(page), path).toBeNull();
+  }
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(DOCS);
+  expect(await dividerX(page)).toBeNull();
+});
+
+for (const width of [1152, 1280, 1920]) {
+  test(`the header divides as the page does at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(DOCS);
+    const text = await page.locator('.sl-markdown-content').boundingBox();
+    const github = await page.locator('header [rel="me"] svg').first().boundingBox();
+    const box = await page.locator('header theme-toggle').boundingBox();
+    const toc = await page.locator('.right-sidebar').boundingBox();
+    if (!text || !github || !box || !toc) throw new Error('header or page not drawn');
+    expect(Math.abs(github.x + github.width - (text.x + text.width))).toBeLessThan(1);
+    expect(Math.abs(box.x - toc.x)).toBeLessThan(1);
+    expect(Math.abs(box.x + box.width - width)).toBeLessThan(1);
+
+    // The header is a size container; the search dialog inside it still fills the window.
+    await page.locator('header button[data-open-modal]').click();
+    const dialog = await page.locator('header dialog').boundingBox();
+    expect(dialog?.y).toBeGreaterThan(0);
+    expect(Math.abs((dialog?.x ?? 0) + (dialog?.width ?? 0) / 2 - width / 2)).toBeLessThan(10);
+  });
+}
+
+for (const width of [800, 1152, 1280, 1920]) {
+  test(`search fills the header up to the links, from the text's edge, at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(DOCS);
+    const search = page.locator('header button[data-open-modal]');
+    const box = await search.boundingBox();
+    const icon = await search.locator('svg').first().boundingBox();
+    const text = await page.locator('.sl-markdown-content').boundingBox();
+    const links = await page.locator('header .right-group').boundingBox();
+    const header = await page.locator('header.header').boundingBox();
+    if (!box || !icon || !text || !links || !header) throw new Error('header or page not drawn');
+    expect(Math.abs(icon.x - text.x)).toBeLessThan(1);
+    expect(Math.abs(box.x + box.width - links.x)).toBeLessThan(1);
+    expect(box.y).toBe(0);
+    expect(box.height).toBe(header.height - 1);
+
+    // The far end opens search too, not just the label.
+    await page.mouse.click(box.x + box.width - 8, box.y + box.height / 2);
+    await expect(page.locator('header dialog')).toBeVisible();
+  });
+}
+
+for (const width of [800, 1280]) {
+  test(`each hover tint sits evenly around what is in it at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(DOCS);
+    for (const item of ['.llms-link', '[rel="me"]', '[role="switch"]']) {
+      const target = page.locator(`header .right-group ${item}`).first();
+      const [start, end] = await target.evaluate((el) => {
+        const { left, right } = el.getBoundingClientRect();
+        // Its icon and its own text; the screen reader's label is in a <span>.
+        const drawn = [...el.childNodes].flatMap((node) => {
+          if (!(node instanceof SVGElement || node instanceof Text)) return [];
+          const range = document.createRange();
+          range.selectNode(node);
+          return [...range.getClientRects()].filter((r) => r.width > 0);
+        });
+        return [
+          Math.min(...drawn.map((r) => r.left)) - left,
+          right - Math.max(...drawn.map((r) => r.right)),
+        ];
+      });
+      expect(Math.abs(start - end), `${item}: ${start} and ${end}`).toBeLessThan(2);
+    }
+  });
+}
+
+for (const theme of ['dark', 'light']) {
+  test(`everything to press in the header looks the same at rest and hovered, ${theme} theme`, async ({
+    page,
+  }) => {
+    await page.addInitScript((t) => localStorage.setItem('starlight-theme', t), theme);
+    await page.goto(DOCS);
+    const rest = new Set<string>();
+    const hovered = new Set<string>();
+    for (const item of [
+      'button[data-open-modal]',
+      '.right-group .llms-link',
+      '.right-group [rel="me"]',
+      '.right-group [role="switch"]',
+    ]) {
+      const target = page.locator(`header ${item}`).first();
+      const look = () =>
+        target.evaluate(async (el) => {
+          await Promise.all(el.getAnimations().map((a) => a.finished));
+          const { color, backgroundColor } = getComputedStyle(el);
+          return `${color} on ${backgroundColor}`;
+        });
+      await page.locator('h1').hover();
+      rest.add(await look());
+      await target.hover();
+      hovered.add(await look());
+    }
+    expect([...rest]).toHaveLength(1);
+    expect([...hovered]).toHaveLength(1);
+    expect([...hovered]).not.toEqual([...rest]);
+  });
+}
+
+test("the header's links and theme box fill its height and reach the window's edge", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 800, height: 800 });
+  for (const path of ['/', DOCS]) {
+    await page.goto(path);
+    const header = await page.locator('header.header').boundingBox();
+    for (const item of ['.llms-link', '[rel="me"]', '[role="switch"]']) {
+      const box = await page.locator(`header .right-group ${item}`).first().boundingBox();
+      expect(box?.y, `${path} ${item}`).toBe(0);
+      expect(box?.height, `${path} ${item}`).toBe((header?.height ?? 0) - 1);
+    }
+    const boxes = await page.locator('header .right-group').boundingBox();
+    expect((boxes?.x ?? 0) + (boxes?.width ?? 0), path).toBe(800);
+  }
+});
+
+test('the header keeps its spacing at every width', async ({ page }) => {
+  for (const path of ['/', '/getting-started/']) {
+    await page.goto(path);
+    for (let width = 800; width <= 1312; width += 32) {
+      await page.setViewportSize({ width, height: 600 });
+      const link = page.locator('header .right-group .social-icons a').first();
+      await expect(link, `${path} at ${width}px`).toHaveCSS('padding-inline-start', '24px');
+      const shortcut = await page
+        .locator('header button[data-open-modal] kbd')
+        .first()
+        .boundingBox();
+      const box = await link.boundingBox();
+      if (!shortcut || !box) throw new Error('header not drawn');
+      expect(box.x - (shortcut.x + shortcut.width), `${path} at ${width}px`).toBeGreaterThan(16);
+    }
+  }
+});
+
+// What a site made from this template may change. The demo uses none of these, so each test makes
+// the change in the drawn page, as Starlight's own markup would have it.
+const header = (page: Page) =>
+  page.evaluate(() => {
+    const box = (selector: string) => {
+      const { left, right } = document.querySelector(selector)!.getBoundingClientRect();
+      return { left, right };
+    };
+    return {
+      search: box('header button[data-open-modal]'),
+      searchIcon: box('header button[data-open-modal] svg'),
+      links: box('header .right-group .social-icons'),
+      last: box('header .right-group > :nth-last-child(1 of :not(script))'),
+      text: box('.sl-markdown-content'),
+      sidebar: box('.sidebar-pane'),
+    };
+  });
+
+for (const width of [800, 1100, 1152, 1280, 1920]) {
+  test(`search still fills the header without "On this page" at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(DOCS);
+    // `tableOfContents: false`
+    await page.evaluate(() => {
+      document.documentElement.removeAttribute('data-has-toc');
+      document.querySelector('.right-sidebar-container')?.remove();
+    });
+    const { search, searchIcon, links, text, sidebar } = await header(page);
+    expect(search.left).toBeCloseTo(sidebar.right, 0);
+    expect(search.right).toBeCloseTo(links.left, 0);
+    expect(searchIcon.left).toBeCloseTo(text.left, 0);
+  });
+}
+
+for (const width of [800, 1152, 1280]) {
+  test(`Starlight's own theme menu gets the theme switch's box at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(DOCS);
+    const before = await header(page);
+    // `ThemeSelect` removed from `components`
+    await page.evaluate(() => {
+      const menu = document.createElement('starlight-theme-select');
+      menu.innerHTML = '<label><select style="width: 87px"><option>Auto</option></select></label>';
+      document.querySelector('header theme-toggle')!.replaceWith(menu);
+    });
+    const menu = page.locator('header starlight-theme-select');
+    await expect(menu).toHaveCSS('border-inline-start-width', '1px');
+    // Over "On this page" its icon is where the theme switch's is: 2px less.
+    await expect(menu).toHaveCSS('padding-inline-start', width >= 1152 ? '22px' : '24px');
+    const after = await header(page);
+    expect(after.last.right).toBeCloseTo(width, 0);
+    // Beside "On this page" the links still end where the text does.
+    if (width >= 1152) expect(after.links.right).toBeCloseTo(before.links.right, 0);
+  });
+}
+
+for (const width of [800, 900, 1100, 1280]) {
+  test(`both of Starlight's menus fit in the header at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(DOCS);
+    // `ThemeSelect` removed from `components`, and `locales` set
+    await page.evaluate(() => {
+      const menu = (tag: string, menuWidth: string) => {
+        const el = document.createElement(tag);
+        el.innerHTML = `<label><select style="width: ${menuWidth}"></select></label>`;
+        return el;
+      };
+      document
+        .querySelector('header theme-toggle')!
+        .replaceWith(menu('starlight-theme-select', '87px'), menu('starlight-lang-select', '98px'));
+    });
+    const { search, searchIcon, last } = await header(page);
+    expect(last.right).toBeCloseTo(width, 0);
+    expect(search.right - searchIcon.left).toBeGreaterThan(80);
+  });
+}
