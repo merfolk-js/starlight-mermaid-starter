@@ -67,8 +67,10 @@ for (const width of [1152, 1280, 1920]) {
     if (!text || !last || !box || !toc || !button || !icon || !heading)
       throw new Error('header or page not drawn');
     expect(Math.abs(last.x + last.width - (text.x + text.width))).toBeLessThan(1);
-    // All of the theme switch's box can be pressed, not only its icon.
-    expect(button.width).toBeCloseTo(box.width - 1, 0);
+    // Only the icon and the padding around it can be pressed, not the whole column's width.
+    expect(button.x).toBeCloseTo(box.x + 1, 0);
+    expect(button.width).toBeCloseTo(icon.width + 2 * (icon.x - button.x), 0);
+    expect(button.width).toBeLessThan(80);
     expect(Math.abs(icon.x - heading.x)).toBeLessThanOrEqual(3);
     expect(Math.abs(box.x - toc.x)).toBeLessThan(1);
     expect(Math.abs(box.x + box.width - width)).toBeLessThan(1);
@@ -155,7 +157,7 @@ for (const theme of ['dark', 'light']) {
       await target.hover();
       const { color, backgroundColor } = await look();
       hovered.add(color);
-      // The theme switch's box can be as wide as "On this page", so only its icon brightens.
+      // Only the theme switch's icon brightens.
       if ((await target.getAttribute('role')) === 'switch')
         expect(backgroundColor).toBe('rgba(0, 0, 0, 0)');
       else filled.add(backgroundColor);
