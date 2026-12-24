@@ -46,6 +46,15 @@
     --search-lead: var(--sl-content-pad-x);
     --search-pad: var(--search-lead);
   }
+  /* A page with no sidebar, such as the home page, has nothing to end search before the links, and
+     it would run most of the window's width. There it is a box of its own, as wide as a field, with
+     a line at each end. Its first line is 2rem after the wordmark: the header's gap and half a rem more. */
+  :root:not([data-has-sidebar]) header.header button[data-open-modal] {
+    --search-lead: -0.5rem;
+
+    width: min(24rem, calc(100% + var(--search-lead) + var(--sl-nav-gap)));
+    border-inline: 1px solid var(--sl-color-hairline-shade);
+  }
   /* Without "On this page" Starlight centers the text, and starts search over it. 100cqi is the
      header without its side padding. */
   :root[data-has-sidebar]:not([data-has-toc]) header.header {
