@@ -18,7 +18,10 @@ sections cover the look. The next ones name a kit option to change and link to t
   text, in `LintDemo.astro`, to keep 4.5:1 contrast.
 - Fonts: headings in a rounded system face where there is one, and running text in Charter or the
   system's nearest serif. No font is downloaded.
-- Small restyles: dotted outlines on inline code and the sidebar's current page.
+- The sidebar's list as rows from edge to edge, with each section's title in a shaded row. For
+  Starlight's own list, remove the rules whose selectors contain `.top-level`, and the rule above
+  them that sets `--row-pad`.
+- Small restyles, such as dotted outlines on inline code.
 
 Change a colour by editing its variable. To go back to Starlight's own look, remove the `customCss`
 line from `astro.config.ts`, and the `palette` option with it (see [Palette](#palette)). The home

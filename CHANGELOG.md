@@ -29,6 +29,9 @@ All notable changes to this project are documented here. The format follows
   its icon starts where the page's text does.
 - The header's search, links and theme switch share one look: grey at rest, and brighter on a tint
   under the pointer.
+- The sidebar's list, and the home page's phone menu, are rows from edge to edge. A section's title
+  is a shaded row between lines, which stays in view on desktop while its links scroll, and the
+  current page's row is tinted with a bar at its start, in place of the soft pill.
 
 ### Fixed
 

@@ -308,18 +308,103 @@ h1,
   text-decoration-color: currentcolor;
 }
 
-/* The sidebar's current page: a soft pill, in place of Starlight's solid one. Its text is the
-   strong accent, which keeps 4.5:1 on the pill in both themes; the light theme's plain accent
-   does not. */
-nav.sidebar a[aria-current='page'],
-nav.sidebar a[aria-current='page']:hover,
-nav.sidebar a[aria-current='page']:focus {
-  background: var(--sl-color-accent-low);
-  color: var(--sl-color-accent-high);
-  font-weight: 600;
+/* The sidebar's list is rows from edge to edge, to match the header's boxes: a section's title is a
+   shaded row between lines, its links are plain rows, and the current page's is tinted, with a bar
+   at its start. All of them start where the wordmark does. The home page's phone menu
+   (Header.astro) has the same list. */
+:is(.sidebar-content, .menu-content) {
+  --row-pad: var(--sl-sidebar-pad-x);
+  --row-line: 1px solid var(--sl-color-hairline-shade);
+  --row-shade: color-mix(in srgb, var(--sl-color-gray-6) 45%, var(--sl-color-black));
+
+  gap: 0;
+  padding-block-start: 0;
 }
-nav.sidebar a {
-  border-radius: 0.5rem;
+/* Starlight keeps a strip free for a scrollbar, where scrollbars take up room, even beside a list
+   too short to scroll. The rows would stop short of it. */
+:is(.sidebar-pane, .menu-pane) {
+  /* eslint-disable-next-line css/use-baseline -- Not Widely available yet; without it, no strip is kept free. */
+  scrollbar-gutter: auto;
+}
+:is(.sidebar-content, .menu-content) .top-level {
+  margin-inline: calc(-1 * var(--sl-sidebar-pad-x));
+  border-block-end: var(--row-line);
+}
+:is(.sidebar-content, .menu-content) .top-level > li + li {
+  margin-top: 0;
+  border-block-start: var(--row-line);
+}
+:is(.sidebar-content, .menu-content) .top-level ul li {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+:is(.sidebar-content, .menu-content) .top-level :is(a, summary) {
+  border-radius: 0;
+  padding-block: 0.4rem;
+  padding-inline: var(--row-pad) var(--sl-sidebar-pad-x);
+}
+:is(.sidebar-content, .menu-content) .top-level :is(a, summary):focus-visible {
+  outline-offset: -3px;
+}
+:is(.sidebar-content, .menu-content) .top-level > li > a,
+:is(.sidebar-content, .menu-content) .top-level > li > details > summary {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+:is(.sidebar-content, .menu-content) .top-level > li > details > summary {
+  background-color: var(--row-shade);
+}
+:is(.sidebar-content, .menu-content) .top-level :is(a, summary):hover {
+  background-color: var(--sl-color-gray-6);
+}
+:is(.sidebar-content, .menu-content) .top-level > li > details[open] > summary {
+  border-block-end: var(--row-line);
+}
+:is(.sidebar-content, .menu-content) .top-level > li > details > ul {
+  padding-block: 0.5rem;
+}
+/* A group inside a section is a plain row, and what is in it starts a step further in. */
+:is(.sidebar-content, .menu-content) .top-level ul .large {
+  font-size: var(--sl-text-base);
+}
+:is(.sidebar-content, .menu-content) .top-level ul ul {
+  --row-pad: calc(var(--sl-sidebar-pad-x) + 1rem);
+}
+:is(.sidebar-content, .menu-content) .top-level ul ul ul {
+  --row-pad: calc(var(--sl-sidebar-pad-x) + 2rem);
+}
+/* The strong accent keeps 4.5:1 on the tint in both themes; the light theme's plain accent does
+   not. The bar is a border, not a shadow, so that a high-contrast mode draws it. */
+:is(.sidebar-content, .menu-content) .top-level a[aria-current='page'],
+:is(.sidebar-content, .menu-content) .top-level a[aria-current='page']:is(:hover, :focus) {
+  border-inline-start: 3px solid var(--sl-color-accent);
+  padding-inline-start: calc(var(--row-pad) - 3px);
+  background-color: var(--sl-color-accent-low);
+  color: var(--sl-color-accent-high);
+}
+@media (min-width: 50rem) {
+  /* The wordmark starts at the header's padding. */
+  .sidebar-content {
+    --sl-sidebar-pad-x: var(--sl-nav-pad-x);
+  }
+  .sidebar-content .top-level ul .large {
+    font-size: var(--sl-text-sm);
+  }
+  /* A section's title stays in view while its links scroll. The pane's padding keeps a focused
+     link out from under it. */
+  .sidebar-pane {
+    scroll-padding-block-start: 3.25rem;
+  }
+  .sidebar-content .top-level > li > details > summary {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    /* Over the line above it, and over the hairline of list that rounding can leave there on a
+       display whose pixel ratio is not whole. */
+    box-shadow: 0 -1px var(--sl-color-hairline-shade);
+  }
 }
 
 /* Cards and tabs take the rounder corners of the home page. */
