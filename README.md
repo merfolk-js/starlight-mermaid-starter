@@ -129,4 +129,5 @@ browser for `pnpm test:e2e`.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Notices for work from other projects are in
+[THIRD-PARTY-LICENSES](THIRD-PARTY-LICENSES): keep that file in a site built from this template.
