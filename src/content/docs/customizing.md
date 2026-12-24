@@ -10,7 +10,7 @@ sections cover the look. The next ones name a kit option to change and link to t
 
 ## Site theme
 
-The theme is three files in `src/styles/`, loaded through Starlight's `customCss` in
+The theme is four files in `src/styles/`, loaded through Starlight's `customCss` in
 `astro.config.ts`. `theme.css` holds:
 
 - Starlight's colour variables: slate greys and a blue accent, for the dark and the light theme.
@@ -21,7 +21,7 @@ The theme is three files in `src/styles/`, loaded through Starlight's `customCss
   system's nearest serif. No font is downloaded.
 - Small restyles, such as dotted outlines on inline code.
 
-The other two stand alone. Remove either from `customCss`, and delete it, for Starlight's own:
+The other three stand alone. Remove any of them from `customCss`, and delete it, for Starlight's own:
 
 - `header.css` makes the header a row of boxes: the wordmark over the sidebar, an open search, the
   links and the theme switch. It has room for up to four `social` links beside the `llms.txt`
@@ -29,6 +29,8 @@ The other two stand alone. Remove either from `customCss`, and delete it, for St
   tighter boxes.
 - `sidebar.css` makes the sidebar's list rows from edge to edge, with each section's title in a
   shaded row that stays in view while its links scroll.
+- `search.css` makes the search dialog rows from edge to edge, with the field in view while the
+  results scroll, and highlights the words that matched.
 
 Change a colour by editing its variable. To go back to Starlight's own look, remove `customCss`
 from `astro.config.ts`, and the `palette` option with it (see [Palette](#palette)). The home
@@ -38,6 +40,10 @@ components too.
 The home page is `src/content/docs/index.mdx`. Its hero is `src/components/Hero.astro`, which
 draws the page's `hero` and `eyebrow` frontmatter, and its two other blocks are `LintDemo.astro` and
 `Benefits.astro`. Remove `Hero` from `components` in `astro.config.ts` for Starlight's hero.
+
+Until something is typed, the search dialog lists a few pages to start from. Edit `startPages` in
+`src/components/Search.astro` to list your own, or remove `Search` from `components` to drop the
+list. Search works in a built site only: run `pnpm build`, then `pnpm preview`.
 
 The theme switch in the header is `src/components/ThemeSelect.astro`: one button that flips between
 light and dark, in place of Starlight's Dark, Light and Auto menu. The footer is

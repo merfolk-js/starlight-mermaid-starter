@@ -26,19 +26,22 @@ configuration. Its sibling for plain Astro sites is
 - `src/styles/theme.css`: the site's look, loaded through Starlight's `customCss`: Starlight's
   colour variables as slate with a blue accent, the logo's three `--logo-*` colours, fonts, and
   small restyles of Starlight's own parts. Its dark `--sl-color-black` and the palette's dark
-  `page` colour in `astro.config.ts` must stay equal. `header.css` and `sidebar.css` beside it draw
-  the header's boxes and the sidebar's list. Each stands alone: a site can drop either from
-  `customCss` and get Starlight's own, so put nothing in them that other parts need.
+  `page` colour in `astro.config.ts` must stay equal. `header.css`, `sidebar.css` and `search.css`
+  beside it draw the header's boxes, the sidebar's list and the search dialog. Each stands alone: a
+  site can drop any of them from `customCss` and get Starlight's own, so put nothing in them that
+  other parts need. The search dialog's markup is Pagefind's, so check it on a Starlight bump; it
+  shows only in a built site, not in the dev server.
 - `src/components/`: `SiteTitle.astro` (the header wordmark, drawn from `src/lib/logo.ts`) and
   `ThemeSelect.astro` (a light / dark button), `Hero.astro` (the home page hero) and `Footer.astro`
   (Starlight's footer plus a "Built with" line) replace Starlight's through `components` in
   `astro.config.ts`. `SocialIcons.astro` puts an `llms.txt` button before Starlight's social links;
-  it leads to `src/content/docs/ai-tools.md`, which lists the `llms.txt` files. `Header.astro` adds
+  it leads to `src/content/docs/ai-tools.md`, which lists the `llms.txt` files. `Search.astro` lists
+  pages to start from in the search dialog until something is typed. `Header.astro` adds
   a phone menu (the sidebar's links and Starlight's mobile menu footer) to the pages with no
   sidebar, the home page and the 404 page, where Starlight has none.
   `LintDemo.astro` and `Benefits.astro` are used by the home page, `src/content/docs/index.mdx`.
-- `src/scripts/theme-select.ts`: the theme switch's script, imported by `ThemeSelect.astro`. Browser
-  scripts live here rather than in `.astro` files, which ESLint doesn't read.
+- `src/scripts/`: `theme-select.ts`, the theme switch's script, imported by `ThemeSelect.astro`, and
+  `search-start.ts`, which puts `Search.astro`'s list in the dialog. Browser scripts live here rather than in `.astro` files, which ESLint doesn't read.
 - `public/favicon.svg`: the favicon, the wordmark's first initial. `scripts/icons.mjs`
   (`pnpm icons`) draws `favicon.ico`, `apple-touch-icon.png` and the `icon-*.png` files that
   `public/site.webmanifest` lists from it. `head` in `astro.config.ts` links the ICO, the
@@ -55,8 +58,8 @@ configuration. Its sibling for plain Astro sites is
   in both themes and fails on any violation; the few it sets aside are commented there.
 - `.github/`: CI, CodeQL, Dependabot, a composite setup action, issue and pull request templates.
 
-The components are markup and CSS; the one script, the theme switch's
-(`src/scripts/theme-select.ts`), is covered by the browser tests. There are no unit tests. `tests/build-output/seo.test.mjs` covers the share card, the icons,
+The components are markup and CSS; the two scripts in `src/scripts/` are covered by the browser
+tests. There are no unit tests. `tests/build-output/seo.test.mjs` covers the share card, the icons,
 the home page's title, the 404 page and `robots.txt`.
 
 ## Commands

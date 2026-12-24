@@ -14,6 +14,8 @@ All notable changes to this project are documented here. The format follows
   files, and `vite.build.target` follows it, so the CSS gets the prefixes and fallbacks older
   Safari needs. "Browser support" on the Customizing page says what is checked and how to change
   the target.
+- Until something is typed, the search dialog lists pages to start from. Edit `startPages` in
+  `src/components/Search.astro` to list your own.
 
 ### Changed
 
@@ -26,13 +28,15 @@ All notable changes to this project are documented here. The format follows
   the theme switch is over the "On this page" column.
 - The header's search has no box of its own. It fills the header from the sidebar to the links, and
   its icon starts where the page's text does.
-- The header's search, links and theme switch share one look: grey at rest, and brighter on a tint
-  under the pointer.
+- The header's search, links and theme switch share one look: grey at rest and brighter under the
+  pointer, on a tint for the search and the links.
+- The search dialog is rows from edge to edge. The field stays in view while the results scroll,
+  "Load more results" is the last row, and the words that matched are highlighted.
 - The sidebar's list, and the home page's phone menu, are rows from edge to edge. A section's title
   is a shaded row between lines, which stays in view on desktop while its links scroll, and the
   current page's row is tinted with a bar at its start, in place of the soft pill.
-- The header's styles are in `src/styles/header.css` and the sidebar's in `src/styles/sidebar.css`.
-  Remove either from `customCss` in `astro.config.ts` for Starlight's own.
+- The header's styles are in `src/styles/header.css`, the sidebar's in `src/styles/sidebar.css` and
+  the search dialog's in `src/styles/search.css`. Remove any of them from `customCss` in `astro.config.ts` for Starlight's own.
 
 ### Fixed
 
