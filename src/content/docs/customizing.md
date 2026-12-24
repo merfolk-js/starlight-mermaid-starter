@@ -10,7 +10,8 @@ sections cover the look. The next ones name a kit option to change and link to t
 
 ## Site theme
 
-`src/styles/theme.css` holds the whole theme, loaded through Starlight's `customCss`:
+The theme is three files in `src/styles/`, loaded through Starlight's `customCss` in
+`astro.config.ts`. `theme.css` holds:
 
 - Starlight's colour variables: slate greys and a blue accent, for the dark and the light theme.
 - The logo's three colours, `--logo-pink`, `--logo-green` and `--logo-amber`, which the home page
@@ -18,13 +19,19 @@ sections cover the look. The next ones name a kit option to change and link to t
   text, in `LintDemo.astro`, to keep 4.5:1 contrast.
 - Fonts: headings in a rounded system face where there is one, and running text in Charter or the
   system's nearest serif. No font is downloaded.
-- The sidebar's list as rows from edge to edge, with each section's title in a shaded row. For
-  Starlight's own list, remove the rules whose selectors contain `.top-level`, and the rule above
-  them that sets `--row-pad`.
 - Small restyles, such as dotted outlines on inline code.
 
-Change a colour by editing its variable. To go back to Starlight's own look, remove the `customCss`
-line from `astro.config.ts`, and the `palette` option with it (see [Palette](#palette)). The home
+The other two stand alone. Remove either from `customCss`, and delete it, for Starlight's own:
+
+- `header.css` makes the header a row of boxes: the wordmark over the sidebar, an open search, the
+  links and the theme switch. It has room for up to four `social` links beside the `llms.txt`
+  button, or one beside Starlight's language menu too. From the third link on, narrower windows get
+  tighter boxes.
+- `sidebar.css` makes the sidebar's list rows from edge to edge, with each section's title in a
+  shaded row that stays in view while its links scroll.
+
+Change a colour by editing its variable. To go back to Starlight's own look, remove `customCss`
+from `astro.config.ts`, and the `palette` option with it (see [Palette](#palette)). The home
 page components still read the `--logo-*` and `--font-*` variables, so keep those or remove the
 components too.
 
@@ -53,7 +60,7 @@ The header wordmark spells "Starlight Mermaid Starter", so replace it in your ow
 
 On pages with a sidebar, a line in the header continues the sidebar's edge past the logo. Keep your
 logo or title narrower than the sidebar, or remove the `header.header::before` rule from
-`src/styles/theme.css`.
+`src/styles/header.css`.
 
 The favicon is `public/favicon.svg`, the wordmark's first initial. Replace it with your own square
 SVG icon, then run `pnpm icons` to draw the rest of the set from it: `favicon.ico` for browsers

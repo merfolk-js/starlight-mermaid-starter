@@ -32,8 +32,8 @@ const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
     color: var(--sl-color-white);
     /* A rounded face where the system has one, to match the round stroke ends. */
     font-family: var(--font-rounded);
-    /* Small enough to fit over the sidebar, inside the header's divider (theme.css). */
-    font-size: var(--sl-text-xl);
+    /* Smaller where it sits over the sidebar (header.css). */
+    font-size: var(--sl-text-h4);
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
@@ -41,6 +41,8 @@ const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
 
   .words {
     display: inline-flex;
+    /* An English name, on a right-to-left page too. */
+    direction: ltr;
     gap: 0.42em;
   }
 

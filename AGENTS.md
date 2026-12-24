@@ -26,7 +26,9 @@ configuration. Its sibling for plain Astro sites is
 - `src/styles/theme.css`: the site's look, loaded through Starlight's `customCss`: Starlight's
   colour variables as slate with a blue accent, the logo's three `--logo-*` colours, fonts, and
   small restyles of Starlight's own parts. Its dark `--sl-color-black` and the palette's dark
-  `page` colour in `astro.config.ts` must stay equal.
+  `page` colour in `astro.config.ts` must stay equal. `header.css` and `sidebar.css` beside it draw
+  the header's boxes and the sidebar's list. Each stands alone: a site can drop either from
+  `customCss` and get Starlight's own, so put nothing in them that other parts need.
 - `src/components/`: `SiteTitle.astro` (the header wordmark, drawn from `src/lib/logo.ts`) and
   `ThemeSelect.astro` (a light / dark button), `Hero.astro` (the home page hero) and `Footer.astro`
   (Starlight's footer plus a "Built with" line) replace Starlight's through `components` in

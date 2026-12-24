@@ -1,7 +1,7 @@
 import { expect, type Locator, test } from '@playwright/test';
 
 // The sidebar's list is rows from edge to edge, to match the header's boxes
-// (src/styles/theme.css).
+// (src/styles/sidebar.css).
 
 async function boxOf(locator: Locator) {
   const box = await locator.boundingBox();
@@ -19,14 +19,20 @@ function endOf(pane: Locator) {
   });
 }
 
-// `gallery` is a link of its own between two sections.
-for (const path of ['/getting-started/', '/gallery/']) {
+// A page in a section, and one with a link of its own between the sections, if there is one.
+for (const [name, link] of [
+  ['a page in a section', '> li > details a'],
+  ['a page beside the sections', '> li > a'],
+] as const) {
   for (const width of [800, 1280]) {
-    test(`rows run from edge to edge and start under the wordmark on ${path} at ${width}px`, async ({
+    test(`rows run from edge to edge and start under the wordmark on ${name} at ${width}px`, async ({
       page,
     }) => {
       await page.setViewportSize({ width, height: 800 });
-      await page.goto(path);
+      await page.goto('/getting-started/');
+      const target = page.locator('.sidebar-content .top-level').locator(link).first();
+      test.skip((await target.count()) === 0, 'the sidebar has no such link');
+      await page.goto((await target.getAttribute('href'))!);
       const wordmark = await boxOf(page.locator('header .site-title'));
       const pane = await boxOf(page.locator('.sidebar-pane'));
       const end = await endOf(page.locator('.sidebar-pane'));
@@ -55,7 +61,7 @@ test("a section's title stays in view, and a focused link is not left under it",
   await page.setViewportSize({ width: 1280, height: 240 });
   await page.goto('/getting-started/');
   const pane = page.locator('.sidebar-pane');
-  const section = page.locator('.sidebar-content .top-level > li').last();
+  const section = page.locator('.sidebar-content .top-level > li:has(> details)').last();
   const links = section.locator('a');
   await pane.evaluate((el) => {
     el.scrollTop = el.scrollHeight;
@@ -65,38 +71,71 @@ test("a section's title stays in view, and a focused link is not left under it",
 
   // Back up to a link that has scrolled away.
   await links.last().focus();
-  for (let i = (await links.count()) - 1; i > 0; i--) await page.keyboard.press('Shift+Tab');
-  await expect(links.first()).toBeFocused();
-  const link = await boxOf(links.first());
-  const after = await boxOf(section.locator('summary'));
-  expect(link.y).toBeGreaterThanOrEqual(after.y + after.height);
+  for (let i = (await links.count()) - 2; i >= 0; i--) {
+    await page.keyboard.press('Shift+Tab');
+    await expect(links.nth(i)).toBeFocused();
+    const above = await boxOf(section.locator('summary'));
+    expect((await boxOf(links.nth(i))).y, `link ${i}`).toBeGreaterThanOrEqual(
+      above.y + above.height,
+    );
+  }
 });
 
 for (const width of [375, 1280]) {
-  test(`a group inside a section steps in, and its arrow stays in line, at ${width}px`, async ({
+  test(`groups inside a section step in, and their arrows stay in line, at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/getting-started/');
     if (width < 800) await page.locator('button[popovertarget="starlight__sidebar"]').click();
-    // The demo has none, so this puts one section inside another, as Starlight would draw it.
+    // The demo has none, so this puts a copy of a section inside it, three deep, as Starlight
+    // would draw them.
     await page.evaluate(() => {
-      const [first, , last] = document.querySelectorAll('.sidebar-content .top-level > li');
-      first!.querySelector('ul')!.append(last!);
+      const section = document.querySelector('.sidebar-content .top-level > li:has(> details)')!;
+      const copy = section.cloneNode(true);
+      let list = section.querySelector('ul')!;
+      for (let depth = 0; depth < 3; depth++) {
+        const group = copy.cloneNode(true) as Element;
+        list.append(group);
+        list = group.querySelector('ul')!;
+      }
     });
-    const outer = page.locator('.sidebar-content .top-level > li > details').first();
-    const inner = outer.locator('details');
     const start = async (row: Locator) => (await boxOf(row.locator('span').first())).x;
-    const link = outer.locator('> ul > li > a').first();
-    expect(await start(inner.locator('summary'))).toBeCloseTo(await start(link), 0);
-    expect(await start(inner.locator('a').first())).toBeCloseTo((await start(link)) + 16, 0);
-    const arrows = [outer, inner].map((group) => boxOf(group.locator('> summary svg')));
-    const [a, b] = await Promise.all(arrows);
-    expect(b!.x).toBeCloseTo(a!.x, 0);
     const size = (row: Locator) => row.evaluate((el) => getComputedStyle(el).fontSize);
-    expect(await size(inner.locator('.large'))).toBe(await size(link));
+    let group = page.locator('.sidebar-content .top-level > li > details').first();
+    const arrow = (await boxOf(group.locator('> summary svg'))).x;
+    for (let depth = 0; depth < 3; depth++) {
+      const link = group.locator('> ul > li > a').first();
+      const inner = group.locator('> ul > li > details');
+      const innerLink = inner.locator('> ul > li > a').first();
+      expect(await start(inner.locator('> summary'))).toBeCloseTo(await start(link), 0);
+      expect(await start(innerLink)).toBeCloseTo((await start(link)) + 16, 0);
+      expect((await boxOf(inner.locator('> summary svg'))).x).toBeCloseTo(arrow, 0);
+      expect(await size(inner.locator('> summary .large'))).toBe(await size(link));
+      group = inner;
+    }
   });
 }
+
+test('a badge stays on one line beside a label that wraps', async ({ page }) => {
+  await page.goto('/getting-started/');
+  // A `badge` on a link beside the sections
+  const badge = await page.evaluate(() => {
+    const list = document.querySelector('.sidebar-content .top-level')!;
+    const item = document.createElement('li');
+    const link = list.querySelector('a:not([aria-current])')!.cloneNode(true) as Element;
+    link.querySelector('span')!.textContent = 'A label long enough to run on to a second line';
+    const tag = document.createElement('span');
+    tag.className = 'sl-badge';
+    tag.textContent = 'New';
+    link.append(tag);
+    item.append(link);
+    list.append(item);
+    const { width, height } = tag.getBoundingClientRect();
+    return { width, height };
+  });
+  expect(badge.width).toBeGreaterThan(badge.height);
+});
 
 for (const path of ['/', '/getting-started/']) {
   test(`on a phone the rows fill the menu's width, right under the header, on ${path}`, async ({
@@ -110,5 +149,13 @@ for (const path of ['/', '/getting-started/']) {
     expect(title.x).toBe(0);
     expect(title.width).toBeCloseTo(await endOf(page.locator(':popover-open')), 0);
     expect(title.y).toBe(header.y + header.height);
+    // No row shows beside the pinned bottom row, which is in a wrapper on pages with a sidebar.
+    const bottom = await boxOf(
+      page.locator(
+        ':popover-open :is(.sidebar-content > :has(> .mobile-preferences), .menu-content > .mobile-preferences)',
+      ),
+    );
+    expect(bottom.x).toBe(0);
+    expect(bottom.width).toBeCloseTo(await endOf(page.locator(':popover-open')), 0);
   });
 }

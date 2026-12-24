@@ -1,9 +1,21 @@
 import { expect, type Page, test } from '@playwright/test';
 
-// On pages with a sidebar, the sidebar's edge carries on up through the header
-// (src/styles/theme.css), and the logo has to fit beside it.
+// The header's boxes (src/styles/header.css). On pages with a sidebar, the sidebar's edge carries on
+// up through the header, and the logo has to fit beside it.
 
 const DOCS = '/getting-started/';
+/** The boxes on the right: each link, then the theme switch. */
+const BOXES = 'header .right-group :is(.social-icons > a, [role="switch"])';
+
+/** Leaves one social link: with three or more, narrower windows get tighter boxes. */
+function oneSocialLink(page: Page) {
+  return page.evaluate(() => {
+    for (const link of [...document.querySelectorAll('header .social-icons > [rel~="me"]')].slice(
+      1,
+    ))
+      link.remove();
+  });
+}
 
 /** The divider's horizontal position, or null where the header has none. */
 function dividerX(page: Page): Promise<number | null> {
@@ -44,12 +56,20 @@ for (const width of [1152, 1280, 1920]) {
   test(`the header divides as the page does at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto(DOCS);
+    await oneSocialLink(page);
     const text = await page.locator('.sl-markdown-content').boundingBox();
-    const github = await page.locator('header [rel="me"] svg').first().boundingBox();
+    const last = await page.locator('header .social-icons > a svg').last().boundingBox();
     const box = await page.locator('header theme-toggle').boundingBox();
     const toc = await page.locator('.right-sidebar').boundingBox();
-    if (!text || !github || !box || !toc) throw new Error('header or page not drawn');
-    expect(Math.abs(github.x + github.width - (text.x + text.width))).toBeLessThan(1);
+    const button = await page.locator('header theme-toggle button').boundingBox();
+    const icon = await page.locator('header theme-toggle svg').first().boundingBox();
+    const heading = await page.locator('.right-sidebar h2').boundingBox();
+    if (!text || !last || !box || !toc || !button || !icon || !heading)
+      throw new Error('header or page not drawn');
+    expect(Math.abs(last.x + last.width - (text.x + text.width))).toBeLessThan(1);
+    // All of the theme switch's box can be pressed, not only its icon.
+    expect(button.width).toBeCloseTo(box.width - 1, 0);
+    expect(Math.abs(icon.x - heading.x)).toBeLessThanOrEqual(3);
     expect(Math.abs(box.x - toc.x)).toBeLessThan(1);
     expect(Math.abs(box.x + box.width - width)).toBeLessThan(1);
 
@@ -89,8 +109,9 @@ for (const width of [800, 1280]) {
   test(`each hover tint sits evenly around what is in it at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto(DOCS);
-    for (const item of ['.llms-link', '[rel="me"]', '[role="switch"]']) {
-      const target = page.locator(`header .right-group ${item}`).first();
+    for (const target of await page.locator(BOXES).all()) {
+      // Over "On this page" the theme switch is as wide as the column.
+      if (width >= 1152 && (await target.getAttribute('role')) === 'switch') continue;
       const [start, end] = await target.evaluate((el) => {
         const { left, right } = el.getBoundingClientRect();
         // Its icon and its own text; the screen reader's label is in a <span>.
@@ -105,7 +126,7 @@ for (const width of [800, 1280]) {
           right - Math.max(...drawn.map((r) => r.right)),
         ];
       });
-      expect(Math.abs(start - end), `${item}: ${start} and ${end}`).toBeLessThan(2);
+      expect(Math.abs(start - end), `${target.toString()}: ${start} and ${end}`).toBeLessThan(2);
     }
   });
 }
@@ -118,13 +139,8 @@ for (const theme of ['dark', 'light']) {
     await page.goto(DOCS);
     const rest = new Set<string>();
     const hovered = new Set<string>();
-    for (const item of [
-      'button[data-open-modal]',
-      '.right-group .llms-link',
-      '.right-group [rel="me"]',
-      '.right-group [role="switch"]',
-    ]) {
-      const target = page.locator(`header ${item}`).first();
+    const all = page.locator(`header button[data-open-modal], ${BOXES}`);
+    for (const target of await all.all()) {
       const look = () =>
         target.evaluate(async (el) => {
           await Promise.all(el.getAnimations().map((a) => a.finished));
@@ -149,10 +165,10 @@ test("the header's links and theme box fill its height and reach the window's ed
   for (const path of ['/', DOCS]) {
     await page.goto(path);
     const header = await page.locator('header.header').boundingBox();
-    for (const item of ['.llms-link', '[rel="me"]', '[role="switch"]']) {
-      const box = await page.locator(`header .right-group ${item}`).first().boundingBox();
-      expect(box?.y, `${path} ${item}`).toBe(0);
-      expect(box?.height, `${path} ${item}`).toBe((header?.height ?? 0) - 1);
+    for (const target of await page.locator(BOXES).all()) {
+      const box = await target.boundingBox();
+      expect(box?.y, `${path} ${target.toString()}`).toBe(0);
+      expect(box?.height, `${path} ${target.toString()}`).toBe((header?.height ?? 0) - 1);
     }
     const boxes = await page.locator('header .right-group').boundingBox();
     expect((boxes?.x ?? 0) + (boxes?.width ?? 0), path).toBe(800);
@@ -162,6 +178,7 @@ test("the header's links and theme box fill its height and reach the window's ed
 test('the header keeps its spacing at every width', async ({ page }) => {
   for (const path of ['/', '/getting-started/']) {
     await page.goto(path);
+    await oneSocialLink(page);
     for (let width = 800; width <= 1312; width += 32) {
       await page.setViewportSize({ width, height: 600 });
       const link = page.locator('header .right-group .social-icons a').first();
@@ -215,6 +232,7 @@ for (const width of [800, 1152, 1280]) {
   test(`Starlight's own theme menu gets the theme switch's box at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto(DOCS);
+    await oneSocialLink(page);
     const before = await header(page);
     // `ThemeSelect` removed from `components`
     await page.evaluate(() => {
@@ -237,6 +255,7 @@ for (const width of [800, 900, 1100, 1280]) {
   test(`both of Starlight's menus fit in the header at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto(DOCS);
+    await oneSocialLink(page);
     // `ThemeSelect` removed from `components`, and `locales` set
     await page.evaluate(() => {
       const menu = (tag: string, menuWidth: string) => {
@@ -253,3 +272,51 @@ for (const width of [800, 900, 1100, 1280]) {
     expect(search.right - searchIcon.left).toBeGreaterThan(80);
   });
 }
+
+for (const width of [800, 1000, 1152, 1280, 1312]) {
+  test(`up to four social links fit in the header at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of ['/', DOCS]) {
+      await page.goto(path);
+      for (const count of [2, 3, 4]) {
+        // `social` with that many links
+        await page.evaluate((n) => {
+          const links = document.querySelector('header .right-group .social-icons')!;
+          const own = [...links.querySelectorAll(':scope > [rel~="me"]')];
+          for (let i = own.length; i < n; i++) links.append(own[0]!.cloneNode(true));
+        }, count);
+        const boxes = await page.evaluate(() => {
+          const box = (selector: string) =>
+            document.querySelector(selector)!.getBoundingClientRect();
+          const search = document.querySelector('header button[data-open-modal]')!;
+          const label = [...search.children].filter((el) => el.getClientRects().length > 0).at(-1)!;
+          return {
+            label: label.getBoundingClientRect().right,
+            links: box('header .right-group').left,
+            theme: box('header .right-group > :nth-last-child(1 of :not(script))'),
+            toc: document.querySelector('.right-sidebar')?.getBoundingClientRect(),
+          };
+        });
+        const name = `${count} links on ${path}`;
+        expect(boxes.label, name).toBeLessThan(boxes.links);
+        expect(boxes.theme.right, name).toBeCloseTo(width, 0);
+        if (width >= 1152 && boxes.toc)
+          expect(boxes.theme.left, name).toBeCloseTo(boxes.toc.left, 0);
+      }
+    }
+  });
+}
+
+test('a title wider than the sidebar still leads home', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 800 });
+  await page.goto(DOCS);
+  // `SiteTitle` removed from `components`, and a long `title`
+  await page.locator('header .site-title').evaluate((title) => {
+    title.textContent = 'Acme Internal Platform Documentation';
+  });
+  const title = await page.locator('header .site-title').boundingBox();
+  if (!title) throw new Error('title not drawn');
+  expect(title.x + title.width).toBeGreaterThan(300);
+  await page.mouse.click(title.x + title.width - 4, title.y + title.height / 2);
+  await expect(page).toHaveURL('/');
+});
