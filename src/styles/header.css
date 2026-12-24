@@ -105,9 +105,11 @@
   header.header .right-group :is(starlight-theme-select, starlight-lang-select) {
     padding-inline: var(--header-box-pad);
   }
-  /* The whole box is the switch. */
+  /* The switch is the icon and the padding around it, as tall as the header. Beside "On this page"
+     its box is as wide as that column, and the rest of it is not the switch. */
   header.header .right-group theme-toggle button {
-    flex: 1 0 calc(var(--header-icon) + 2 * var(--header-box-pad));
+    flex: none;
+    width: calc(var(--header-icon) + 2 * var(--header-box-pad));
     height: 100%;
     border-radius: 0;
   }
@@ -131,8 +133,7 @@
     :is(button[data-open-modal], .right-group .social-icons > a, theme-toggle button):hover {
     color: var(--sl-color-white);
   }
-  /* Not the theme switch: beside "On this page" its box is as wide as that column, too much to light
-     up for one icon. Only the icon brightens. */
+  /* Not the theme switch: only its icon brightens. */
   header.header :is(button[data-open-modal], .right-group .social-icons > a):hover {
     background-color: var(--sl-color-gray-6);
   }

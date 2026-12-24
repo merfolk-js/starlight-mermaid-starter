@@ -25,7 +25,8 @@ All notable changes to this project are documented here. The format follows
   little smaller, except on phones, so that it fits over the sidebar.
 - The header's `llms.txt` and GitHub links and the theme switch each sit in a box as tall as the
   header, with a line between them. On wide docs pages the links end where the page's text does, and
-  the theme switch is over the "On this page" column.
+  the theme switch is over the "On this page" column. Only the icon and the padding around it are
+  the switch, not the whole column's width.
 - The header's search has no box of its own. It fills the header from the sidebar to the links, and
   its icon starts where the page's text does.
 - The header's search, links and theme switch share one look: grey at rest and brighter under the
