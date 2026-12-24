@@ -30,6 +30,8 @@ All notable changes to this project are documented here. The format follows
 - The header's search has no box of its own. It fills the header from the sidebar to the links, and
   its icon starts where the page's text does. On a page with no sidebar, such as the home page, it
   is a box as wide as a field, with a line at each end.
+  Its keyboard shortcut is a square key at the far end of the box. Under the pointer the box gets an
+  accent line along its bottom edge, an accent icon and a brighter key.
 - The header's search, links and theme switch share one look: grey at rest and brighter under the
   pointer, on a tint for the search and the links.
 - The search dialog is rows from edge to edge. The field stays in view while the results scroll,

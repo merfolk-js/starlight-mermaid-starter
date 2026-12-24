@@ -201,7 +201,10 @@ test('the header keeps its spacing at every width', async ({ page }) => {
         .boundingBox();
       const box = await link.boundingBox();
       if (!shortcut || !box) throw new Error('header not drawn');
-      expect(box.x - (shortcut.x + shortcut.width), `${path} at ${width}px`).toBeGreaterThan(16);
+      // The key is at the far end of search's box, with the box's padding after it.
+      expect(box.x - (shortcut.x + shortcut.width), `${path} at ${width}px`).toBeGreaterThanOrEqual(
+        16,
+      );
     }
   }
 });
