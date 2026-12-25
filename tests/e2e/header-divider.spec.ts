@@ -156,11 +156,14 @@ for (const theme of ['dark', 'light']) {
       expect(still.backgroundColor).toBe('rgba(0, 0, 0, 0)');
       await target.hover();
       const { color, backgroundColor } = await look();
-      hovered.add(color);
-      // Only the theme switch's icon brightens.
-      if ((await target.getAttribute('role')) === 'switch')
+      // The theme switch has only its icon change (theme-switch.spec.ts).
+      if ((await target.getAttribute('role')) === 'switch') {
+        expect(color).toBe(still.color);
         expect(backgroundColor).toBe('rgba(0, 0, 0, 0)');
-      else filled.add(backgroundColor);
+        continue;
+      }
+      hovered.add(color);
+      filled.add(backgroundColor);
     }
     expect([...rest]).toHaveLength(1);
     expect([...hovered]).toHaveLength(1);

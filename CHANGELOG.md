@@ -32,8 +32,11 @@ All notable changes to this project are documented here. The format follows
   is a box as wide as a field, with a line at each end.
   Its keyboard shortcut is a square key at the far end of the box. Under the pointer the box gets an
   accent line along its bottom edge, an accent icon and a brighter key.
-- The header's search, links and theme switch share one look: grey at rest and brighter under the
-  pointer, on a tint for the search and the links.
+- The header's search, links and theme switch are the same grey at rest. The search and the links
+  are brighter under the pointer, on a tint.
+- The theme switch's icon is one drawing, in which a shadow slides over the sun to make the moon.
+  Under the pointer it turns into the other theme's icon, in color: the moon in the accent color,
+  the sun in the logo's amber. After a click it is the new theme's own icon, in grey.
 - The search dialog is rows from edge to edge. The field stays in view while the results scroll,
   "Load more results" is the last row, and the words that matched are highlighted.
 - The sidebar's list, and the home page's phone menu, are rows from edge to edge. A section's title
