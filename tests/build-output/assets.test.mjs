@@ -85,7 +85,7 @@ describe('the site theme', () => {
     }
   });
 
-  it('puts the footer on every page: the logo over the credits, and the links in columns', () => {
+  it('puts the footer on every page: the logo over the credits, and a few links in two columns', () => {
     for (const page of builtPages()) {
       const footer = /<div class="site-footer.*?<\/nav>/s.exec(readBuilt(page))?.[0] ?? '';
       const about = /<div class="footer-about.*?<\/div>/s.exec(footer)?.[0] ?? '';
@@ -97,12 +97,13 @@ describe('the site theme', () => {
       ].map(([, , name]) => name);
       expect(credits, page).toEqual(['Starlight', 'Mermaid', 'mermaid-lint', 'astro-mermaid-kit']);
 
-      // A column for each sidebar group, then the links outside a group and the social links.
+      // The first pages of the sidebar's first group, then a link to each other part of the
+      // sidebar (a group as its first page, under its name) and the social links.
       const nav = /<nav aria-label="Footer".*?<\/nav>/s.exec(footer)?.[0] ?? '';
       const headings = [...nav.matchAll(/<p id="footer-\d+"[^>]*>\s*([^<]+?)\s*<\/p>/g)].map(
         ([, heading]) => heading,
       );
-      expect(headings, page).toEqual(['Guides', 'Style guide', 'More']);
+      expect(headings, page).toEqual(['Guides', 'More']);
       const links = [...nav.matchAll(/<a href="([^"]+)"[^>]*>\s*([^<]+?)\s*<\/a>/g)].map(
         ([, href, label]) => [label, href],
       );
@@ -110,25 +111,21 @@ describe('the site theme', () => {
         ['Getting started', '/getting-started/'],
         ['Writing diagrams', '/writing-diagrams/'],
         ['Customizing', '/customizing/'],
-        ['Deploying', '/deploying/'],
-        ['Use with AI tools', '/ai-tools/'],
-        ['Overview', '/style-guide/'],
-        ['Markdown', '/style-guide/markdown/'],
-        ['Code blocks', '/style-guide/code-blocks/'],
-        ['Components', '/style-guide/components/'],
-        ['Diagrams', '/style-guide/diagrams/'],
         ['Diagram gallery', '/gallery/'],
+        ['Style guide', '/style-guide/'],
         ['GitHub', 'https://github.com/merfolk-js/starlight-mermaid-starter'],
       ]);
       expect(nav, page).toMatch(
         /<a href="https:\/\/github\.com\/[^"]+" target="_blank" rel="noopener"[^>]*>\s*GitHub\s*<\/a>/,
       );
     }
-    // The page being read is marked in its column.
-    const docs = readBuilt('getting-started/index.html');
-    const nav = /<nav aria-label="Footer".*?<\/nav>/s.exec(docs)?.[0] ?? '';
-    expect(nav).toMatch(/<a href="\/getting-started\/" aria-current="page"[^>]*>/);
-    expect(count(nav, /aria-current=/g)).toBe(1);
+    // The page being read is marked, where the footer lists it.
+    const footerNav = (page) =>
+      /<nav aria-label="Footer".*?<\/nav>/s.exec(readBuilt(page))?.[0] ?? '';
+    const docs = footerNav('getting-started/index.html');
+    expect(docs).toMatch(/<a href="\/getting-started\/" aria-current="page"[^>]*>/);
+    expect(count(docs, /aria-current=/g)).toBe(1);
+    expect(count(footerNav('deploying/index.html'), /aria-current=/g)).toBe(0);
   });
 
   it("gives each theme switch's icon masks of its own", () => {

@@ -33,8 +33,9 @@ configuration. Its sibling for plain Astro sites is
   shows only in a built site, not in the dev server.
 - `src/components/`: `SiteTitle.astro` (the header wordmark, drawn from `src/lib/logo.ts`) and
   `ThemeSelect.astro` (a light / dark button), `Hero.astro` (the home page hero) and `Footer.astro`
-  (Starlight's footer, then the logo over a line of credits beside the site's links in columns,
-  made from `sidebar` and `social`; like astro-mermaid-starter's footer, so keep the two alike)
+  (Starlight's footer, then the logo over a line of credits beside a few of the site's links in two
+  short columns, made from `sidebar` and `social`; like astro-mermaid-starter's footer, so keep the
+  two alike)
   replace Starlight's through `components` in
   `astro.config.ts`. `SocialIcons.astro` puts an `llms.txt` button before Starlight's social links;
   it leads to `src/content/docs/ai-tools.md`, which lists the `llms.txt` files. `Search.astro` lists

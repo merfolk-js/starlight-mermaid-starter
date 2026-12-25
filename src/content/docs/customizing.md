@@ -49,10 +49,11 @@ The theme switch in the header is `src/components/ThemeSelect.astro`: one button
 light and dark, in place of Starlight's Dark, Light and Auto menu. Under the pointer its icon turns
 into the other theme's: the moon in the accent colour, the sun in `--logo-amber`. The footer is
 `src/components/Footer.astro`: Starlight's own footer, then the logo over a line of credits, beside
-the site's links in columns. The columns come from `sidebar` and `social` in `astro.config.ts`: one
-for each sidebar group, then one for the links outside a group and the social links. Edit the
-`builtWith` list there to credit what your site uses, and the sentence above it to say what your
-site is. Remove either name from `components` for Starlight's own.
+a few of the site's links in two short columns. The links come from `sidebar` and `social` in
+`astro.config.ts`: the first three pages of the first sidebar group (`FEATURED` sets how many), then
+one link to each other part of the sidebar and the social links. Edit the `builtWith` list there to
+credit what your site uses, and the sentence above it to say what your site is. Remove either name
+from `components` for Starlight's own.
 
 On a phone, Starlight's menu is the sidebar, so the home page and the 404 page, which have no
 sidebar, would have no menu. `src/components/Header.astro` gives them one: the sidebar's links,

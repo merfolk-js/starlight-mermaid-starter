@@ -1,7 +1,7 @@
 import { expect, type Page, test } from '@playwright/test';
 
 // The footer (src/components/Footer.astro) is laid out by the width of the page's text: the logo
-// beside the columns on a wide home page, over them on a docs page, and two columns on a phone.
+// beside the two columns where there is room, and over them where there is not.
 
 const HOME = '/';
 const DOCS = '/getting-started/';
@@ -38,7 +38,7 @@ for (const path of [HOME, DOCS]) {
       await page.goto(path);
       const { footer, parts, scrolls } = await measure(page);
       expect(scrolls).toBe(false);
-      expect(parts.length).toBeGreaterThan(10);
+      expect(parts.length).toBeGreaterThan(8);
       for (const [i, a] of parts.entries()) {
         expect(a.left).toBeGreaterThanOrEqual(footer.left - 0.5);
         expect(a.right).toBeLessThanOrEqual(footer.right + 0.5);
@@ -55,25 +55,25 @@ for (const path of [HOME, DOCS]) {
   }
 }
 
-test('the logo is beside the columns on a wide home page, and over them on a docs page', async ({
+test('the logo is beside the columns where the text is wide, on the home page and a docs page', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(HOME);
-  const home = await measure(page);
-  expect(home.about.right).toBeLessThan(home.nav.left);
-  expect(home.columns).toBe(3);
-
-  await page.goto(DOCS);
-  const docs = await measure(page);
-  expect(docs.about.bottom).toBeLessThan(docs.nav.top);
-  expect(docs.columns).toBe(3);
+  for (const path of [HOME, DOCS]) {
+    await page.goto(path);
+    const { about, nav, columns } = await measure(page);
+    expect(about.right).toBeLessThan(nav.left);
+    expect(columns).toBe(2);
+  }
 });
 
-test('on a phone the columns are two across', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto(DOCS);
-  const { about, nav, columns } = await measure(page);
-  expect(about.bottom).toBeLessThan(nav.top);
-  expect(columns).toBe(2);
+test('the logo is over the columns where the text is narrow', async ({ page }) => {
+  // A phone, and a docs page beside its sidebar in a small window.
+  for (const width of [375, 900]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(DOCS);
+    const { about, nav, columns } = await measure(page);
+    expect(about.bottom).toBeLessThan(nav.top);
+    expect(columns).toBe(2);
+  }
 });

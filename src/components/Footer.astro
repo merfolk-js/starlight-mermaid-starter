@@ -1,11 +1,11 @@
 ---
 // The page footer: Starlight's own (the edit link, last-updated date and previous / next links),
-// then the site's: the logo over a line of credits, beside the site's links in columns. The
-// columns are a map of the site, made from `sidebar` and `social` in astro.config.ts, so they
-// need no list of their own. The credits open in a new tab. Change them to suit your site.
+// then the site's: the logo over a line of credits, beside a few of the site's links in two short
+// columns. The links are made from `sidebar` and `social` in astro.config.ts, so they need no list
+// of their own. The credits open in a new tab. Change them to suit your site.
 //
 // It is laid out by the width of the page's text, not the window's: the logo is beside the columns
-// on the home page, which is wide, and over them on a docs page.
+// where there is room, and over them on a phone.
 //
 // To go back to Starlight's footer alone, remove `Footer` from `components` in astro.config.ts
 // and delete this file.
@@ -24,6 +24,9 @@ interface FooterLink {
   external?: boolean;
 }
 
+/** How many of the first group's pages the footer lists. The sidebar has the rest. */
+const FEATURED = 3;
+
 /** Every link under a sidebar entry, a group's included, in the sidebar's order. */
 function links(entry: SidebarEntry): FooterLink[] {
   return entry.type === 'group'
@@ -31,17 +34,24 @@ function links(entry: SidebarEntry): FooterLink[] {
     : [{ label: entry.label, href: entry.href, current: entry.isCurrent }];
 }
 
-// A column for each of the sidebar's groups, then one for the links outside a group and the
-// `social` links. Edit this to add, remove or reorder the footer's links.
+/** One link for a sidebar entry: a link as it is, and a group as its first page, under its name. */
+function link(entry: SidebarEntry): FooterLink[] {
+  return links(entry)
+    .slice(0, 1)
+    .map((first) => (entry.type === 'group' ? { ...first, label: entry.label } : first));
+}
+
+// Two short columns, so the footer stays a few links however large the sidebar grows: the first
+// pages of the sidebar's first group, then one link to each of its other parts and the `social`
+// links. Edit this to add, remove or reorder the footer's links.
 const { sidebar } = Astro.locals.starlightRoute;
+const first = sidebar.find((entry) => entry.type === 'group');
 const columns: { heading: string; links: FooterLink[] }[] = [
-  ...sidebar.flatMap((entry) =>
-    entry.type === 'group' ? [{ heading: entry.label, links: links(entry) }] : [],
-  ),
+  { heading: first?.label ?? '', links: first ? links(first).slice(0, FEATURED) : [] },
   {
     heading: 'More',
     links: [
-      ...sidebar.filter(({ type }) => type === 'link').flatMap(links),
+      ...sidebar.filter((entry) => entry !== first).flatMap(link),
       ...(config.social ?? []).map(({ label, href }) => ({ label, href, external: true })),
     ],
   },
@@ -164,7 +174,7 @@ const newTab = { target: '_blank', rel: 'noopener' };
     text-decoration-color: currentcolor;
   }
 
-  /* Two columns on a phone, and as many as there are from there up. */
+  /* Side by side: each as wide as its longest link, where the row has room for that. */
   nav {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -208,12 +218,12 @@ const newTab = { target: '_blank', rel: 'noopener' };
     }
   }
 
-  /* Room for the logo beside the columns: the home page, on a wide screen. */
-  @container (min-width: 56rem) {
+  /* Room for the logo beside the columns: a docs page's text at its full width, and the home page. */
+  @container (min-width: 44rem) {
     .footer-row {
       flex-direction: row;
       justify-content: space-between;
-      gap: 4rem;
+      gap: 3rem;
     }
   }
 </style>
