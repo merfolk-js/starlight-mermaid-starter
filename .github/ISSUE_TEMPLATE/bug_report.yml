@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for the report. If the problem is a wrong or missing Mermaid diagnostic from the linter, please report it in [mermaid-lint](https://github.com/jasonworden/mermaid-lint/issues) instead. If a diagram, its caption, Enlarge or the source view misbehaves on any site, report it in [astro-mermaid-kit](https://github.com/merfolk-js/astro-mermaid-kit/issues).
+        Thanks for the report. If the problem is a wrong or missing Mermaid diagnostic from the linter, please report it in [mermaid-lint](https://github.com/jasonworden/mermaid-lint/issues) instead. If a diagram, its caption, Enlarge or the source view misbehaves on any site, report it in [astro-mermaid-kit](https://github.com/merfolk-js/mermaid-kit/issues).
   - type: textarea
     id: what-happened
     attributes:

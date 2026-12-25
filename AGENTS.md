@@ -6,7 +6,7 @@ Guidance for AI agents and contributors working in this repository.
 
 `starlight-mermaid-starter` is a public GitHub template for Starlight documentation sites with
 Mermaid diagrams. It shows one setup: `starlightMermaid()`, the Starlight plugin of
-[astro-mermaid-kit](https://github.com/merfolk-js/astro-mermaid-kit), which turns
+[astro-mermaid-kit](https://github.com/merfolk-js/mermaid-kit), which turns
 `mermaid` fences into captioned figures drawn in the browser, plus Mermaid validation and
 formatting in the lint and Prettier steps. It is a template, so keep it small and generic: no
 personal content, analytics, blog, RSS, i18n, extra search provider or deploy

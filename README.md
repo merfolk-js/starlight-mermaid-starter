@@ -18,9 +18,9 @@ flowchart LR
     Build --> Draw["the browser draws it in the current theme"]
 ```
 
-The diagrams are drawn by [astro-mermaid-kit](https://github.com/merfolk-js/astro-mermaid-kit). Its
+The diagrams are drawn by [astro-mermaid-kit](https://github.com/merfolk-js/mermaid-kit). Its
 Starlight plugin,
-[starlight-mermaid](https://github.com/merfolk-js/astro-mermaid-kit/tree/main/packages/starlight-mermaid),
+[starlight-mermaid](https://github.com/merfolk-js/mermaid-kit/tree/main/packages/starlight-mermaid),
 sets it up in one line in `astro.config.ts`:
 
 ```ts
@@ -123,7 +123,7 @@ browser for `pnpm test:e2e`.
 
 ## Related projects
 
-- [astro-mermaid-kit](https://github.com/merfolk-js/astro-mermaid-kit) draws the diagrams. Its
+- [astro-mermaid-kit](https://github.com/merfolk-js/mermaid-kit) draws the diagrams. Its
   README documents every option; this template links to it rather than repeating it. Problems with
   how a diagram, caption, Enlarge or the source view behaves belong in its issue tracker.
 - [astro-mermaid-starter](https://github.com/merfolk-js/astro-mermaid-starter) is the sibling
