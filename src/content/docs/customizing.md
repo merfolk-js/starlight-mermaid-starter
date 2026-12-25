@@ -46,7 +46,8 @@ Until something is typed, the search dialog lists a few pages to start from. Edi
 list. Search works in a built site only: run `pnpm build`, then `pnpm preview`.
 
 The theme switch in the header is `src/components/ThemeSelect.astro`: one button that flips between
-light and dark, in place of Starlight's Dark, Light and Auto menu. The footer is
+light and dark, in place of Starlight's Dark, Light and Auto menu. Under the pointer its icon turns
+into the other theme's: the moon in the accent colour, the sun in `--logo-amber`. The footer is
 `src/components/Footer.astro`: Starlight's own footer, then a "Built with" line and the `social`
 links from `astro.config.ts`. Edit the `builtWith` list there to credit what your site uses. Remove
 either name from `components` for Starlight's own.

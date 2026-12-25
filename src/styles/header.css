@@ -134,21 +134,19 @@
     margin-inline: var(--header-box-pad) auto;
   }
 
-  /* Everything to press is grey at rest and brighter under the pointer, on a tint that fills its
-     box. The accent color is left to the page's own links. */
+  /* Everything to press is grey at rest. Search and the links are brighter under the pointer, on a
+     tint that fills their box. The theme switch has no tint: its icon changes (ThemeSelect.astro). */
   header.header :is(button[data-open-modal], .right-group .social-icons > a, theme-toggle button) {
     color: var(--sl-color-gray-2);
+  }
+  header.header :is(button[data-open-modal], .right-group .social-icons > a) {
     transition:
       color 0.15s,
       background-color 0.15s;
   }
-  header.header
-    :is(button[data-open-modal], .right-group .social-icons > a, theme-toggle button):hover {
-    color: var(--sl-color-white);
-  }
-  /* Not the theme switch: only its icon brightens. */
   header.header :is(button[data-open-modal], .right-group .social-icons > a):hover {
     background-color: var(--sl-color-gray-6);
+    color: var(--sl-color-white);
   }
   /* Under the pointer the search box reads as the field it opens: an accent line under it, as
      under the dialog's field, an accent icon and a brighter key. The line is a shadow, so it takes
