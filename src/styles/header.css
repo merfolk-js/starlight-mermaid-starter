@@ -179,9 +179,17 @@
 }
 
 @media screen and (min-width: 50rem) and (max-width: 71.99rem) {
-  /* The text is not centered yet. */
-  :root[data-has-sidebar]:not([data-has-toc]) header.header button[data-open-modal] {
-    --search-pad: var(--sl-content-pad-x);
+  /* Beside "On this page" Starlight starts search at the page's side padding here, though the text is
+     centered (theme.css). The box still starts at the sidebar, and its padding brings the icon to the
+     text. */
+  :root[data-has-sidebar][data-has-toc] header.header {
+    container-type: inline-size;
+  }
+  :root[data-has-sidebar][data-has-toc] header.header button[data-open-modal] {
+    --search-pad: max(
+      var(--sl-content-pad-x),
+      (100cqi + 2 * var(--sl-nav-pad-x) - var(--sl-sidebar-width) - var(--sl-content-width)) / 2
+    );
   }
 }
 

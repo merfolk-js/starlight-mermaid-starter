@@ -199,6 +199,18 @@ starlight-tabs [role='tabpanel'][hidden]:has(pre.mermaid) {
   }
 }
 
+/* Starlight centers the text only from 72rem up. Below that, once the text is at its full width, all
+   the room left over would be on its right. The bar with "On this page" starts and ends where the
+   text does, and so does search in the header (header.css). */
+@media (max-width: 71.99rem) {
+  .content-panel > .sl-container {
+    margin-inline: auto;
+  }
+  mobile-starlight-toc summary {
+    padding-inline: max(var(--sl-content-pad-x), (100% - var(--sl-content-width)) / 2);
+  }
+}
+
 /* "On this page" on narrow screens. Starlight puts a bordered toggle on the left and the section
    being read after it. Here the section is on the left, where the eye lands, and the toggle is
    plain text on the right with a caret that points down, then up while the list is open. */
