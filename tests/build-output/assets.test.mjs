@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { roseTeal } from '@merfolk-js/astro-mermaid-kit/palettes';
+import { roseTeal } from '@merfolk-js/starlight-mermaid/palettes';
 import { builtPages, count, linkedCss, readBuilt } from './helpers.mjs';
 
 describe('kit stylesheet and palette', () => {

@@ -4,9 +4,15 @@ description: Change the site's theme, logo and favicon, the diagram palette, cap
 ---
 
 The template's look is a small layer on top of Starlight's, and its diagrams come from
-astro-mermaid-kit with one option set: `mermaidKit({ palette })` in `astro.config.ts`. The first two
-sections cover the look. The next ones name a kit option to change and link to the
-[kit's README][readme], which lists every value. The last covers the browsers the site supports.
+astro-mermaid-kit, through its Starlight plugin, with one option set: `starlightMermaid({ palette })`
+in the `plugins` of `astro.config.ts`. The first two sections cover the look. The next ones name an
+option to change and link to the [kit's README][readme], which lists every value. The plugin takes
+the same options as the `mermaidKit()` shown there. The last covers the browsers the site supports.
+
+`@merfolk-js/starlight-mermaid` is the only diagram package the site installs. It brings the kit
+with it, so where the kit's README imports from `@merfolk-js/astro-mermaid-kit/palettes` or
+`@merfolk-js/astro-mermaid-kit/components`, import from the same path of
+`@merfolk-js/starlight-mermaid` instead.
 
 ## Site theme
 
@@ -93,13 +99,13 @@ default preset is `neutral`: cool grey surfaces with one indigo accent. To use i
 out:
 
 ```ts
-mermaidKit();
+starlightMermaid();
 ```
 
 To change some colours and keep the rest, override roles per mode with `definePalette()`:
 
 ```ts
-import { definePalette } from "@merfolk-js/astro-mermaid-kit/palettes";
+import { definePalette } from "@merfolk-js/starlight-mermaid/palettes";
 
 const palette = definePalette({
   preset: "neutral",
@@ -107,7 +113,7 @@ const palette = definePalette({
   dark: { accent: "#60a5fa" },
 });
 
-mermaidKit({ palette });
+starlightMermaid({ palette });
 ```
 
 Colours must be six-digit hex. Keep each mode's `page` role equal to the page background in that
@@ -116,20 +122,22 @@ mode, `--sl-color-black` in `src/styles/theme.css`. The kit also writes the pale
 
 ## Caption wording
 
-Each caption names the diagram type: "A flowchart in Mermaid". Pass an object as `captions` to
-reword a type or to drop " in Mermaid":
+Each caption names the diagram type: "A Mermaid flowchart". Pass an object as `captions` to
+reword a type or to drop the word "Mermaid":
 
 ```ts
-mermaidKit({
+starlightMermaid({
   captions: {
-    mermaidLink: false,
+    mermaid: false,
     types: { kanban: { label: "task board", before: "task ", after: "" } },
   },
 });
 ```
 
-`captions: false` removes them. The wording is per diagram type for the whole site, never per
-diagram. See [Caption wording][captions].
+`captions: false` removes them. This wording is per diagram type, for the whole site. To add words to
+one diagram's caption, write them on its fence: see
+[Writing diagrams](../writing-diagrams/#fences). See also
+[Caption wording][captions].
 
 ## Injected assets
 
@@ -139,7 +147,7 @@ The `inject` option turns any of the three off, for example to import the styles
 cascade layer of your own:
 
 ```ts
-mermaidKit({ inject: { styles: false } });
+starlightMermaid({ inject: { styles: false } });
 ```
 
 See [Where the assets go][inject].
@@ -164,7 +172,7 @@ pnpm add -D @mermaid-lint/core
 Then change one line in `astro.config.ts`:
 
 ```ts
-mermaidKit({ validate: 'mermaid-lint' }),
+starlightMermaid({ validate: 'mermaid-lint' }),
 ```
 
 A fence that fails stays an ordinary code block, and the build logs a warning with the file and

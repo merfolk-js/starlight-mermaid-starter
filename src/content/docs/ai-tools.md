@@ -27,7 +27,7 @@ description it uses with the `description` option in `astro.config.ts`. Its link
 Each diagram is in the page twice: `pre.mermaid`, which the browser draws, and the hidden source
 view. `customSelectors` in `astro.config.ts` leaves out `pre.mermaid`, so the source view is the copy
 that reaches the files. A diagram with no source view is left out of them: `lightbox: false` or
-`sourceView: false` in `mermaidKit()` does that to every diagram, and `lightbox={false}` or
+`sourceView: false` in `starlightMermaid()` does that to every diagram, and `lightbox={false}` or
 `sourceView={false}` on a `<MermaidDiagram>` to that one.
 
 ## Removing the button

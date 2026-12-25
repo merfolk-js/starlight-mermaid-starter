@@ -3,7 +3,7 @@ title: Writing diagrams
 description: Add a diagram with a mermaid fence or the MermaidDiagram component, give it an accessible title, and check it before it ships.
 ---
 
-import { MermaidDiagram } from '@merfolk-js/astro-mermaid-kit/components';
+import { MermaidDiagram } from '@merfolk-js/starlight-mermaid/components';
 
 ## Fences
 
@@ -24,8 +24,9 @@ flowchart LR
     Draft --> Review --> Publish
 ```
 
-Do not write a caption. The kit adds one under every diagram that names its type, such as "A
-flowchart in Mermaid", and links the type to its page in the Mermaid docs.
+The kit adds a caption under every diagram that names its type, such as "A Mermaid flowchart", and
+links the type to its page in the Mermaid docs. To say more, write `caption="Review steps"` after
+`mermaid` on the fence's first line: the caption then reads "A Mermaid flowchart: Review steps".
 
 A fence nested in a list item or a block quote works the same way. A page without a diagram does
 not download Mermaid.
@@ -36,7 +37,7 @@ In an MDX page, the `<MermaidDiagram>` component draws a diagram from a string. 
 source comes from code rather than from the page's text:
 
 ```mdx
-import { MermaidDiagram } from '@merfolk-js/astro-mermaid-kit/components';
+import { MermaidDiagram } from '@merfolk-js/starlight-mermaid/components';
 
 export const steps = ['Draft', 'Review', 'Publish'];
 

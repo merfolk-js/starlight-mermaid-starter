@@ -1,9 +1,8 @@
 import type { RehypePlugin } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
-import mermaidKit from '@merfolk-js/astro-mermaid-kit';
-import { mermaidGrammar, mermaidInMarkdown } from '@merfolk-js/astro-mermaid-kit/grammar';
-import { definePalette } from '@merfolk-js/astro-mermaid-kit/palettes';
+import starlightMermaid from '@merfolk-js/starlight-mermaid';
+import { definePalette } from '@merfolk-js/starlight-mermaid/palettes';
 import starlightLlmsTxt from 'starlight-llms-txt';
 import { rehypeExternalLinks } from './src/lib/rehype-external-links';
 
@@ -32,9 +31,6 @@ export default defineConfig({
     rehypePlugins: [[rehypeExternalLinks as RehypePlugin, { site }]],
   },
   integrations: [
-    // Turns every `mermaid` fence into a captioned figure, drawn in the browser in the light or
-    // dark palette, with Enlarge and source buttons. It follows Starlight's theme switch.
-    mermaidKit({ palette }),
     starlight({
       title: 'Starlight Mermaid Starter',
       // The site's look: colours, fonts and small restyles of Starlight's own parts, then the
@@ -83,10 +79,11 @@ export default defineConfig({
         SocialIcons: './src/components/SocialIcons.astro',
         Search: './src/components/Search.astro',
       },
-      // Highlights Mermaid source: in the diagrams' source view, in `mermaid` code blocks, and in
-      // a `mermaid` fence shown inside a Markdown or MDX code block.
-      expressiveCode: { shiki: { langs: [mermaidGrammar, mermaidInMarkdown] } },
       plugins: [
+        // Turns every `mermaid` fence into a captioned figure, drawn in the browser in the light or
+        // dark palette, with Enlarge and source buttons. It follows Starlight's theme switch, and
+        // highlights Mermaid source, also in a `mermaid` fence inside a Markdown or MDX code block.
+        starlightMermaid({ palette }),
         // Writes /llms.txt, /llms-full.txt and /llms-small.txt for AI tools, with links built from
         // `site`.
         starlightLlmsTxt({

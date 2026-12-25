@@ -5,7 +5,7 @@ Guidance for AI agents and contributors working in this repository.
 ## What this is
 
 `starlight-mermaid-starter` is a public GitHub template for Starlight documentation sites with
-Mermaid diagrams. It shows one setup: `mermaidKit()` from
+Mermaid diagrams. It shows one setup: `starlightMermaid()`, the Starlight plugin of
 [astro-mermaid-kit](https://github.com/merfolk-js/mermaid-kit), which turns
 `mermaid` fences into captioned figures drawn in the browser, plus Mermaid validation and
 formatting in the lint and Prettier steps. It is a template, so keep it small and generic: no
@@ -15,8 +15,12 @@ configuration. Its sibling for plain Astro sites is
 
 ## Layout
 
-- `astro.config.ts`: Starlight and `mermaidKit()`, with the kit's `mermaidGrammar` in Starlight's
-  Expressive Code config. `site` is the address of the template's live demo, for the owner to change.
+- `astro.config.ts`: Starlight, with `starlightMermaid()` from `@merfolk-js/starlight-mermaid` in its
+  `plugins`. The plugin adds the kit and its Mermaid grammars, so don't list `mermaidKit()` or the
+  grammars too. It is the one diagram package in `package.json`: it re-exports the kit's
+  `/palettes` (`definePalette`), `/components` (`<MermaidDiagram>`) and `/mermaid-config`, so
+  import those from `@merfolk-js/starlight-mermaid` and don't add `@merfolk-js/astro-mermaid-kit`
+  beside it. `site` is the address of the template's live demo, for the owner to change.
   `starlightLlmsTxt()` writes the `llms.txt` files; its `customSelectors` drop the kit's drawn
   `pre.mermaid` and Starlight's heading anchors, so each diagram comes out once, as its source.
 - `src/content/docs/`: the pages, a Starlight content collection (`src/content.config.ts`).
@@ -88,7 +92,7 @@ tests.
 
 - Run `pnpm verify` before a pull request. CI runs the same checks and `ci` is the required status
   check.
-- Keep `mermaidKit()` to its `palette` option. The template shows the short setup; the Customizing page
+- Keep `starlightMermaid()` to its `palette` option. The template shows the short setup; the Customizing page
   shows the options and links to the kit's README instead of repeating it.
 - Mermaid validation lives in markdownlint (`@mermaid-lint/markdownlint`). Do not add a second
   validator. Markdown outside the folders in `.markdownlint-cli2.mjs` `globs` needs a glob added.
