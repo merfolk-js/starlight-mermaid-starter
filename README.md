@@ -65,8 +65,8 @@ After creating your repository, replace the template's details with your own:
   highlighted, and the `<MermaidDiagram>` component's source view is drawn by Expressive Code too,
   matching fences.
 - **Look:** a small theme on top of Starlight's (`src/styles/`), a header wordmark, a
-  one-button theme switch, a home page hero and a "Built with" footer (`src/components/`), and a
-  favicon. The Customizing page says how to change or remove each.
+  one-button theme switch, a home page hero and a footer with the logo, credits and a few of
+  the site's links (`src/components/`), and a favicon. The Customizing page says how to change or remove each.
 - **Search and link previews:** a share card on every page (`og:image`, with its size and alt
   text), a favicon set with a web manifest drawn from one SVG by `pnpm icons`, a `robots.txt` that
   names Starlight's sitemap, and a 404 page kept out of search results.

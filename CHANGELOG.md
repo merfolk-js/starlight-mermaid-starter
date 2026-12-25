@@ -19,6 +19,13 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- The footer has the logo over a line of credits, beside a few of the site's links in two short
+  columns, like astro-mermaid-starter's. The links come from `sidebar` and `social` in
+  `astro.config.ts`: the first three pages of the first sidebar group, then one link to each other
+  part of the sidebar and the social links. It is laid out by the width of the page's text: the
+  logo is beside the columns where there is room and over them where there is not. The credits are
+  shorter: "A free Starlight starter. Built with Mermaid, mermaid-lint and astro-mermaid-kit." The
+  social icons are gone from the footer; GitHub is a link in the last column.
 - The theme switch's script moved from `ThemeSelect.astro` to `src/scripts/theme-select.ts`, so
   ESLint checks it.
 - On pages with a sidebar, the sidebar's edge carries on up through the header. The wordmark is a

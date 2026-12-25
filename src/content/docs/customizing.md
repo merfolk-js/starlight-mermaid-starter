@@ -48,9 +48,12 @@ list. Search works in a built site only: run `pnpm build`, then `pnpm preview`.
 The theme switch in the header is `src/components/ThemeSelect.astro`: one button that flips between
 light and dark, in place of Starlight's Dark, Light and Auto menu. Under the pointer its icon turns
 into the other theme's: the moon in the accent colour, the sun in `--logo-amber`. The footer is
-`src/components/Footer.astro`: Starlight's own footer, then a "Built with" line and the `social`
-links from `astro.config.ts`. Edit the `builtWith` list there to credit what your site uses. Remove
-either name from `components` for Starlight's own.
+`src/components/Footer.astro`: Starlight's own footer, then the logo over a line of credits, beside
+a few of the site's links in two short columns. The links come from `sidebar` and `social` in
+`astro.config.ts`: the first three pages of the first sidebar group (`FEATURED` sets how many), then
+one link to each other part of the sidebar and the social links. Edit the `builtWith` list there to
+credit what your site uses, and the sentence above it to say what your site is. Remove either name
+from `components` for Starlight's own.
 
 On a phone, Starlight's menu is the sidebar, so the home page and the 404 page, which have no
 sidebar, would have no menu. `src/components/Header.astro` gives them one: the sidebar's links,
