@@ -17,8 +17,10 @@ configuration. Its sibling for plain Astro sites is
 
 - `astro.config.ts`: Starlight, with `starlightMermaid()` from `@merfolk-js/starlight-mermaid` in its
   `plugins`. The plugin adds the kit and its Mermaid grammars, so don't list `mermaidKit()` or the
-  grammars too. `@merfolk-js/astro-mermaid-kit` stays a dependency of its own for the imports from it
-  (`definePalette`, `<MermaidDiagram>`); bump the two together. `site` is the address of the template's live demo, for the owner to change.
+  grammars too. It is the one diagram package in `package.json`: it re-exports the kit's
+  `/palettes` (`definePalette`), `/components` (`<MermaidDiagram>`) and `/mermaid-config`, so
+  import those from `@merfolk-js/starlight-mermaid` and don't add `@merfolk-js/astro-mermaid-kit`
+  beside it. `site` is the address of the template's live demo, for the owner to change.
   `starlightLlmsTxt()` writes the `llms.txt` files; its `customSelectors` drop the kit's drawn
   `pre.mermaid` and Starlight's heading anchors, so each diagram comes out once, as its source.
 - `src/content/docs/`: the pages, a Starlight content collection (`src/content.config.ts`).

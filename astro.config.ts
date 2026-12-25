@@ -1,8 +1,8 @@
 import type { RehypePlugin } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
-import { definePalette } from '@merfolk-js/astro-mermaid-kit/palettes';
 import starlightMermaid from '@merfolk-js/starlight-mermaid';
+import { definePalette } from '@merfolk-js/starlight-mermaid/palettes';
 import starlightLlmsTxt from 'starlight-llms-txt';
 import { rehypeExternalLinks } from './src/lib/rehype-external-links';
 

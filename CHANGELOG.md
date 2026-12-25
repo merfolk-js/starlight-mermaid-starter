@@ -21,7 +21,12 @@ All notable changes to this project are documented here. The format follows
 
 - Diagrams are set up by astro-mermaid-kit's Starlight plugin, `@merfolk-js/starlight-mermaid`: one
   `starlightMermaid({ palette })` line in Starlight's `plugins`, in place of `mermaidKit()` in
-  `integrations` and the two Mermaid grammars in `expressiveCode`. It takes the same options.
+  `integrations` and the two Mermaid grammars in `expressiveCode`. It takes the same options. It is
+  the only diagram package to install: it brings the kit with it, and `definePalette` and
+  `<MermaidDiagram>` are imported from `@merfolk-js/starlight-mermaid/palettes` and
+  `@merfolk-js/starlight-mermaid/components`. If your site was made from an earlier version of
+  this template, change those two imports and remove `@merfolk-js/astro-mermaid-kit` from
+  `package.json`.
 - astro-mermaid-kit is now 0.8. Captions read "A Mermaid flowchart" instead of "A flowchart in
   Mermaid", and a fence can add words of its own with `caption="…"`. If you set
   `captions.mermaidLink`, rename it to `captions.mermaid`.

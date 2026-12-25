@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { roseTeal } from '@merfolk-js/astro-mermaid-kit/palettes';
+import { roseTeal } from '@merfolk-js/starlight-mermaid/palettes';
 import { collectErrors, expectDiagramsDrawn, hexToRgb } from './helpers';
 
 test('every gallery diagram is drawn as an SVG without a console error', async ({ page }) => {

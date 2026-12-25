@@ -67,7 +67,8 @@ After creating your repository, replace the template's details with your own:
 
 - **Diagrams:** `starlightMermaid()`, astro-mermaid-kit's Starlight plugin, with the `rose-teal`
   palette and the default captions, the Enlarge dialog and the source view. The theme switch drives
-  the light and dark palettes. The plugin gives Expressive Code the kit's Mermaid grammar, so diagram
+  the light and dark palettes. `@merfolk-js/starlight-mermaid` is the one package it needs: the
+  plugin brings the kit with it. The plugin gives Expressive Code the kit's Mermaid grammar, so diagram
   source is highlighted, and the `<MermaidDiagram>` component's source view is drawn by Expressive Code too,
   matching fences.
 - **Look:** a small theme on top of Starlight's (`src/styles/`), a header wordmark, a

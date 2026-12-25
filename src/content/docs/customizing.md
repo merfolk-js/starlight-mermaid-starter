@@ -9,6 +9,11 @@ in the `plugins` of `astro.config.ts`. The first two sections cover the look. Th
 option to change and link to the [kit's README][readme], which lists every value. The plugin takes
 the same options as the `mermaidKit()` shown there. The last covers the browsers the site supports.
 
+`@merfolk-js/starlight-mermaid` is the only diagram package the site installs. It brings the kit
+with it, so where the kit's README imports from `@merfolk-js/astro-mermaid-kit/palettes` or
+`@merfolk-js/astro-mermaid-kit/components`, import from the same path of
+`@merfolk-js/starlight-mermaid` instead.
+
 ## Site theme
 
 The theme is four files in `src/styles/`, loaded through Starlight's `customCss` in
@@ -100,7 +105,7 @@ starlightMermaid();
 To change some colours and keep the rest, override roles per mode with `definePalette()`:
 
 ```ts
-import { definePalette } from "@merfolk-js/astro-mermaid-kit/palettes";
+import { definePalette } from "@merfolk-js/starlight-mermaid/palettes";
 
 const palette = definePalette({
   preset: "neutral",
