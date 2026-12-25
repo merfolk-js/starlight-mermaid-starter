@@ -97,6 +97,16 @@ describe('the site theme', () => {
     }
   });
 
+  it("gives each theme switch's icon masks of its own", () => {
+    // The switch is on a page twice, and with the same ids one copy would use the other's masks.
+    for (const page of builtPages()) {
+      const built = readBuilt(page);
+      const ids = [...built.matchAll(/<mask id="(theme-[^"]+)"/g)].map(([, id]) => id);
+      expect(ids, page).toHaveLength(2 * count(built, /<theme-toggle[ >]/g));
+      expect(new Set(ids).size, page).toBe(ids.length);
+    }
+  });
+
   it("draws the home page's own hero, with the heading's two decorated words", () => {
     expect(count(html, /<h1 /g)).toBe(1);
     expect(html).toMatch(/<h1 [^>]*>[^<]*<span class="accent">linted<\/span>/);
