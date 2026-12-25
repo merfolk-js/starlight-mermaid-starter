@@ -256,8 +256,8 @@ doesn't need. To make the build follow too, give it the oldest version of each b
 form, such as `['chrome141', 'edge141', 'firefox145', 'safari26.2', 'ios26.2']`;
 `npx browserslist "baseline 2025"` lists them.
 
-[readme]: https://github.com/merfolk-js/astro-mermaid-kit/blob/main/packages/astro-mermaid-kit/README.md
-[palettes]: https://github.com/merfolk-js/astro-mermaid-kit/blob/main/packages/astro-mermaid-kit/README.md#palettes
-[captions]: https://github.com/merfolk-js/astro-mermaid-kit/blob/main/packages/astro-mermaid-kit/README.md#caption-wording
-[inject]: https://github.com/merfolk-js/astro-mermaid-kit/blob/main/packages/astro-mermaid-kit/README.md#where-the-assets-go
-[validation]: https://github.com/merfolk-js/astro-mermaid-kit/blob/main/packages/astro-mermaid-kit/README.md#validation
+[readme]: https://github.com/merfolk-js/mermaid-kit/blob/main/packages/astro-mermaid-kit/README.md
+[palettes]: https://github.com/merfolk-js/mermaid-kit/blob/main/packages/astro-mermaid-kit/README.md#palettes
+[captions]: https://github.com/merfolk-js/mermaid-kit/blob/main/packages/astro-mermaid-kit/README.md#caption-wording
+[inject]: https://github.com/merfolk-js/mermaid-kit/blob/main/packages/astro-mermaid-kit/README.md#where-the-assets-go
+[validation]: https://github.com/merfolk-js/mermaid-kit/blob/main/packages/astro-mermaid-kit/README.md#validation
