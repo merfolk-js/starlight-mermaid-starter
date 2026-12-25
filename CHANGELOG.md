@@ -47,6 +47,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- The text is centered on windows narrower than 1152px, where Starlight leaves it against the left
+  edge. The "On this page" bar and the header's search start where the text does.
 - A page opened at a `#heading` stays there when the diagrams above it are drawn, and every drawn
   diagram has an accessible name. Both come with `@merfolk-js/astro-mermaid-kit` 0.5.2.
 - The home page hero's outline buttons are filled with the page colour, so the hero's dot grid no
