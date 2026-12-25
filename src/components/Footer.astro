@@ -1,88 +1,219 @@
 ---
 // The page footer: Starlight's own (the edit link, last-updated date and previous / next links),
-// then a line of credits and the site's social links, the ones set as `social` in
-// astro.config.ts. The credits open in a new tab. Change them to suit your site.
+// then the site's: the logo over a line of credits, beside the site's links in columns. The
+// columns are a map of the site, made from `sidebar` and `social` in astro.config.ts, so they
+// need no list of their own. The credits open in a new tab. Change them to suit your site.
+//
+// It is laid out by the width of the page's text, not the window's: the logo is beside the columns
+// on the home page, which is wide, and over them on a docs page.
 //
 // To go back to Starlight's footer alone, remove `Footer` from `components` in astro.config.ts
 // and delete this file.
 import Default from '@astrojs/starlight/components/Footer.astro';
-import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import config from 'virtual:starlight/user-config';
 
+type SidebarEntry = (typeof Astro.locals.starlightRoute.sidebar)[number];
+
+interface FooterLink {
+  label: string;
+  href: string;
+  /** The page being read. */
+  current?: boolean;
+  /** Opens in a new tab, as a link to another site. */
+  external?: boolean;
+}
+
+/** Every link under a sidebar entry, a group's included, in the sidebar's order. */
+function links(entry: SidebarEntry): FooterLink[] {
+  return entry.type === 'group'
+    ? entry.entries.flatMap(links)
+    : [{ label: entry.label, href: entry.href, current: entry.isCurrent }];
+}
+
+// A column for each of the sidebar's groups, then one for the links outside a group and the
+// `social` links. Edit this to add, remove or reorder the footer's links.
+const { sidebar } = Astro.locals.starlightRoute;
+const columns: { heading: string; links: FooterLink[] }[] = [
+  ...sidebar.flatMap((entry) =>
+    entry.type === 'group' ? [{ heading: entry.label, links: links(entry) }] : [],
+  ),
+  {
+    heading: 'More',
+    links: [
+      ...sidebar.filter(({ type }) => type === 'link').flatMap(links),
+      ...(config.social ?? []).map(({ label, href }) => ({ label, href, external: true })),
+    ],
+  },
+].filter((column) => column.links.length > 0);
+
+// What the site is built with, after "A free Starlight starter".
 const builtWith = [
-  { name: 'Astro', href: 'https://astro.build' },
-  { name: 'Starlight', href: 'https://starlight.astro.build' },
   { name: 'Mermaid', href: 'https://mermaid.js.org' },
   { name: 'mermaid-lint', href: 'https://mermaidlint.com' },
   { name: 'astro-mermaid-kit', href: 'https://merfolk-astro.jasonworden.com' },
-  { name: 'mermaid-lightbox', href: 'https://merfolk-mermaid-lightbox.jasonworden.com' },
 ];
 const list = new Intl.ListFormat('en-GB', { type: 'conjunction' }).formatToParts(
   builtWith.map(({ name }) => name),
 );
+const newTab = { target: '_blank', rel: 'noopener' };
 ---
 
 <Default />
 
 <div class="site-footer not-content">
-  <p>
-    Built with{' '}
-    {
-      list.map(({ type, value }) =>
-        type === 'element' ? (
-          <a
-            href={builtWith.find(({ name }) => name === value)?.href}
-            target="_blank"
-            rel="noopener"
-            set:text={value}
-          />
-        ) : (
-          value
-        ),
-      )
-    }.
-  </p>
-  <div class="social"><SocialIcons /></div>
+  <div class="footer-row">
+    <div class="footer-about">
+      <SiteTitle />
+      {/* One sentence to a line: what the site is, then what it is built with. */}
+      <p class="what">
+        A free <a href="https://starlight.astro.build" {...newTab}>Starlight</a> starter.
+      </p>
+      <p>
+        Built with{' '}
+        {
+          list.map(({ type, value }) =>
+            type === 'element' ? (
+              <a
+                href={builtWith.find(({ name }) => name === value)?.href}
+                {...newTab}
+                set:text={value}
+              />
+            ) : (
+              value
+            ),
+          )
+        }.
+      </p>
+    </div>
+    <nav aria-label="Footer" class="print:hidden">
+      {
+        columns.map(({ heading, links }, i) => (
+          <div>
+            <p id={`footer-${i}`} class="heading">
+              {heading}
+            </p>
+            <ul aria-labelledby={`footer-${i}`} role="list">
+              {links.map(({ label, href, current, external }) => (
+                <li>
+                  <a
+                    href={href}
+                    aria-current={current ? 'page' : undefined}
+                    {...(external ? newTab : {})}
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+  </div>
 </div>
 
 <style>
   .site-footer {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem 1.5rem;
-    align-items: center;
-    justify-content: space-between;
+    /* The columns go by this box's width: a docs page's text is narrower than the window. */
+    container-type: inline-size;
     margin-top: 3rem;
-    padding-block: 1.5rem;
+    padding-block: 2.5rem 1.5rem;
     border-top: 1px solid var(--sl-color-hairline);
     color: var(--sl-color-gray-3);
     font-size: var(--sl-text-sm);
+    line-height: 1.6;
   }
+
+  .footer-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  /* The logo, at the header's size on every screen. */
+  .footer-about :global(.site-title) {
+    display: inline-block;
+    font-size: var(--sl-text-h4);
+  }
+
   p {
+    margin: 0;
+  }
+
+  .what {
+    margin-top: 0.75rem;
+    color: var(--sl-color-gray-2);
+  }
+
+  .what + p {
+    margin-top: 0.25rem;
     text-wrap: balance;
   }
-  p a {
+
+  /* A faint underline: the credits are mostly links, and full-strength underlines crowd them. */
+  .footer-about p a {
     color: inherit;
     white-space: nowrap;
     text-decoration-color: color-mix(in srgb, currentcolor 45%, transparent);
     text-underline-offset: 0.2em;
   }
-  p a:hover {
+
+  .footer-about p a:hover {
     color: var(--sl-color-text-accent);
     text-decoration-color: currentcolor;
   }
-  .social {
-    display: flex;
-    gap: 1rem;
+
+  /* Two columns on a phone, and as many as there are from there up. */
+  nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
   }
-  .social :global(a) {
-    color: var(--sl-color-gray-3);
+
+  .heading {
+    color: var(--sl-color-white);
+    font-weight: 600;
   }
-  .social :global(a:hover) {
+
+  ul {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    color: inherit;
+    text-decoration: none;
+    text-underline-offset: 0.2em;
+  }
+
+  nav a:hover {
+    color: var(--sl-color-text-accent);
+    text-decoration: underline;
+  }
+
+  nav a[aria-current] {
     color: var(--sl-color-white);
   }
-  @media print {
-    .social {
-      display: none;
+
+  @container (min-width: 30rem) {
+    nav {
+      grid-template-columns: none;
+      grid-auto-columns: max-content;
+      grid-auto-flow: column;
+      gap: 3rem;
+    }
+  }
+
+  /* Room for the logo beside the columns: the home page, on a wide screen. */
+  @container (min-width: 56rem) {
+    .footer-row {
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 4rem;
     }
   }
 </style>

@@ -69,32 +69,66 @@ it('builds every page', () => {
 describe('the site theme', () => {
   const html = readBuilt('index.html');
 
-  it('draws the wordmark in the header of every page', () => {
+  it('draws the wordmark in the header and the footer of every page', () => {
     for (const page of builtPages()) {
-      expect(count(readBuilt(page), /<a [^>]*class="site-title[^"]*"/g), page).toBe(1);
+      expect(count(readBuilt(page), /<a [^>]*class="site-title[^"]*"/g), page).toBe(2);
     }
     expect(html).toMatch(/<span class="sr-only"[^>]*>Starlight Mermaid Starter<\/span>/);
   });
 
-  it('puts the one-button theme switch and the credits footer on every page', () => {
+  it('puts the one-button theme switch on every page', () => {
     for (const page of builtPages()) {
       const built = readBuilt(page);
       // In the header, and again in the mobile menu on a page that has a sidebar.
       expect(count(built, /<theme-toggle[ >]/g), page).toBeGreaterThanOrEqual(1);
       expect(count(built, /<starlight-theme-select/g), page).toBe(0);
-      const footer = /<div class="site-footer[^"]*"[^>]*>(.*?)<\/div>/s.exec(built)?.[1] ?? '';
-      const credits = [...footer.matchAll(/<a href="(https:\/\/[^"]+)"[^>]*>([^<]+)<\/a>/g)].map(
-        ([, , name]) => name,
-      );
-      expect(credits, page).toEqual([
-        'Astro',
-        'Starlight',
-        'Mermaid',
-        'mermaid-lint',
-        'astro-mermaid-kit',
-        'mermaid-lightbox',
-      ]);
     }
+  });
+
+  it('puts the footer on every page: the logo over the credits, and the links in columns', () => {
+    for (const page of builtPages()) {
+      const footer = /<div class="site-footer.*?<\/nav>/s.exec(readBuilt(page))?.[0] ?? '';
+      const about = /<div class="footer-about.*?<\/div>/s.exec(footer)?.[0] ?? '';
+      expect(count(about, /<a [^>]*class="site-title[^"]*"/g), page).toBe(1);
+      const credits = [
+        ...about.matchAll(
+          /<a href="(https:\/\/[^"]+)" target="_blank" rel="noopener"[^>]*>([^<]+)<\/a>/g,
+        ),
+      ].map(([, , name]) => name);
+      expect(credits, page).toEqual(['Starlight', 'Mermaid', 'mermaid-lint', 'astro-mermaid-kit']);
+
+      // A column for each sidebar group, then the links outside a group and the social links.
+      const nav = /<nav aria-label="Footer".*?<\/nav>/s.exec(footer)?.[0] ?? '';
+      const headings = [...nav.matchAll(/<p id="footer-\d+"[^>]*>\s*([^<]+?)\s*<\/p>/g)].map(
+        ([, heading]) => heading,
+      );
+      expect(headings, page).toEqual(['Guides', 'Style guide', 'More']);
+      const links = [...nav.matchAll(/<a href="([^"]+)"[^>]*>\s*([^<]+?)\s*<\/a>/g)].map(
+        ([, href, label]) => [label, href],
+      );
+      expect(links, page).toEqual([
+        ['Getting started', '/getting-started/'],
+        ['Writing diagrams', '/writing-diagrams/'],
+        ['Customizing', '/customizing/'],
+        ['Deploying', '/deploying/'],
+        ['Use with AI tools', '/ai-tools/'],
+        ['Overview', '/style-guide/'],
+        ['Markdown', '/style-guide/markdown/'],
+        ['Code blocks', '/style-guide/code-blocks/'],
+        ['Components', '/style-guide/components/'],
+        ['Diagrams', '/style-guide/diagrams/'],
+        ['Diagram gallery', '/gallery/'],
+        ['GitHub', 'https://github.com/merfolk-js/starlight-mermaid-starter'],
+      ]);
+      expect(nav, page).toMatch(
+        /<a href="https:\/\/github\.com\/[^"]+" target="_blank" rel="noopener"[^>]*>\s*GitHub\s*<\/a>/,
+      );
+    }
+    // The page being read is marked in its column.
+    const docs = readBuilt('getting-started/index.html');
+    const nav = /<nav aria-label="Footer".*?<\/nav>/s.exec(docs)?.[0] ?? '';
+    expect(nav).toMatch(/<a href="\/getting-started\/" aria-current="page"[^>]*>/);
+    expect(count(nav, /aria-current=/g)).toBe(1);
   });
 
   it("gives each theme switch's icon masks of its own", () => {
