@@ -18,8 +18,14 @@ flowchart LR
     Build --> Draw["the browser draws it in the current theme"]
 ```
 
-The diagrams are drawn by [astro-mermaid-kit](https://github.com/merfolk-js/astro-mermaid-kit),
-set up in one line in `astro.config.ts`.
+The diagrams are drawn by [astro-mermaid-kit](https://github.com/merfolk-js/astro-mermaid-kit). Its
+Starlight plugin,
+[starlight-mermaid](https://github.com/merfolk-js/astro-mermaid-kit/tree/main/packages/starlight-mermaid),
+sets it up in one line in `astro.config.ts`:
+
+```ts
+plugins: [starlightMermaid({ palette })],
+```
 
 ## Use this template
 
@@ -59,10 +65,10 @@ After creating your repository, replace the template's details with your own:
 
 ## What's included
 
-- **Diagrams:** `mermaidKit()` from astro-mermaid-kit with its `rose-teal` palette and its default
-  captions, the Enlarge dialog and the source view. The theme switch drives the light and
-  dark palettes. The kit's Mermaid grammar is registered with Expressive Code, so diagram source is
-  highlighted, and the `<MermaidDiagram>` component's source view is drawn by Expressive Code too,
+- **Diagrams:** `starlightMermaid()`, astro-mermaid-kit's Starlight plugin, with the `rose-teal`
+  palette and the default captions, the Enlarge dialog and the source view. The theme switch drives
+  the light and dark palettes. The plugin gives Expressive Code the kit's Mermaid grammar, so diagram
+  source is highlighted, and the `<MermaidDiagram>` component's source view is drawn by Expressive Code too,
   matching fences.
 - **Look:** a small theme on top of Starlight's (`src/styles/`), a header wordmark, a
   one-button theme switch, a home page hero and a footer with the logo, credits and a few of

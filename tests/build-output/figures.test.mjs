@@ -34,7 +34,7 @@ describe('gallery figures', () => {
 
   it('captions each diagram with its type, linked to the Mermaid docs', () => {
     expect(html).toMatch(
-      /<p class="mermaid-caption not-content">A <a href="https:\/\/mermaid\.js\.org\/syntax\/flowchart\.html"[^>]*><code[^>]*>flowchart<\/code><\/a>/,
+      /<p class="mermaid-caption not-content">A Mermaid <a href="https:\/\/mermaid\.js\.org\/syntax\/flowchart\.html"[^>]*><code[^>]*>flowchart<\/code><\/a>/,
     );
   });
 
