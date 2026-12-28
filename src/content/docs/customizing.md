@@ -40,8 +40,8 @@ The other three stand alone. Remove any of them from `customCss`, and delete it,
 
 Change a colour by editing its variable. To go back to Starlight's own look, remove `customCss`
 from `astro.config.ts`, and the `palette` option with it (see [Palette](#palette)). The home
-page components still read the `--logo-*` and `--font-*` variables, so keep those or remove the
-components too.
+page components still read the `--logo-*` and `--font-*` variables, and the footer `--fading-line`, so
+keep those or remove the components too.
 
 The home page is `src/content/docs/index.mdx`. Its hero is `src/components/Hero.astro`, which
 draws the page's `hero` and `eyebrow` frontmatter, and its two other blocks are `LintDemo.astro` and
@@ -60,6 +60,11 @@ a few of the site's links in two short columns. The links come from `sidebar` an
 one link to each other part of the sidebar and the social links. Edit the `builtWith` list there to
 credit what your site uses, and the sentence above it to say what your site is. Remove either name
 from `components` for Starlight's own.
+
+Under each page's title, `src/components/PageTitle.astro` adds **Copy page** and **View Markdown**,
+which copy and open the page as Markdown. See [Copy one page](../ai-tools/#copy-one-page), which also
+says how to remove them. Beside the sidebar, the line under the title and the one over the footer
+fade out towards it: change or replace `--fading-line` in `theme.css`.
 
 On a phone, Starlight's menu is the sidebar, so the home page and the 404 page, which have no
 sidebar, would have no menu. `src/components/Header.astro` gives them one: the sidebar's links,

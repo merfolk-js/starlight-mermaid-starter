@@ -2,7 +2,7 @@
    rounded headings and serif running text. The header's boxes are in header.css, the sidebar's list
    in sidebar.css and the search dialog in search.css. All four are loaded through `customCss` in astro.config.ts. To go back to
    Starlight's own look, remove that option; the components in src/components/ still need
-   the `--logo-*` and `--font-*` variables below. */
+   the `--logo-*`, `--font-*` and `--fading-line` variables below. */
 
 :root {
   /* The logo's three colours, also used by the home page. The dark values; the light ones are
@@ -34,6 +34,11 @@
   --sl-color-bg-sidebar: var(--sl-color-black);
   --sl-color-hairline-shade: var(--sl-color-gray-6);
   --sl-color-hairline: var(--sl-color-gray-6);
+
+  /* The line under a page's title and over the footer, on pages with a sidebar: a background that
+     fades out towards the sidebar. */
+  --fading-line: linear-gradient(to right, transparent, var(--sl-color-hairline) 50%) top / 100% 1px
+    no-repeat;
 }
 
 :root[data-theme='light'] {
@@ -63,6 +68,15 @@
 header.header {
   /* eslint-disable-next-line css/use-baseline -- Not Widely available yet; without it, the page shows through the header unblurred. */
   backdrop-filter: blur(12px);
+}
+
+/* Beside the sidebar, the line under a page's title fades out towards it, and the footer's does too
+   (Footer.astro). A high-contrast mode drops backgrounds, so there it stays a plain border. */
+@media (min-width: 50rem) and (forced-colors: none) {
+  :root[data-has-sidebar] .content-panel + .content-panel {
+    border-top: 0;
+    background: var(--fading-line);
+  }
 }
 
 /* Headings, in the logo's rounded face where the system has one. */

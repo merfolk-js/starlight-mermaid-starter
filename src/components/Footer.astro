@@ -72,67 +72,95 @@ const newTab = { target: '_blank', rel: 'noopener' };
 <Default />
 
 <div class="site-footer not-content">
-  <div class="footer-row">
-    <div class="footer-about">
-      <SiteTitle />
-      {/* One sentence to a line: what the site is, then what it is built with. */}
-      <p class="what">
-        A free <a href="https://starlight.astro.build" {...newTab}>Starlight</a> starter.
-      </p>
-      <p>
-        Built with{' '}
+  <div class="footer-box">
+    <div class="footer-row">
+      <div class="footer-about">
+        <SiteTitle />
+        {/* One sentence to a line: what the site is, then what it is built with. */}
+        <p class="what">
+          A free <a href="https://starlight.astro.build" {...newTab}>Starlight</a> starter.
+        </p>
+        <p>
+          Built with{' '}
+          {
+            list.map(({ type, value }) =>
+              type === 'element' ? (
+                <a
+                  href={builtWith.find(({ name }) => name === value)?.href}
+                  {...newTab}
+                  set:text={value}
+                />
+              ) : (
+                value
+              ),
+            )
+          }.
+        </p>
+      </div>
+      <nav aria-label="Footer" class="print:hidden">
         {
-          list.map(({ type, value }) =>
-            type === 'element' ? (
-              <a
-                href={builtWith.find(({ name }) => name === value)?.href}
-                {...newTab}
-                set:text={value}
-              />
-            ) : (
-              value
-            ),
-          )
-        }.
-      </p>
+          columns.map(({ heading, links }, i) => (
+            <div>
+              <p id={`footer-${i}`} class="heading">
+                {heading}
+              </p>
+              <ul aria-labelledby={`footer-${i}`} role="list">
+                {links.map(({ label, href, current, external }) => (
+                  <li>
+                    <a
+                      href={href}
+                      aria-current={current ? 'page' : undefined}
+                      {...(external ? newTab : {})}
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
     </div>
-    <nav aria-label="Footer" class="print:hidden">
-      {
-        columns.map(({ heading, links }, i) => (
-          <div>
-            <p id={`footer-${i}`} class="heading">
-              {heading}
-            </p>
-            <ul aria-labelledby={`footer-${i}`} role="list">
-              {links.map(({ label, href, current, external }) => (
-                <li>
-                  <a
-                    href={href}
-                    aria-current={current ? 'page' : undefined}
-                    {...(external ? newTab : {})}
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
-    </nav>
   </div>
 </div>
 
 <style>
   .site-footer {
-    /* The columns go by this box's width: a docs page's text is narrower than the window. */
-    container-type: inline-size;
+    --footer-pad: 2.5rem;
+
     margin-top: 3rem;
-    padding-block: 2.5rem 1.5rem;
+    padding-block: var(--footer-pad) 1.5rem;
     border-top: 1px solid var(--sl-color-hairline);
     color: var(--sl-color-gray-3);
     font-size: var(--sl-text-sm);
     line-height: 1.6;
+  }
+
+  /* Beside the sidebar, the line over the footer is the one under the page's title (theme.css): as
+     wide as the page's column, and fading out towards the sidebar. */
+  @media (min-width: 50rem) and (forced-colors: none) {
+    :global(:root[data-has-sidebar] .content-panel) {
+      position: relative;
+    }
+
+    :global(:root[data-has-sidebar]) .site-footer {
+      border-top: 0;
+    }
+
+    :global(:root[data-has-sidebar]) .site-footer::before {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      height: 1px;
+      margin-top: calc(-1 * var(--footer-pad));
+      background: var(--fading-line);
+    }
+  }
+
+  /* The columns go by this box's width: a docs page's text is narrower than the window. */
+  .footer-box {
+    container-type: inline-size;
   }
 
   .footer-row {

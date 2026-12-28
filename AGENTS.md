@@ -29,7 +29,9 @@ configuration. Its sibling for plain Astro sites is
   or restyles, and its overview lists each addition.
 - `src/styles/theme.css`: the site's look, loaded through Starlight's `customCss`: Starlight's
   colour variables as slate with a blue accent, the logo's three `--logo-*` colours, fonts, and
-  small restyles of Starlight's own parts. Its dark `--sl-color-black` and the palette's dark
+  small restyles of Starlight's own parts. `--fading-line` is the line under a page's title
+  and over the footer (`Footer.astro`), beside the sidebar. Its dark `--sl-color-black` and the
+  palette's dark
   `page` colour in `astro.config.ts` must stay equal. `header.css`, `sidebar.css` and `search.css`
   beside it draw the header's boxes, the sidebar's list and the search dialog. Each stands alone: a
   site can drop any of them from `customCss` and get Starlight's own, so put nothing in them that
@@ -46,9 +48,12 @@ configuration. Its sibling for plain Astro sites is
   pages to start from in the search dialog until something is typed. `Header.astro` adds
   a phone menu (the sidebar's links and Starlight's mobile menu footer) to the pages with no
   sidebar, the home page and the 404 page, where Starlight has none.
+  `PageTitle.astro` adds "Copy page" and "View Markdown" to Starlight's title, on the bottom edge of
+  the title's `.content-panel`, which keeps room for them with `--actions-height`.
   `LintDemo.astro` and `Benefits.astro` are used by the home page, `src/content/docs/index.mdx`.
-- `src/scripts/`: `theme-select.ts`, the theme switch's script, imported by `ThemeSelect.astro`, and
-  `search-start.ts`, which puts `Search.astro`'s list in the dialog. Browser scripts live here rather than in `.astro` files, which ESLint doesn't read.
+- `src/scripts/`: `theme-select.ts`, the theme switch's script, imported by `ThemeSelect.astro`,
+  `search-start.ts`, which puts `Search.astro`'s list in the dialog, and `page-actions.ts`, "Copy
+  page" in `PageTitle.astro`. Browser scripts live here rather than in `.astro` files, which ESLint doesn't read.
 - `public/favicon.svg`: the favicon, the wordmark's first initial. `scripts/icons.mjs`
   (`pnpm icons`) draws `favicon.ico`, `apple-touch-icon.png` and the `icon-*.png` files that
   `public/site.webmanifest` lists from it. `head` in `astro.config.ts` links the ICO, the
@@ -57,15 +62,17 @@ configuration. Its sibling for plain Astro sites is
   `astro.config.ts`, with its size and alt text). It was drawn outside this repository, with
   merfolk-js/brand's card layout (`pnpm og` there) and the favicon's mark.
 - `src/pages/robots.txt.ts`: `robots.txt`, naming the sitemap from `site`.
-  `src/lib/route-data.ts`: Starlight route middleware that marks the 404 page `noindex, follow` and
-  drops its canonical link and `og:url`.
+  `src/pages/[...slug].md.ts`: each page's Markdown version (`/deploying.md`), from its source
+  through `src/lib/page-markdown.ts`. The home page and the 404 page have none.
+  `src/lib/route-data.ts`: Starlight route middleware that links it in the page's head,
+  marks the 404 page `noindex, follow` and drops its canonical link and `og:url`.
 - `tests/build-output/`: Vitest checks against the built `dist/`. `tests/e2e/`: Playwright smoke
   tests in Chromium against `astro preview`, for what only runs in a browser.
   `tests/e2e/a11y.spec.ts` runs axe-core on one page of each layout (home, docs, diagrams, 404)
   in both themes and fails on any violation; the few it sets aside are commented there.
 - `.github/`: CI, CodeQL, Dependabot, a composite setup action, issue and pull request templates.
 
-The components are markup and CSS; the two scripts in `src/scripts/` are covered by the browser
+The components are markup and CSS; the scripts in `src/scripts/` are covered by the browser
 tests. There are no unit tests. `tests/build-output/seo.test.mjs` covers the share card, the icons,
 the home page's title, the 404 page and `robots.txt`.
 

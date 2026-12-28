@@ -85,6 +85,7 @@ After creating your repository, replace the template's details with your own:
   build-time validation is off; the Customizing page says how to turn it on.
 - **AI-readable docs:** [starlight-llms-txt](https://delucis.github.io/starlight-llms-txt/) writes
   `/llms.txt`, `/llms-full.txt` and `/llms-small.txt`, with each diagram as its `mermaid` source.
+  Under each page's title, **Copy page** and **View Markdown** copy and open that page as Markdown.
 - **Formatting:** Prettier with `@mermaid-lint/prettier-plugin`, which lays out diagram source.
 - **Browser support:** [Baseline](https://web.dev/baseline) Widely available. ESLint flags CSS
   and JavaScript features outside it, and the build adds the CSS fallbacks it needs. The
