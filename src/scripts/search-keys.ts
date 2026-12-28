@@ -60,14 +60,12 @@ function searchKeys(dialog: HTMLDialogElement): void {
     }
     field()?.setAttribute('aria-activedescendant', lit.id);
     if (!reveal) return;
-    const drawer = dialog.querySelector('.pagefind-ui__drawer');
+    // The whole row, of which the link may be only the title.
+    const row = lit.closest('.pagefind-ui__result-nested, .pagefind-ui__result-title');
+    (row ?? lit).scrollIntoView({ block: 'nearest', behavior: 'instant' });
     // The first one brings the count above it along.
+    const drawer = dialog.querySelector('.pagefind-ui__drawer');
     if (drawer && lit === stops()[0]) drawer.scrollTop = 0;
-    else {
-      // The whole row, of which the link may be only the title.
-      const row = lit.closest('.pagefind-ui__result-nested, .pagefind-ui__result-title');
-      (row ?? lit).scrollIntoView({ block: 'nearest', behavior: 'instant' });
-    }
   }
 
   function option(stop: HTMLElement): void {

@@ -938,5 +938,9 @@ for (const { name, viewport, forcedColors } of [
       expect(bottom, `row ${i}`).toBeLessThanOrEqual((await boxOf(hints(page))).y);
       expect(await gap(), `row ${i}`).toBe(0);
     }
+    // Round from the last to the first, which is in view too.
+    await page.keyboard.press('ArrowDown');
+    await expectLit(page, 0);
+    await expect(lit(page)).toBeInViewport({ ratio: 1 });
   });
 }
