@@ -37,7 +37,9 @@ All notable changes to this project are documented here. The format follows
   `@merfolk-js/starlight-mermaid/components`. If your site was made from an earlier version of
   this template, change those two imports and remove `@merfolk-js/astro-mermaid-kit` from
   `package.json`.
-- astro-mermaid-kit is now 0.8. Captions read "A Mermaid flowchart" instead of "A flowchart in
+- astro-mermaid-kit is now 0.9. The Enlarge and source buttons are faint icons with no border, and
+  show their names in the browser's tooltips; `starlightMermaid({ tooltips: false })` turns those
+  off. Captions read "A Mermaid flowchart" instead of "A flowchart in
   Mermaid", and a fence can add words of its own with `caption="…"`. If you set
   `captions.mermaidLink`, rename it to `captions.mermaid`.
 - The footer has the logo over a line of credits, beside a few of the site's links in two short
