@@ -27,7 +27,8 @@ The theme is four files in `src/styles/`, loaded through Starlight's `customCss`
   system's nearest serif. No font is downloaded.
 - Small restyles, such as dotted outlines on inline code.
 
-The other three stand alone. Remove any of them from `customCss`, and delete it, for Starlight's own:
+The other three stand alone. Remove any of them from `customCss`, and delete it, for Starlight's own
+(the search dialog keeps this site's line of keys and highlight, which `Search.astro` styles):
 
 - `header.css` makes the header a row of boxes: the wordmark over the sidebar, an open search, the
   links and the theme switch. It has room for up to four `social` links beside the `llms.txt`

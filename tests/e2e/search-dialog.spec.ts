@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
@@ -872,5 +873,70 @@ for (const viewport of [
     expect(list.y + list.height).toBeLessThanOrEqual(line.y);
     const frame = await boxOf(page.locator('.dialog-frame'));
     expect(line.y + line.height).toBeCloseTo(frame.y + frame.height, 0);
+  });
+}
+
+/** Takes search.css's rules out of the page, leaving Starlight's dialog. */
+async function dropSearchCss(page: Page) {
+  const css = await readFile('src/styles/search.css', 'utf8');
+  await page.evaluate((source) => {
+    const parsed = new CSSStyleSheet();
+    parsed.replaceSync(source);
+    const selectors = new Set<string>();
+    const each = (
+      list: CSSStyleSheet | CSSGroupingRule,
+      found: (rule: CSSStyleRule, index: number) => void,
+    ) => {
+      for (let i = list.cssRules.length - 1; i >= 0; i--) {
+        const rule = list.cssRules[i];
+        if (rule instanceof CSSStyleRule) found(rule, i);
+        // Starlight's own rules are in layers.
+        else if (rule instanceof CSSMediaRule) each(rule, found);
+      }
+    };
+    each(parsed, (rule) => selectors.add(rule.selectorText));
+    for (const sheet of document.styleSheets) {
+      each(sheet, (rule) => {
+        if (!selectors.has(rule.selectorText)) return;
+        const list = rule.parentRule ?? sheet;
+        const index = [...(list as CSSStyleSheet).cssRules].indexOf(rule);
+        (list as CSSStyleSheet).deleteRule(index);
+      });
+    }
+  }, css);
+  // Starlight scrolls the whole dialog.
+  await expect(page.locator('.dialog-frame')).toHaveCSS('overflow-y', 'auto');
+}
+
+for (const { name, viewport, forcedColors } of [
+  { name: 'at 1280px', viewport: { width: 1280, height: 800 } },
+  { name: 'at 700px', viewport: { width: 700, height: 600 } },
+  { name: 'in forced colors', viewport: { width: 1280, height: 800 }, forcedColors: 'active' },
+] as const) {
+  test(`without search.css, the lit row stays above the line ${name}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    if (forcedColors) await page.emulateMedia({ forcedColors });
+    await search(page);
+    await drawn(page, 'diagram');
+    await dropSearchCss(page);
+    const count = await options(page).count();
+    // Where the line ends, from the dialog's bottom edge: flush, so nothing shows under it.
+    const gap = async () => {
+      const frame = await boxOf(page.locator('.dialog-frame'));
+      const line = await boxOf(hints(page));
+      return Math.round(frame.y + frame.height - (line.y + line.height));
+    };
+    for (let i = 1; i < count; i++) {
+      await page.keyboard.press('ArrowDown');
+      await expectLit(page, i);
+      const bottom = await lit(page).evaluate(
+        (el) =>
+          (
+            el.closest('.pagefind-ui__result-nested, .pagefind-ui__result-title') ?? el
+          ).getBoundingClientRect().bottom,
+      );
+      expect(bottom, `row ${i}`).toBeLessThanOrEqual((await boxOf(hints(page))).y);
+      expect(await gap(), `row ${i}`).toBe(0);
+    }
   });
 }

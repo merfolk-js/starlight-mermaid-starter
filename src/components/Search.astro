@@ -243,12 +243,16 @@ const startPages = [
       gap: 1.25rem;
       margin-block-start: auto;
       background-color: var(--sl-color-gray-6);
-      /* And over the padding below it there. */
-      box-shadow: 0 1.5rem var(--sl-color-gray-6);
       padding: 0.75rem var(--search-pad, 1rem);
       border-block-start: 1px solid var(--sl-color-gray-5);
       color: var(--sl-color-gray-2);
       font-size: var(--sl-text-xs);
+    }
+    /* Where the whole dialog scrolls: the line sits on its bottom edge, and a row the arrow keys
+       scroll to stops above the line. */
+    site-search .dialog-frame:has(.search-keys) {
+      padding-block-end: 0;
+      scroll-padding-block-end: 4.5rem;
     }
     site-search .dialog-frame:has(.search-keys) button[data-close-modal] {
       display: none;
