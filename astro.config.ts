@@ -65,15 +65,18 @@ export default defineConfig({
           },
         },
       ],
-      // Keeps the 404 page out of search results (src/lib/route-data.ts).
+      // Links each page's Markdown version in its head, and keeps the 404 page out of search results
+      // (src/lib/route-data.ts).
       routeMiddleware: './src/lib/route-data.ts',
       // The header wordmark, the theme switch, the home page hero and the footer, in place of
       // Starlight's, an `llms.txt` button before the social links, pages to start from in the search
-      // dialog, and a phone menu on the pages with no sidebar.
+      // dialog, a phone menu on the pages with no sidebar, and "Copy page" and "View Markdown" under
+      // each page's title.
       components: {
         Header: './src/components/Header.astro',
         SiteTitle: './src/components/SiteTitle.astro',
         ThemeSelect: './src/components/ThemeSelect.astro',
+        PageTitle: './src/components/PageTitle.astro',
         Hero: './src/components/Hero.astro',
         Footer: './src/components/Footer.astro',
         SocialIcons: './src/components/SocialIcons.astro',

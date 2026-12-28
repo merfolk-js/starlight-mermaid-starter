@@ -1,6 +1,6 @@
 ---
 title: Use with AI tools
-description: The plain-text copies of these docs that the build writes for AI tools, what each holds, and how a diagram comes out in them.
+description: The plain-text copies of these docs that the build writes for AI tools, how to copy one page, and how a diagram comes out in them.
 ---
 
 ## Read these docs from an AI tool
@@ -18,6 +18,17 @@ is its `mermaid` source, so a model can read and reuse it.
 Give a tool `/llms.txt` and let it pick, or paste the one file the task needs. The `llms.txt`
 button in the header leads here from every page.
 
+## Copy one page
+
+Two boxes sit under each page's title. **Copy page** copies the page as Markdown, to paste into an
+AI tool, and **View Markdown** opens the same text. It is at the page's address with `.md` in place
+of the last slash: this page's is [`/ai-tools.md`](../ai-tools.md). Each page's `<head>` links it as
+`rel="alternate"`, so a tool can find it.
+
+The text is the page's source, with its title and description on top, links to this site made
+absolute and the imports of an MDX page left out. An MDX page keeps its component tags. The home
+page and the 404 page have no Markdown version.
+
 ## How the files are made
 
 [starlight-llms-txt](https://delucis.github.io/starlight-llms-txt/) writes them. Change the
@@ -30,7 +41,15 @@ that reaches the files. A diagram with no source view is left out of them: `ligh
 `sourceView: false` in `starlightMermaid()` does that to every diagram, and `lightbox={false}` or
 `sourceView={false}` on a `<MermaidDiagram>` to that one.
 
-## Removing the button
+The Markdown versions of single pages come from `src/pages/[...slug].md.ts` and
+`src/lib/page-markdown.ts`, not from the plugin.
+
+## Removing the buttons
+
+To drop the two boxes under the title, remove `PageTitle` from `components` in `astro.config.ts` and
+delete `src/components/PageTitle.astro` and `src/scripts/page-actions.ts`. The Markdown versions
+stay. To stop writing them too, delete `src/pages/[...slug].md.ts` and `src/lib/page-markdown.ts`,
+and the part of `src/lib/route-data.ts` that links them.
 
 To keep the files but drop the header button, remove `SocialIcons` from `components` in
 `astro.config.ts` and delete `src/components/SocialIcons.astro`. To stop writing the files, also

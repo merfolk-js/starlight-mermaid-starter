@@ -16,9 +16,15 @@ All notable changes to this project are documented here. The format follows
   the target.
 - Until something is typed, the search dialog lists pages to start from. Edit `startPages` in
   `src/components/Search.astro` to list your own.
+- Each docs page has a Markdown version, at its address with `.md` in place of the last slash, such
+  as `/deploying.md`. **Copy page** and **View Markdown**, two boxes on the line under the title,
+  copy and open it, and the page's `<head>` links it. On a phone the boxes are a row as wide as the
+  page. "Use with AI tools" says how to remove them.
 
 ### Changed
 
+- Beside the sidebar, the line under a page's title and the one over the footer are as wide as the
+  page's column and fade out towards the sidebar.
 - Diagrams are set up by astro-mermaid-kit's Starlight plugin, `@merfolk-js/starlight-mermaid`: one
   `starlightMermaid({ palette })` line in Starlight's `plugins`, in place of `mermaidKit()` in
   `integrations` and the two Mermaid grammars in `expressiveCode`. It takes the same options. It is

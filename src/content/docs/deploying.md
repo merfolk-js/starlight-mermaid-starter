@@ -34,7 +34,8 @@ Astro's [`base`](https://docs.astro.build/en/reference/configuration-reference/#
 ## Files for AI tools
 
 The build also writes `/llms.txt`, `/llms-full.txt` and `/llms-small.txt`, plain-text copies of the
-pages for AI tools. [Use with AI tools](../ai-tools/) says what each holds and how to change them.
+pages for AI tools, and a Markdown version of each page, such as `/deploying.md`.
+[Use with AI tools](../ai-tools/) says what each holds and how to change them.
 
 ## Choosing a setup
 
