@@ -1,9 +1,16 @@
 ---
-// Starlight's search, with a few pages to start from in its dialog until something is typed. Edit
-// `startPages` to list your own. The dialog's look is in src/styles/search.css.
+// Starlight's search, with two additions. Until something is typed, the dialog lists a few pages to
+// start from: edit `startPages` to list your own. And with a mouse, the arrow keys move through the
+// results (src/scripts/search-keys.ts), and a line at the bottom says which keys to use and ends in
+// an Esc button that closes the dialog. The line and the highlight are styled here. The dialog's own
+// look, and its close button where the line doesn't show, are in src/styles/search.css.
 //
-// To drop the list, remove `Search` from `components` in astro.config.ts and delete this file and
-// its script, src/scripts/search-start.ts.
+// To drop the line and the arrow keys but keep the pages to start from, delete the `search-keys`
+// template and the `<style is:global>` block below, the import of search-keys.ts, and that file.
+// search.css then shows its close button at every width.
+//
+// To drop both, remove `Search` from `components` in astro.config.ts and delete this file and its
+// scripts, src/scripts/search-start.ts and src/scripts/search-keys.ts.
 import { Icon } from '@astrojs/starlight/components';
 import Default from '@astrojs/starlight/components/Search.astro';
 
@@ -56,7 +63,66 @@ const startPages = [
   </nav>
 </template>
 
+{/* The arrows are drawn: as characters, a font puts them off center. `data-results` names the
+    list of results. */}
+<template id="search-keys" data-results="Results">
+  <div class="search-keys">
+    <span aria-hidden="true">
+      <span>
+        <kbd>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="12,19 12,5" />
+            <polyline points="6,11 12,5 18,11" />
+          </svg>
+        </kbd>
+        <kbd>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="12,5 12,19" />
+            <polyline points="6,13 12,19 18,13" />
+          </svg>
+        </kbd>
+      </span>
+      to move
+    </span>
+    <span aria-hidden="true">
+      <kbd>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="19,6 19,13 5,13" />
+          <polyline points="10,8 5,13 10,18" />
+        </svg>
+      </kbd>
+      to open
+    </span>
+    <button type="button" class="search-close">
+      <kbd>Esc</kbd>
+      to close
+    </button>
+  </div>
+</template>
+
 <script>
+  import '../scripts/search-keys';
   import '../scripts/search-start';
 </script>
 
@@ -117,7 +183,7 @@ const startPages = [
     position: absolute;
     inset: 0;
   }
-  span {
+  li span {
     color: var(--sl-color-gray-2);
     font-size: var(--sl-text-sm);
   }
@@ -126,5 +192,146 @@ const startPages = [
   }
   li:focus-within {
     background-color: var(--sl-color-accent-low);
+  }
+</style>
+
+<style is:global>
+  /* With a mouse, the arrow keys move one highlight through the results. It takes the place of the
+     look under the pointer and focus, so that one row at most is lit. */
+  #starlight__search
+    [role='listbox']
+    :is(
+      .pagefind-ui__result-title:not(.pagefind-ui__result-nested *),
+      .pagefind-ui__result-nested
+    ) {
+    outline: none;
+    background-color: var(--sl-color-black);
+  }
+  #starlight__search
+    [role='listbox']
+    :is(
+      .pagefind-ui__result-title:not(.pagefind-ui__result-nested *),
+      .pagefind-ui__result-nested
+    ):has([aria-selected='true']) {
+    /* Only a high-contrast mode draws it: there the tint is dropped. */
+    outline: 1px solid transparent;
+    outline-offset: -1px;
+    background-color: var(--sl-color-accent-low);
+  }
+  #starlight__search .pagefind-ui__button[role='option']:hover {
+    background: none;
+    color: var(--sl-color-gray-2);
+  }
+  #starlight__search .pagefind-ui__button[role='option'][aria-selected='true'] {
+    outline: 1px solid transparent;
+    outline-offset: -1px;
+    background-color: var(--sl-color-accent-low);
+  }
+  /* With a mouse and room, the bottom row says which keys to use, and ends in an Esc button that
+     closes the dialog. It takes the place of the close button. `--search-pad` is search.css's. */
+  site-search .search-keys {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) and (min-width: 40rem) and (min-height: 30rem) {
+    site-search .search-keys {
+      display: flex;
+      /* In view also where the whole dialog scrolls, as Starlight's does without search.css. */
+      position: sticky;
+      inset-block-end: 0;
+      flex: none;
+      align-items: center;
+      gap: 1.25rem;
+      margin-block-start: auto;
+      background-color: var(--sl-color-gray-6);
+      padding: 0.75rem var(--search-pad, 1rem);
+      border-block-start: 1px solid var(--sl-color-gray-5);
+      color: var(--sl-color-gray-2);
+      font-size: var(--sl-text-xs);
+    }
+    /* Where the whole dialog scrolls: the line sits on its bottom edge, and a row the arrow keys
+       scroll to stops above the line. */
+    site-search .dialog-frame:has(.search-keys) {
+      padding-block-end: 0;
+      scroll-padding-block-end: 4.5rem;
+    }
+    site-search .dialog-frame:has(.search-keys) button[data-close-modal] {
+      display: none;
+    }
+    site-search .dialog-frame:has(.search-keys) #starlight__search {
+      --sl-search-cancel-space: 0px;
+    }
+  }
+  site-search .search-keys span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  /* Two keys for one thing sit closer. */
+  site-search .search-keys span span {
+    gap: 0.25rem;
+  }
+  site-search .search-keys kbd {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.375rem;
+    height: 1.375rem;
+    padding-inline: 0.25rem;
+    border-radius: 0.125rem;
+    background-color: var(--sl-color-gray-5);
+    color: var(--sl-color-white);
+    font-family: var(--__sl-font);
+  }
+  /* To move and to open only while there is something the arrow keys reach: results, or the pages
+     to start from. */
+  site-search .search-keys > [aria-hidden] {
+    display: none;
+  }
+  site-search .dialog-frame:has(.pagefind-ui__result-link) .search-keys > [aria-hidden],
+  site-search
+    .dialog-frame:has(.search-start):not(:has(.pagefind-ui__drawer:not(.pagefind-ui__hidden)))
+    .search-keys
+    > [aria-hidden] {
+    display: flex;
+  }
+  site-search .search-close {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    /* A taller target than the keys, without a taller row. */
+    min-height: 1.5rem;
+    margin-block: -1px;
+    margin-inline: auto -0.375rem;
+    padding: 0 0.375rem;
+    border: 0;
+    border-radius: 0.25rem;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  @media (hover: hover) {
+    /* The dialog is gray-6 itself. */
+    site-search .search-close:hover {
+      background-color: color-mix(in srgb, var(--sl-color-gray-5) 50%, transparent);
+      color: var(--sl-color-white);
+    }
+  }
+  site-search .search-close:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+  }
+  site-search .search-keys svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+  /* A high-contrast mode drops the fills, so outlines show the keys, and the button under the
+     pointer. */
+  @media (forced-colors: active) {
+    site-search .search-keys kbd {
+      outline: 1px solid;
+    }
+    site-search .search-close:hover:not(:focus-visible) {
+      outline: 1px solid;
+    }
   }
 </style>

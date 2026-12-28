@@ -27,7 +27,8 @@ The theme is four files in `src/styles/`, loaded through Starlight's `customCss`
   system's nearest serif. No font is downloaded.
 - Small restyles, such as dotted outlines on inline code.
 
-The other three stand alone. Remove any of them from `customCss`, and delete it, for Starlight's own:
+The other three stand alone. Remove any of them from `customCss`, and delete it, for Starlight's own
+(the search dialog keeps this site's line of keys and highlight, which `Search.astro` styles):
 
 - `header.css` makes the header a row of boxes: the wordmark over the sidebar, an open search, the
   links and the theme switch. It has room for up to four `social` links beside the `llms.txt`
@@ -48,8 +49,10 @@ draws the page's `hero` and `eyebrow` frontmatter, and its two other blocks are 
 `Benefits.astro`. Remove `Hero` from `components` in `astro.config.ts` for Starlight's hero.
 
 Until something is typed, the search dialog lists a few pages to start from. Edit `startPages` in
-`src/components/Search.astro` to list your own, or remove `Search` from `components` to drop the
-list. Search works in a built site only: run `pnpm build`, then `pnpm preview`.
+`src/components/Search.astro` to list your own. With a mouse, the arrow keys also move through the
+results, and a line at the bottom of the dialog says which keys to use. The top of `Search.astro`
+says how to drop that and keep the list; removing `Search` from `components` drops both. Search
+works in a built site only: run `pnpm build`, then `pnpm preview`.
 
 The theme switch in the header is `src/components/ThemeSelect.astro`: one button that flips between
 light and dark, in place of Starlight's Dark, Light and Auto menu. Under the pointer its icon turns
