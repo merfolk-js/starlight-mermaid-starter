@@ -37,6 +37,22 @@ configuration. Its sibling for plain Astro sites is
   site can drop any of them from `customCss` and get Starlight's own, so put nothing in them that
   other parts need. The search dialog's markup is Pagefind's, so check it on a Starlight bump; it
   shows only in a built site, not in the dev server.
+- With a mouse, the arrow keys move one highlight through the search results
+  (`src/scripts/search-keys.ts`), a page's sections and "Load more results" included, while focus
+  stays in the field (the [combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)).
+  Down and Up also walk the pages to start from. The script adds the roles to Pagefind's markup each
+  time it draws, and relies on its class names. It takes the results to be for what the field held
+  when Pagefind last showed its "Searching" line; it only compares that line's text, so a translation
+  without the search term could miss a search started during another. A line of keys (the
+  `search-keys` template in `Search.astro`, which also names the list in `data-results`) is the
+  bottom row with a mouse and a window of 40rem by 30rem. Its Esc button takes the place of
+  Starlight's close button, which `search.css` shows wherever the line isn't, at every width. Without
+  a mouse the script adds nothing. Another Starlight site can copy it: take `search-keys.ts`, its
+  import, that template and the `<style is:global>` block in `Search.astro`, and all the
+  `site-search` and `#starlight__search` rules in `search.css`. Those layout rules are needed too:
+  the results must scroll inside the dialog, under the field and over the line, and the close button
+  must show where the line doesn't. A site with its own dialog layout must do the same. The script
+  has no imports, and the pages to start from (`.search-start a`) are optional.
 - `src/components/`: `SiteTitle.astro` (the header wordmark, drawn from `src/lib/logo.ts`) and
   `ThemeSelect.astro` (a light / dark button), `Hero.astro` (the home page hero) and `Footer.astro`
   (Starlight's footer, then the logo over a line of credits beside a few of the site's links in two
@@ -45,15 +61,17 @@ configuration. Its sibling for plain Astro sites is
   replace Starlight's through `components` in
   `astro.config.ts`. `SocialIcons.astro` puts an `llms.txt` button before Starlight's social links;
   it leads to `src/content/docs/ai-tools.md`, which lists the `llms.txt` files. `Search.astro` lists
-  pages to start from in the search dialog until something is typed. `Header.astro` adds
-  a phone menu (the sidebar's links and Starlight's mobile menu footer) to the pages with no
+  pages to start from in the search dialog until something is typed, and adds the line of keys under
+  its results.
+  `Header.astro` adds a phone menu (the sidebar's links and Starlight's mobile menu footer) to the pages with no
   sidebar, the home page and the 404 page, where Starlight has none.
   `PageTitle.astro` adds "Copy page" and "View Markdown" to Starlight's title, on the bottom edge of
   the title's `.content-panel`, which keeps room for them with `--actions-height`.
   `LintDemo.astro` and `Benefits.astro` are used by the home page, `src/content/docs/index.mdx`.
 - `src/scripts/`: `theme-select.ts`, the theme switch's script, imported by `ThemeSelect.astro`,
-  `search-start.ts`, which puts `Search.astro`'s list in the dialog, and `page-actions.ts`, "Copy
-  page" in `PageTitle.astro`. Browser scripts live here rather than in `.astro` files, which ESLint doesn't read.
+  `search-start.ts`, which puts `Search.astro`'s list in the dialog, `search-keys.ts`, the search's
+  arrow keys and line of keys,
+  and `page-actions.ts`, "Copy page" in `PageTitle.astro`. Browser scripts live here rather than in `.astro` files, which ESLint doesn't read.
 - `public/favicon.svg`: the favicon, the wordmark's first initial. `scripts/icons.mjs`
   (`pnpm icons`) draws `favicon.ico`, `apple-touch-icon.png` and the `icon-*.png` files that
   `public/site.webmanifest` lists from it. `head` in `astro.config.ts` links the ICO, the

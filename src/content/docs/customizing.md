@@ -48,8 +48,10 @@ draws the page's `hero` and `eyebrow` frontmatter, and its two other blocks are 
 `Benefits.astro`. Remove `Hero` from `components` in `astro.config.ts` for Starlight's hero.
 
 Until something is typed, the search dialog lists a few pages to start from. Edit `startPages` in
-`src/components/Search.astro` to list your own, or remove `Search` from `components` to drop the
-list. Search works in a built site only: run `pnpm build`, then `pnpm preview`.
+`src/components/Search.astro` to list your own. With a mouse, the arrow keys also move through the
+results, and a line at the bottom of the dialog says which keys to use. The top of `Search.astro`
+says how to drop that and keep the list; removing `Search` from `components` drops both. Search
+works in a built site only: run `pnpm build`, then `pnpm preview`.
 
 The theme switch in the header is `src/components/ThemeSelect.astro`: one button that flips between
 light and dark, in place of Starlight's Dark, Light and Auto menu. Under the pointer its icon turns

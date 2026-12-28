@@ -16,6 +16,10 @@ All notable changes to this project are documented here. The format follows
   the target.
 - Until something is typed, the search dialog lists pages to start from. Edit `startPages` in
   `src/components/Search.astro` to list your own.
+- With a mouse, the arrow keys move through the search results and Enter opens one. In a window of
+  at least 40rem by 30rem, a line at the bottom of the dialog says which keys to use and has an Esc
+  button that closes it, in place of the close button at the top. `src/components/Search.astro` says
+  how to remove them.
 - Each docs page has a Markdown version, at its address with `.md` in place of the last slash, such
   as `/deploying.md`. **Copy page** and **View Markdown**, two boxes on the line under the title,
   copy and open it, and the page's `<head>` links it. On a phone the boxes are a row as wide as the

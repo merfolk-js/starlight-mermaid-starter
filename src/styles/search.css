@@ -2,8 +2,8 @@
    top row and stays put while the results scroll under it, and "Load more results" is the last
    row. The results keep Starlight's look, but for the matched words. The markup is Pagefind's,
    and its styles and Starlight's sit in a cascade layer, so these win. The pages listed before a
-   search are in src/components/Search.astro. To go back to Starlight's dialog, remove this file
-   from `customCss` in astro.config.ts. */
+   search, and the line of keys under the results, are in src/components/Search.astro. To go back
+   to Starlight's dialog, remove this file from `customCss` in astro.config.ts. */
 
 site-search dialog {
   --search-row: 3.5rem;
@@ -78,7 +78,10 @@ site-search :is(.search-container, #starlight__search, .pagefind-ui, .pagefind-u
 #starlight__search .pagefind-ui__search-clear:hover::before {
   background-color: var(--sl-color-white);
 }
+/* Starlight's own button to close, which it hides from 50rem up. It is shown at every width, and
+   gives way only to the Esc button in Search.astro's line of keys. */
 site-search button[data-close-modal] {
+  display: flex;
   height: var(--search-row);
   /* Less at the start, or it would cover the edge of the clear button. */
   padding-inline: 0.5rem var(--search-pad);
@@ -136,6 +139,11 @@ site-search button[data-close-modal] {
   outline-offset: var(--sl-outline-offset-inside);
 }
 @media (min-width: 50rem) {
+  /* The room the field and its clear button leave for the button to close, which Starlight drops
+     here. */
+  #starlight__search {
+    --sl-search-cancel-space: 5.5rem;
+  }
   site-search dialog {
     --search-pad: 1.5rem;
     /* As tall as what is in it. */
