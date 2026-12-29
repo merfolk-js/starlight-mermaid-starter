@@ -4,10 +4,13 @@ description: How the site draws code blocks, with titles, highlighted, inserted 
 ---
 
 Starlight draws code blocks with Expressive Code: the frames, titles and line markers below are its
-own. This starter adds Mermaid highlighting, and the dotted outline on inline code shown on
-[Markdown](../markdown/#text).
+own. This starter adds its own colours, Mermaid highlighting, and the dotted outline on inline code
+shown on [Markdown](../markdown/#text).
 
 ## Title and highlighted line
+
+**Starter:** a dark and a light code theme in the logo's hues, on the theme's surface colour.
+[Customizing](../../customizing/#code-blocks) says how to change them.
 
 ```ts title="astro.config.ts" {5}
 import starlight from "@astrojs/starlight";

@@ -28,10 +28,10 @@ configuration. Its sibling for plain Astro sites is
   blocks, components and diagrams; a **Starter:** line under a heading marks what the starter adds
   or restyles, and its overview lists each addition.
 - `src/styles/theme.css`: the site's look, loaded through Starlight's `customCss`: Starlight's
-  colour variables as slate with a blue accent, the logo's three `--logo-*` colours, fonts, and
+  colour variables as the merfolk-js brand's ink greys with a teal accent, the logo's three `--logo-*` colours, fonts, and
   small restyles of Starlight's own parts. `--fading-line` is the line under a page's title and over
   the footer (`Footer.astro`), beside the sidebar. Its dark `--sl-color-black` and the palette's
-  dark `page` colour in `astro.config.ts` must stay equal. `header.css`, `sidebar.css` and
+  dark `page` colour in `astro.config.ts` must stay equal. `src/lib/code-theme.ts` holds the code blocks' dark and light themes, passed to Expressive Code in `astro.config.ts`; each sits on the theme's surface colour (`--sl-color-gray-6` dark, `--sl-color-gray-7` light). `tests/build-output/theme.test.mjs` holds the text and code colours to 4.5:1 and checks the colours that must stay equal. `header.css`, `sidebar.css` and
   `search.css` beside it draw the header's boxes, the sidebar's list and the search dialog. Each
   stands alone: a site can drop any of them from `customCss` and get Starlight's own (the search
   dialog keeps this site's line of keys and highlight, which `Search.astro` styles), so put nothing

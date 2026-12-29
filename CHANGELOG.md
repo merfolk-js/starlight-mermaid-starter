@@ -49,6 +49,18 @@ All notable changes to this project are documented here. The format follows
   logo is beside the columns where there is room and over them where there is not. The credits are
   shorter: "A free Starlight starter. Built with Mermaid, mermaid-lint and astro-mermaid-kit." The
   social icons are gone from the footer; GitHub is a link in the last column.
+- A new palette, the merfolk-js brand's: a near-black page (`#14161f`) and ink greys in place of
+  slate, and a teal accent in place of blue, in both themes. Hairlines are a step stronger in the
+  dark theme, and selected text is tinted with the accent. Bold text in running prose takes the
+  strong-text grey, so it stands out by colour as well as weight.
+- Code blocks have their own dark and light theme (`src/lib/code-theme.ts`) in place of Starlight's
+  Night Owl: the logo's pink, teal and amber with blue and violet, on the theme's surface colour,
+  with roomier lines and a hairline frame. "Code blocks" on the Customizing page says how to change
+  them. `tests/build-output/theme.test.mjs` holds the text and code colours to 4.5:1 contrast, also on a
+  marked, added or removed line and while selected.
+- The axe test also covers the Customizing, Deploying and AI tools pages, and
+  `tests/e2e/a11y-states.spec.ts` checks one control of each kind under the pointer and with
+  keyboard focus: its text keeps its contrast and its focus shows.
 - The theme switch's script moved from `ThemeSelect.astro` to `src/scripts/theme-select.ts`, so
   ESLint checks it.
 - On pages with a sidebar, the sidebar's edge carries on up through the header. The wordmark is a

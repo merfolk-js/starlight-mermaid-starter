@@ -22,6 +22,7 @@ like this:
 | Enlarge and source buttons on each diagram                                   | [Diagrams](diagrams/#figures)                                            |
 | A diagram palette that follows the light and dark theme                      | [Diagrams](diagrams/#light-and-dark-palettes)                            |
 | Diagrams drawn in tabs that start hidden, and the `MermaidDiagram` component | [Diagrams](diagrams/#in-a-tab)                                           |
+| The site's own code colours, in both themes                                  | [Code blocks](code-blocks/#title-and-highlighted-line)                   |
 | Mermaid highlighting in code blocks                                          | [Code blocks](code-blocks/#mermaid-source)                               |
 | Serif running text, dotted inline code, quieter link underlines              | [Markdown](markdown/#text)                                               |
 | Rounded headings with room before the link icon                              | [Markdown](markdown/#headings)                                           |
