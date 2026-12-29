@@ -4,12 +4,16 @@ import { defineConfig } from 'astro/config';
 import starlightMermaid from '@merfolk-js/starlight-mermaid';
 import { definePalette } from '@merfolk-js/starlight-mermaid/palettes';
 import starlightLlmsTxt from 'starlight-llms-txt';
+import { CODE_THEMES, TEXT_MARKERS } from './src/lib/code-theme';
 import { rehypeExternalLinks } from './src/lib/rehype-external-links';
 
 // The diagram colours: the kit's rose-teal preset, which sits with the logo's colours. `page` colours
 // pie slice gaps and git label backgrounds, so the dark one is set to this site's dark background,
 // `--sl-color-black` in src/styles/theme.css. Remove `palette` below for the kit's default, neutral.
-const palette = definePalette({ preset: 'rose-teal', dark: { page: '#0f172b' } });
+const palette = definePalette({ preset: 'rose-teal', dark: { page: '#14161f' } });
+
+// A code block's background: the theme's surface, a step off the page. Set in src/styles/theme.css.
+const CODE_SURFACE = 'var(--code-surface)';
 
 // The template's live demo. Change it to the address your site is served from. See the Deploying
 // page.
@@ -81,6 +85,39 @@ export default defineConfig({
         Footer: './src/components/Footer.astro',
         SocialIcons: './src/components/SocialIcons.astro',
         Search: './src/components/Search.astro',
+      },
+      // Code blocks, in the site's own colours (src/lib/code-theme.ts) rather than Starlight's
+      // Night Owl, on the theme's surface colour with its hairline around them.
+      expressiveCode: {
+        themes: CODE_THEMES,
+        // WCAG AA. The default, 5.5, would shift the themes' colours. Expressive Code still adjusts
+        // one that falls below this, such as on a diff's tinted line.
+        minSyntaxHighlightingColorContrast: 4.5,
+        styleOverrides: {
+          borderColor: 'var(--sl-color-hairline)',
+          codeLineHeight: '1.7',
+          codePaddingInline: '1.25rem',
+          // The title bar and the terminal bar: the page's colour over the block's, with a hairline
+          // between, and the accent over the tab that names the file.
+          frames: {
+            frameBoxShadowCssValue: 'none',
+            editorBackground: CODE_SURFACE,
+            terminalBackground: CODE_SURFACE,
+            editorTabBarBackground: 'var(--sl-color-bg)',
+            editorTabBarBorderBottomColor: 'var(--sl-color-hairline)',
+            editorActiveTabBackground: CODE_SURFACE,
+            editorActiveTabForeground: 'var(--sl-color-white)',
+            editorActiveTabIndicatorTopColor: 'var(--sl-color-text-accent)',
+            editorActiveTabIndicatorBottomColor: CODE_SURFACE,
+            terminalTitlebarBackground: 'var(--sl-color-bg)',
+            terminalTitlebarBorderBottomColor: 'var(--sl-color-hairline)',
+            terminalTitlebarForeground: 'var(--sl-color-white)',
+            terminalTitlebarDotsForeground: 'var(--sl-color-gray-3)',
+            terminalTitlebarDotsOpacity: '0.6',
+            inlineButtonForeground: 'var(--sl-color-text)',
+          },
+          textMarkers: TEXT_MARKERS,
+        },
       },
       plugins: [
         // Turns every `mermaid` fence into a captioned figure, drawn in the browser in the light or

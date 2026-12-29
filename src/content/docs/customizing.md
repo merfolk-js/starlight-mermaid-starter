@@ -19,7 +19,8 @@ with it, so where the kit's README imports from `@merfolk-js/astro-mermaid-kit/p
 The theme is four files in `src/styles/`, loaded through Starlight's `customCss` in
 `astro.config.ts`. `theme.css` holds:
 
-- Starlight's colour variables: slate greys and a blue accent, for the dark and the light theme.
+- Starlight's colour variables: near-black ink greys and a teal accent, for the dark and the light
+  theme. A comment there says what each step of grey paints.
 - The logo's three colours, `--logo-pink`, `--logo-green` and `--logo-amber`, which the home page
   also uses. In the light theme its lint example sets darker shades of the pink and amber for its
   text, in `LintDemo.astro`, to keep 4.5:1 contrast.
@@ -39,7 +40,8 @@ The other three stand alone. Remove any of them from `customCss`, and delete it,
 - `search.css` makes the search dialog rows from edge to edge, with the field in view while the
   results scroll, and highlights the words that matched.
 
-Change a colour by editing its variable. To go back to Starlight's own look, remove `customCss`
+Change a colour by editing its variable. `pnpm test:build-output` fails if text, a link or a code
+colour falls under 4.5:1 contrast on the page or on a code block. To go back to Starlight's own look, remove `customCss`
 from `astro.config.ts`, and the `palette` option with it (see [Palette](#palette)). The home
 page components still read the `--logo-*` and `--font-*` variables, and the footer `--fading-line`, so
 keep those or remove the components too.
@@ -73,6 +75,20 @@ On a phone, Starlight's menu is the sidebar, so the home page and the 404 page, 
 sidebar, would have no menu. `src/components/Header.astro` gives them one: the sidebar's links,
 then the `llms.txt` button and the theme switch, pinned to the bottom of the menu as on the docs
 pages. Remove `Header` from `components` to leave those pages without a phone menu.
+
+## Code blocks
+
+Starlight draws code blocks with [Expressive Code](https://expressive-code.com/). This starter gives
+it its own dark and light theme in place of Starlight's Night Owl, in `src/lib/code-theme.ts`: pink
+keywords, blue keys and tags, teal functions and commands, amber strings and violet numbers, the
+same in both themes. A block sits on the theme's surface colour, `--code-surface` in `theme.css`.
+
+Change a colour in `DARK_CODE` or `LIGHT_CODE`, and keep each `background` equal to the surface
+colour of its theme. The tints behind marked, inserted and deleted lines are `TEXT_MARKERS` in the
+same file. The frames (the title bar, the terminal bar and the border) are `styleOverrides` under
+`expressiveCode` in `astro.config.ts`. For a ready-made pair instead, set `themes` there to two
+[Shiki theme names](https://expressive-code.com/guides/themes/), such as
+`['github-dark', 'github-light']`, or remove `themes` and `styleOverrides` for Starlight's own.
 
 ## Logo and favicon
 
