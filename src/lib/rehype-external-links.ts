@@ -1,5 +1,7 @@
 // From mermaidlint.com's docs (jasonworden/mermaid-lint, docs-site/src/rehype-external-links.ts).
 // To keep readers in the same tab, remove `rehypePlugins` from astro.config.ts and delete this file.
+import { NEW_TAB } from './new-tab';
+
 /** A rehype transformer: unified's `Transformer`, without depending on unified directly. */
 type Transformer<Tree> = (tree: Tree) => void;
 
@@ -27,9 +29,9 @@ function isExternal(href: string, siteHost: string): boolean {
 /**
  * Opens every external link in the docs in a new tab: `target="_blank"`, and
  * `noopener` added to whatever `rel` the link already has. Runs on every page
- * Astro renders from Markdown or MDX, the synced docs and the API reference
- * alike. Links outside the content (the header's GitHub icon, "Edit page", the splash
- * page's hero buttons) are set where they are rendered.
+ * Astro renders from Markdown or MDX. Links outside the content (the header's
+ * GitHub icon, the footer, the home page's hero) take `NEW_TAB` where they are
+ * rendered.
  */
 export function rehypeExternalLinks(options: { site: string }): Transformer<HastNode> {
   const siteHost = new URL(options.site).host;
@@ -48,7 +50,7 @@ export function rehypeExternalLinks(options: { site: string }): Transformer<Hast
           ? props.rel.split(/\s+/).filter(Boolean)
           : [];
       if (!rel.includes('noopener')) rel.push('noopener');
-      props.target = '_blank';
+      props.target = NEW_TAB.target;
       props.rel = rel;
       node.properties = props;
     }

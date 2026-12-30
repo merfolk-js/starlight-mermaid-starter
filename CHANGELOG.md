@@ -27,6 +27,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- Every link to another site opens in a new tab. The header's GitHub icon now does too, and a screen
+  reader hears "(opens in a new tab)" on each one. Components take the attributes from `NEW_TAB` in
+  `src/lib/new-tab.ts`, and a test checks every link on every built page.
 - Beside the sidebar, the line under a page's title and the one over the footer are as wide as the
   page's column and fade out towards the sidebar.
 - Diagrams are set up by astro-mermaid-kit's Starlight plugin, `@merfolk-js/starlight-mermaid`: one

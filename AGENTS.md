@@ -60,8 +60,8 @@ configuration. Its sibling for plain Astro sites is
   (Starlight's footer, then the logo over a line of credits beside a few of the site's links in two
   short columns, made from `sidebar` and `social`; like astro-mermaid-starter's footer, so keep the
   two alike) replace Starlight's through `components` in `astro.config.ts`. `SocialIcons.astro` puts
-  an `llms.txt` button before Starlight's social links; it leads to `src/content/docs/ai-tools.md`,
-  which lists the `llms.txt` files. `Search.astro` lists pages to start from in the search dialog
+  an `llms.txt` button before the social links and opens those in a new tab; the button leads to
+  `src/content/docs/ai-tools.md`, which lists the `llms.txt` files. `Search.astro` lists pages to start from in the search dialog
   until something is typed, and adds the line of keys under its results. `Header.astro` adds a phone
   menu (the sidebar's links and Starlight's mobile menu footer) to the pages with no sidebar, the
   home page and the 404 page, where Starlight has none. `PageTitle.astro` adds "Copy page" and "View
@@ -123,6 +123,13 @@ tests.
   validator. Markdown outside the folders in `.markdownlint-cli2.mjs` `globs` needs a glob added.
 - Do not hand-write diagram captions. The kit generates them; reword them with its `captions`
   option.
+- Open every link to another host in a new tab, and keep links to this site in the same tab, full
+  addresses included. Markdown links need nothing extra: `src/lib/rehype-external-links.ts` does it.
+  In a component, add `{...NEW_TAB}` from `src/lib/new-tab.ts`; in the home page's `hero` actions, set
+  `target` and `rel` in `attrs`. `theme.css` tells a screen reader "(opens in a new tab)"; a link
+  with an `aria-label` needs those words in the label. `tests/build-output/links.test.mjs` checks
+  every link on every built page. Starlight's own `editLink` and `credits` links open in the same
+  tab, so a site that turns one on overrides that component to add `NEW_TAB`.
 - Let Prettier lay out diagram source: run `pnpm format` instead of re-indenting by hand.
 - If the kit misbehaves, report it in the kit's repository rather than working around it here.
 - The browser support target is Baseline Widely available. ESLint flags features outside it:

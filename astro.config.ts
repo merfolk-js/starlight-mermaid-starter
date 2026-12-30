@@ -31,7 +31,7 @@ export default defineConfig({
     },
   },
   markdown: {
-    // Links to other sites open in a new tab (src/lib/rehype-external-links.ts).
+    // Links to other sites in the pages' text open in a new tab (src/lib/rehype-external-links.ts).
     rehypePlugins: [[rehypeExternalLinks as RehypePlugin, { site }]],
   },
   integrations: [

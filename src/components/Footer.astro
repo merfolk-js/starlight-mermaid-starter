@@ -12,6 +12,7 @@
 import Default from '@astrojs/starlight/components/Footer.astro';
 import SiteTitle from 'virtual:starlight/components/SiteTitle';
 import config from 'virtual:starlight/user-config';
+import { NEW_TAB } from '../lib/new-tab';
 
 type SidebarEntry = (typeof Astro.locals.starlightRoute.sidebar)[number];
 
@@ -66,7 +67,6 @@ const builtWith = [
 const list = new Intl.ListFormat('en-GB', { type: 'conjunction' }).formatToParts(
   builtWith.map(({ name }) => name),
 );
-const newTab = { target: '_blank', rel: 'noopener' };
 ---
 
 <Default />
@@ -78,7 +78,7 @@ const newTab = { target: '_blank', rel: 'noopener' };
         <SiteTitle />
         {/* One sentence to a line: what the site is, then what it is built with. */}
         <p class="what">
-          A free <a href="https://starlight.astro.build" {...newTab}>Starlight</a> starter.
+          A free <a href="https://starlight.astro.build" {...NEW_TAB}>Starlight</a> starter.
         </p>
         <p>
           Built with{' '}
@@ -87,7 +87,7 @@ const newTab = { target: '_blank', rel: 'noopener' };
               type === 'element' ? (
                 <a
                   href={builtWith.find(({ name }) => name === value)?.href}
-                  {...newTab}
+                  {...NEW_TAB}
                   set:text={value}
                 />
               ) : (
@@ -110,7 +110,7 @@ const newTab = { target: '_blank', rel: 'noopener' };
                     <a
                       href={href}
                       aria-current={current ? 'page' : undefined}
-                      {...(external ? newTab : {})}
+                      {...(external ? NEW_TAB : {})}
                     >
                       {label}
                     </a>

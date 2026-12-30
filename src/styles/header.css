@@ -98,7 +98,7 @@
     border-radius: 0;
     background: none;
   }
-  header.header .right-group .social-icons > a[rel='me'] {
+  header.header .right-group .social-icons > a[rel~='me'] {
     font-size: 1.25rem;
   }
   header.header .right-group .llms-link {

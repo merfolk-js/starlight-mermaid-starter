@@ -163,6 +163,13 @@ h1,
   text-decoration-color: currentcolor;
 }
 
+/* A link to another site tells a screen reader that it opens in a new tab. One with an `aria-label`
+   has the words there. Out of the flow, so it takes no room. */
+a[target='_blank']:not([aria-label])::after {
+  position: absolute;
+  content: '' / ' (opens in a new tab)';
+}
+
 /* Cards and tabs take the rounder corners of the home page. */
 .sl-link-card,
 .card {
