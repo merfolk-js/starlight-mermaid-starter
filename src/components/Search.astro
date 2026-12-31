@@ -9,8 +9,11 @@
 // template and the `<style is:global>` block below, the import of search-keys.ts, and that file.
 // search.css then shows its close button at every width.
 //
-// To drop both, remove `Search` from `components` in astro.config.ts and delete this file and its
-// scripts, src/scripts/search-start.ts and src/scripts/search-keys.ts.
+// The button that opens the dialog also takes its name from all that it shows, the shortcut included
+// (src/scripts/search-label.ts).
+//
+// To drop all of it, remove `Search` from `components` in astro.config.ts and delete this file and
+// its scripts, the `search-*.ts` files in src/scripts/. The axe test then reports the button's name.
 import { Icon } from '@astrojs/starlight/components';
 import Default from '@astrojs/starlight/components/Search.astro';
 
@@ -123,6 +126,7 @@ const startPages = [
 
 <script>
   import '../scripts/search-keys';
+  import '../scripts/search-label';
   import '../scripts/search-start';
 </script>
 

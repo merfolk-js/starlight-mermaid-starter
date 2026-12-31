@@ -28,6 +28,16 @@ async function search(page: Page): Promise<Locator> {
   return field;
 }
 
+test("the search button's name is what it shows", async ({ page }) => {
+  await page.goto('/getting-started/');
+  const button = page.locator('button[data-open-modal]');
+  await expect(button).toHaveAccessibleName(/^Search (Ctrl|⌘) K$/);
+  // Only an icon there, with Starlight's name.
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.reload();
+  await expect(button).toHaveAccessibleName('Search');
+});
+
 for (const { name, viewport } of [
   { name: 'a desktop', viewport: { width: 1280, height: 800 } },
   { name: 'a phone', viewport: { width: 375, height: 812 } },

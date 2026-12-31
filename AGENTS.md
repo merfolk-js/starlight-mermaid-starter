@@ -70,8 +70,8 @@ configuration. Its sibling for plain Astro sites is
   page, `src/content/docs/index.mdx`.
 - `src/scripts/`: `theme-select.ts`, the theme switch's script, imported by `ThemeSelect.astro`,
   `search-start.ts`, which puts `Search.astro`'s list in the dialog, `search-keys.ts`, the search's
-  arrow keys and line of keys, and `page-actions.ts`, "Copy page" in `PageTitle.astro`. Browser
-  scripts live here rather than in `.astro` files, which ESLint doesn't read.
+  arrow keys and line of keys, `search-label.ts`, which names the search button after all that it
+  shows, and `page-actions.ts`, "Copy page" in `PageTitle.astro`. Browser scripts live here rather than in `.astro` files, which ESLint doesn't read.
 - `public/favicon.svg`: the favicon, the wordmark's first initial. `scripts/icons.mjs`
   (`pnpm icons`) draws `favicon.ico`, `apple-touch-icon.png` and the `icon-*.png` files that
   `public/site.webmanifest` lists from it. `head` in `astro.config.ts` links the ICO, the
@@ -129,7 +129,8 @@ tests.
   `target` and `rel` in `attrs`. `theme.css` tells a screen reader "(opens in a new tab)"; a link
   with an `aria-label` needs those words in the label. `tests/build-output/links.test.mjs` checks
   every link on every built page. Starlight's own `editLink` and `credits` links open in the same
-  tab, so a site that turns one on overrides that component to add `NEW_TAB`.
+  tab, so a site that turns one on overrides that component to add `NEW_TAB`. The same test fails on
+  a link within the site to a page, file or heading that isn't there.
 - Let Prettier lay out diagram source: run `pnpm format` instead of re-indenting by hand.
 - If the kit misbehaves, report it in the kit's repository rather than working around it here.
 - The browser support target is Baseline Widely available. ESLint flags features outside it:

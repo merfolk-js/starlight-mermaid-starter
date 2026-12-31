@@ -9,12 +9,18 @@ export function readBuilt(file) {
   return fs.readFileSync(path.join(dist, file), 'utf8');
 }
 
+/** Every built file, as a path relative to dist/. */
+export function builtFiles() {
+  return fs
+    .readdirSync(dist, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => path.relative(dist, path.join(entry.parentPath, entry.name)))
+    .sort();
+}
+
 /** Every built HTML page, as a path relative to dist/. */
 export function builtPages() {
-  return fs
-    .readdirSync(dist, { recursive: true, encoding: 'utf8' })
-    .filter((file) => file.endsWith('.html'))
-    .sort();
+  return builtFiles().filter((file) => file.endsWith('.html'));
 }
 
 /** Every stylesheet a page links, joined into one string. */
@@ -42,7 +48,7 @@ export function diagramSources(html) {
 }
 
 /** Undoes the HTML escaping Astro applies to text and attribute values. */
-function decodeEntities(text) {
+export function decodeEntities(text) {
   return text
     .replaceAll('&quot;', '"')
     .replaceAll('&#39;', "'")

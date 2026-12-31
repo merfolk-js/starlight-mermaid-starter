@@ -63,9 +63,6 @@ function axe(page: Page): AxeBuilder {
       // sets accTitle. The figure's caption describes it, but is not tied to the <svg>. To be fixed
       // in astro-mermaid-kit or Mermaid; until then the rule is off for every page.
       .disableRules(['svg-img-alt'])
-      // Starlight's search button is named "Search" while it also shows the shortcut (Ctrl K), so
-      // its visible text is not all in its name (label-content-name-mismatch). Starlight's markup.
-      .exclude('site-search button[data-open-modal]')
       // A Markdown task list (`- [x]`) becomes a disabled checkbox with no label, its text beside it
       // rather than tied to it (label). The markup comes from remark-gfm, through Astro's Markdown.
       .exclude('.task-list-item > input[type="checkbox"]')

@@ -25,8 +25,12 @@ All notable changes to this project are documented here. The format follows
   copy and open it, and the page's `<head>` links it. On a phone the boxes are a row as wide as the
   page. "Use with AI tools" says how to remove them.
 
+- A test fails on a link within the site to a page, file or heading that isn't there.
+
 ### Changed
 
+- A screen reader hears all that the search button shows, such as "Search Ctrl K", so voice control
+  can press it by those words. The axe test no longer leaves the button out.
 - Every link to another site opens in a new tab. The header's GitHub icon now does too, and a screen
   reader hears "(opens in a new tab)" on each one. Components take the attributes from `NEW_TAB` in
   `src/lib/new-tab.ts`, and a test checks every link on every built page.
