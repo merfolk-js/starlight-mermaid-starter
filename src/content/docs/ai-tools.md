@@ -51,6 +51,6 @@ delete `src/components/PageTitle.astro` and `src/scripts/page-actions.ts`. The M
 stay. To stop writing them too, delete `src/pages/[...slug].md.ts` and `src/lib/page-markdown.ts`,
 and the part of `src/lib/route-data.ts` that links them.
 
-To keep the files but drop the header button, remove `SocialIcons` from `components` in
-`astro.config.ts` and delete `src/components/SocialIcons.astro`. To stop writing the files, also
-remove `starlightLlmsTxt()` from `plugins` and this page.
+To keep the files but drop the header button, delete its link from
+`src/components/SocialIcons.astro`. To stop writing the files, also remove `starlightLlmsTxt()` from
+`plugins` and this page.

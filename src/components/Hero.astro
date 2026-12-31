@@ -7,6 +7,7 @@
 // To go back to Starlight's hero, remove `Hero` from `components` in astro.config.ts and delete
 // this file.
 import { LinkButton } from '@astrojs/starlight/components';
+import { NEW_TAB } from '../lib/new-tab';
 
 const { data } = Astro.locals.starlightRoute.entry;
 const { title = data.title, tagline, actions = [] } = data.hero ?? {};
@@ -27,7 +28,7 @@ const heading = wrap(wrap(title, heroWords.wavy, 'accent'), heroWords.zoom, 'zoo
           <span class="badge">{eyebrow.label}</span>
           <a
             href={eyebrow.link}
-            {...(/^https?:\/\//.test(eyebrow.link) ? { target: '_blank', rel: 'noopener' } : {})}
+            {...(/^https?:\/\//.test(eyebrow.link) ? NEW_TAB : {})}
           >
             {eyebrow.text}{' '}
             <span aria-hidden="true">→</span>

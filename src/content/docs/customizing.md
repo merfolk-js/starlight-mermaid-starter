@@ -53,7 +53,8 @@ draws the page's `hero` and `eyebrow` frontmatter, and its two other blocks are 
 Until something is typed, the search dialog lists a few pages to start from. Edit `startPages` in
 `src/components/Search.astro` to list your own. With a mouse, the arrow keys also move through the
 results, and a line at the bottom of the dialog says which keys to use. The top of `Search.astro`
-says how to drop that and keep the list; removing `Search` from `components` drops both. Search
+says how to drop that and keep the list; removing `Search` from `components` drops both, and
+the shortcut from the search button's name. Search
 works in a built site only: run `pnpm build`, then `pnpm preview`.
 
 The theme switch in the header is `src/components/ThemeSelect.astro`: one button that flips between
